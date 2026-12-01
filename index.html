@@ -234,10 +234,11 @@ h1 { margin: 8px 0; font-size: clamp(36px, 4.5vw, 62px); line-height: 1.1; font-
 h1 span { color: var(--accent); }
 .intro-text { max-width: 720px; color: var(--muted); font-size: 15px; font-weight: 600; line-height: 1.6; }
 .help-button { min-height: 38px; align-self: end; padding-inline: 12px; }
-.dashboard { display: grid; grid-template-columns: minmax(0, 1fr) minmax(288px, 330px); grid-template-areas: "results sidebar"; gap: 20px; align-items: start; }
-.sidebar, .results { display: grid; gap: 16px; min-width: 0; }
+.dashboard { display: grid; grid-template-columns: minmax(0, 1fr) minmax(288px, 330px); grid-template-areas: "chart sidebar" "report report"; gap: 20px; align-items: start; }
+.sidebar { display: grid; gap: 16px; min-width: 0; }
 .sidebar { grid-area: sidebar; }
-.results { grid-area: results; }
+.chart-card { grid-area: chart; }
+.report-card { grid-area: report; background: linear-gradient(155deg, #162a35, var(--surface) 65%); }
 .card { min-width: 0; border: 1px solid var(--border); border-radius: 15px; background: var(--surface); box-shadow: 0 14px 40px #040b1038; }
 .upload-card, .chart-card, .report-card { padding: 18px; }
 .upload-card { background: linear-gradient(155deg, #19313c, var(--surface) 55%); }
@@ -324,6 +325,15 @@ h1 span { color: var(--accent); }
 .chart-frame { margin-top: 14px; padding: 12px 12px 0; border: 1px solid #2b414d; border-radius: 10px; overflow: hidden; background: radial-gradient(ellipse at 45% 0, #132733, #0c1822 75%); }
 .chart-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 0 1px 11px; }
 .chart-actions { display: flex; gap: 7px; flex: 0 0 auto; }
+.analysis-window { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 12px; margin-bottom: 9px; padding: 6px 8px; border: 1px solid #29404b; border-radius: 8px; background: #12222d; }
+.window-label { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 9px; }
+.window-label strong { font-size: 12px; font-weight: 800; }
+#window-status { color: var(--muted); font-size: 11px; line-height: 1.35; }
+.window-options { display: flex; align-items: center; gap: 3px; padding: 2px; border-radius: 7px; background: #0d1922; }
+.window-options button { min-width: 32px; min-height: 26px; padding: 1px 6px; background: transparent; color: var(--muted); border: 1px solid transparent; border-radius: 5px; font-size: 12px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.window-options button:hover { border-color: #46636b; color: var(--ink); }
+.window-options button[aria-pressed="true"] { border-color: #477768; background: #284d46; color: #d5ffe9; }
+.window-options button:disabled { opacity: .55; cursor: wait; }
 .chart-instrument { display: flex; align-items: center; min-width: 0; gap: 9px; }
 .chart-instrument > div { min-width: 0; }
 .instrument-icon { display: grid; place-items: center; width: 35px; height: 35px; flex-shrink: 0; border-radius: 8px; border: 1px solid #2b5954; background: #1a3738; color: var(--green); }
@@ -347,12 +357,18 @@ h1 span { color: var(--accent); }
 .legend-down { background: var(--red); }
 .legend-last { background: #e5fff1; box-shadow: 0 0 0 1px #2c6e60; }
 #legend-event i { width: 8px; height: 8px; border: 1px solid #ffd186; }
+#legend-window i { width: 10px; height: 7px; border-radius: 1px; border: 1px solid #6e8a94; background: #2a3d49; }
+.pattern-clear { display: inline-flex; align-items: center; gap: 5px; padding: 3px 5px; border: 1px solid #48708b; border-radius: 4px; background: #203744; color: #c1e9ff; font-size: 10px; font-weight: 800; }
+.pattern-clear:hover { background: #315269; }
+.pattern-clear svg { width: 11px; height: 11px; }
+.pattern-clear i { border: 1px dashed #a9d8ff; border-radius: 1px; }
 .chart-legend .legend-levels i { width: 13px; height: 7px; border: 1px dashed #87c8b4; border-radius: 2px; background: #66c8ab33; }
-.report-jump { display: inline-flex; align-items: center; gap: 4px; margin-left: auto; padding: 0; border: 0; background: none; color: #a1ebc9; font-size: 11px; font-weight: 800; }
-.report-jump:hover { text-decoration: underline; text-underline-offset: 3px; }
+.report-jump { display: inline-flex; align-items: center; gap: 4px; flex: 0 0 auto; min-height: 28px; padding: 3px 7px; border: 1px solid #35584f; border-radius: 6px; background: #172f34; color: #a1ebc9; font-size: 11px; font-weight: 800; }
+.report-jump:hover { border-color: #6d9c8d; background: #234048; }
 .report-jump svg { width: 13px; height: 13px; transform: rotate(90deg); }
 .photo-holder { position: relative; max-width: 100%; margin: 5px 0 12px; overflow: hidden; border-radius: 5px; }
 .photo-holder img { display: block; width: auto; height: auto; max-width: 100%; max-height: 480px; }
+.photo-outside-window { position: absolute; top: 0; bottom: 0; left: 0; border-right: 1px dashed #a3c5cd; background: #10202c75; pointer-events: none; }
 .photo-zone { position: absolute; left: 0; right: 0; pointer-events: none; }
 .photo-zone.resistance { background: #f5bd7840; }
 .photo-zone.support { background: #38dec136; }
@@ -361,9 +377,10 @@ h1 span { color: var(--accent); }
 .photo-level span { position: absolute; right: 0; max-width: 90%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; transform: translateY(-100%); background: #112631; border-radius: 4px 4px 0 0; padding: 2px 4px; font-size: 10px; font-weight: 800; }
 .photo-last { position: absolute; width: 9px; height: 9px; transform: translate(-50%, -50%); border: 1px solid #2c6e60; border-radius: 50%; background: #e5fff1; box-shadow: 0 0 0 1px #12252eb3; pointer-events: none; }
 .photo-event { position: absolute; width: 11px; height: 11px; transform: translate(-50%, -50%); border: 2px solid #ffd186; border-radius: 50%; box-shadow: 0 0 0 1px #12252eb3; pointer-events: none; }
+.photo-pattern { position: absolute; outline: 1.5px dashed #a9d8ff; outline-offset: 4px; background: #a9d8ff13; pointer-events: none; }
 .report-context { grid-column: 2; align-self: start; justify-self: end; color: var(--subtle); font-size: 11px; font-weight: 750; text-align: right; }
 .price-scale-status { grid-column: 1; color: var(--accent); font-size: 11px; font-weight: 750; line-height: 1.5; }
-#report-title { scroll-margin-top: 12px; }
+#report-title, #chart-title, .report-column-title { scroll-margin-top: 12px; }
 .export-action { margin-left: auto; }
 .report-details { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 10px; margin-top: 13px; }
 .report-levels { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0; font-size: 12px; overflow-wrap: anywhere; }
@@ -376,6 +393,13 @@ h1 span { color: var(--accent); }
 .level-dot.support { background: #78dfbc; }
 .level-dot.resistance { background: #f1b977; }
 .metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+.report-nav { display: none; flex-wrap: wrap; gap: 7px; margin-top: 11px; }
+.report-nav .small-action { min-height: 30px; }
+.report-nav svg { width: 12px; height: 12px; transform: rotate(90deg); }
+.report-columns { display: grid; grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr); gap: 16px; margin-top: 16px; }
+.report-column { min-width: 0; padding: 13px; border: 1px solid #2c4450; border-radius: 11px; background: #101f29; }
+.report-column-title { display: flex; align-items: center; gap: 7px; margin: 0; padding-bottom: 8px; border-bottom: 1px solid #2d434f; color: #d8f4ec; font-size: 14px; font-weight: 800; }
+.report-column-title svg { width: 17px; height: 17px; color: var(--accent); }
 .metric { min-width: 0; padding: 10px 11px; border: 1px solid #2c4653; border-radius: 10px; background: #172c38; }
 .metric-label { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 11px; font-weight: 750; white-space: nowrap; }
 .metric-label svg { width: 15px; height: 15px; color: var(--accent); }
@@ -388,18 +412,47 @@ h1 span { color: var(--accent); }
 .structure-metrics dd { display: grid; gap: 3px; margin: 5px 0 0; }
 .structure-metrics strong { font-size: 14px; }
 .structure-metrics dd span { color: var(--muted); font-size: 12px; line-height: 1.5; }
+.range-activity { margin-top: 12px; padding: 11px 12px; border: 1px solid #35515d; border-radius: 10px; background: linear-gradient(145deg, #1c3440, #162831 78%); }
+.activity-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.activity-heading h4 { display: flex; align-items: center; gap: 6px; margin: 0; color: #b7d2d4; font-size: 11px; font-weight: 800; }
+.activity-heading svg { width: 15px; height: 15px; color: var(--accent); }
+.activity-heading strong { display: block; margin-top: 4px; font-size: 14px; }
+.activity-change { flex: 0 0 auto; padding: 3px 7px; border: 1px solid #45636e; border-radius: 6px; color: #dfedf0; font-size: 13px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.activity-change[data-activity="expanding"] { border-color: #735939; color: #ffd49b; background: #332d27; }
+.activity-change[data-activity="contracting"] { border-color: #456e67; color: #a0f4d3; background: #213e3e; }
+.activity-comparison { display: grid; gap: 5px; max-width: 420px; margin-top: 10px; }
+.activity-row { display: grid; grid-template-columns: 54px minmax(0, 1fr) 58px; align-items: center; gap: 7px; color: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+.activity-row strong { color: var(--ink); text-align: right; }
+.activity-track { height: 5px; overflow: hidden; border-radius: 5px; background: #0c1d25; }
+.activity-track i { display: block; height: 100%; border-radius: inherit; background: #7a9aaa; }
+#activity-recent-bar { background: #86e4bd; }
+.range-activity p { margin-top: 7px; color: var(--muted); font-size: 11px; line-height: 1.5; }
 #impulse-value[data-direction="up"] { color: var(--green); }
 #impulse-value[data-direction="down"] { color: var(--red); }
 .zone-readout { display: flex; gap: 10px; align-items: start; margin-top: 12px; padding: 11px; border: 1px solid #35505d; border-radius: 10px; background: #172c37; }
 .zone-readout:not([data-event="none"]) { border-color: #605036; background: linear-gradient(130deg, #302920, #202b2e); }
 .zone-readout:not([data-event="none"]) .section-icon { color: #ffd186; border-color: #614e35; background: #4a392a; }
-.zone-readout h3 { margin: 0 0 3px; color: var(--muted); font-size: 11px; font-weight: 800; }
+.zone-readout h4 { margin: 0 0 3px; color: var(--muted); font-size: 11px; font-weight: 800; }
 .zone-readout strong { font-size: 14px; }
 .zone-readout p { margin-top: 3px; color: var(--muted); font-size: 12px; line-height: 1.55; }
+.pattern-card { display: grid; grid-template-columns: 66px minmax(0, 1fr); align-items: start; gap: 11px; margin-top: 12px; padding: 11px; border: 1px solid #385567; border-radius: 10px; background: linear-gradient(145deg, #1c3444, #172b38); }
+.pattern-preview { display: flex; align-items: center; justify-content: center; gap: 7px; height: 76px; padding: 10px 6px; border: 1px solid #406278; border-radius: 8px; background: repeating-linear-gradient(0deg, #172632 0 14px, #203747 14px 15px); }
+.pattern-glyph { position: relative; width: 11px; height: 100%; color: var(--green); }
+.pattern-glyph[data-direction="down"] { color: var(--red); }
+.pattern-glyph i, .pattern-glyph b { display: block; position: absolute; left: 50%; transform: translateX(-50%); border-radius: 2px; background: currentColor; }
+.pattern-glyph i { width: 2px; min-height: 2px; }
+.pattern-glyph b { width: 10px; min-height: 3px; }
+.pattern-copy h4 { margin: 0 0 3px; color: #aacbdc; font-size: 11px; font-weight: 800; }
+.pattern-copy strong { font-size: 14px; }
+.pattern-copy p { margin-top: 3px; color: var(--muted); font-size: 12px; line-height: 1.5; }
+.pattern-copy .pattern-location { color: #bddce9; font-weight: 700; }
+.pattern-copy .pattern-ratios { color: #acd1e5; font-size: 11px; font-variant-numeric: tabular-nums; }
+#pattern-action { margin-top: 8px; color: #c9e9fd; border-color: #43647b; background: #223f52; }
+#pattern-action svg { color: #a9d8ff; }
 #trend-value[data-trend="up"] { color: var(--green); }
 #trend-value[data-trend="down"] { color: var(--red); }
 .observation { margin-top: 12px; color: #ecfff4; font-size: 15px; font-weight: 800; line-height: 1.5; }
-.report-evidence { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px 16px; margin: 13px 0 0; padding: 12px; border: 1px solid #2d4652; border-radius: 10px; background: #172934; }
+.report-evidence { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 11px 16px; margin: 13px 0 0; padding: 12px; border: 1px solid #2d4652; border-radius: 10px; background: #172934; }
 .report-evidence dt { color: #def1eb; font-size: 12px; font-weight: 800; }
 .report-evidence dd { margin: 3px 0 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
 .last-price { grid-column: 1 / -1; color: var(--accent); font-size: 12px; font-weight: 800; line-height: 1.6; overflow-wrap: anywhere; }
@@ -466,6 +519,9 @@ dialog::backdrop { background: #050e15bb; }
   .dashboard { grid-template-columns: minmax(0, 1fr) minmax(252px, 290px); gap: 14px; }
   .upload-card, .chart-card, .report-card { padding: 13px; }
   .metric { padding-inline: 7px; }
+  .report-nav { display: flex; }
+  .report-columns { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .report-evidence { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 710px) {
@@ -481,11 +537,11 @@ dialog::backdrop { background: #050e15bb; }
   .intro { flex-direction: column; align-items: start; gap: 11px; padding: 24px 0 16px; }
   .intro-text { font-size: 13px; }
   .help-button { align-self: start; min-height: 34px; padding-block: 5px; font-size: 12px; }
-  .dashboard { grid-template-columns: minmax(0, 1fr); grid-template-areas: none; }
+  .dashboard { grid-template-columns: minmax(0, 1fr); grid-template-areas: "upload" "guide" "chart" "report" "note"; }
   .sidebar { display: contents; }
-  .results { grid-area: auto; grid-row: 2; gap: 14px; }
-  .guide { grid-row: 3; }
-  .local-note { grid-row: 4; }
+  .upload-card { grid-area: upload; }
+  .guide { grid-area: guide; }
+  .local-note { grid-area: note; }
   .dropzone { min-height: 128px; }
   .crop-dialog, .scale-dialog { padding: 14px; }
   .plot-holder { min-height: 0; }
@@ -496,6 +552,10 @@ dialog::backdrop { background: #050e15bb; }
 
 @media (max-width: 480px) {
   .scale-button span { display: none; }
+  .report-jump span { display: none; }
+  .analysis-window { flex-wrap: nowrap; }
+  .window-label { min-width: 0; display: grid; gap: 2px; }
+  .window-options { flex: 0 0 auto; }
   .scale-points { grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .price-scale-status { grid-column: 1 / -1; }
 }
@@ -509,6 +569,10 @@ dialog::backdrop { background: #050e15bb; }
   .report-context { display: none; }
   .structure-metrics, .structure-metrics:has(#efficiency-card:not([hidden])) { grid-template-columns: minmax(0, 1fr); }
   .scale-dialog .crop-actions button { padding-inline: 8px; font-size: 10px; }
+  .analysis-window { padding-inline: 6px; }
+  .window-options button { min-width: 28px; }
+  .pattern-card { grid-template-columns: 46px minmax(0, 1fr); gap: 8px; }
+  #pattern-action { padding-inline: 5px; font-size: 10px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -598,113 +662,165 @@ dialog::backdrop { background: #050e15bb; }
           <p class="local-note"><svg><use href="#i-lock"/></svg> Снимок остаётся на вашем устройстве</p>
         </aside>
 
-        <div class="results">
-          <section class="card chart-card" aria-labelledby="chart-title">
-            <div class="section-heading chart-heading">
-              <span class="section-icon"><svg><use href="#i-candles"/></svg></span>
-              <h2 id="chart-title">Обзор графика</h2>
-              <span id="source-tag" class="source-tag"><span></span> Демо</span>
-            </div>
-            <div class="chart-frame">
-              <div class="chart-toolbar">
-                <div class="chart-instrument">
-                  <span class="instrument-icon"><svg><use href="#i-chart"/></svg></span>
-                  <div><p id="instrument-name">EUR / USD</p><p id="instrument-meta">Демо-график · 1 мин</p></div>
-                </div>
-                <div class="chart-actions">
-                  <button type="button" id="price-scale-action" class="levels-button scale-button" aria-label="Калибровать цену" hidden><svg><use href="#i-ruler"/></svg><span>Шкала цены</span></button>
-                  <button type="button" id="levels-action" class="levels-button" aria-pressed="true"><span class="switch" aria-hidden="true"></span>Уровни</button>
-                </div>
+        <section class="card chart-card" aria-labelledby="chart-title">
+          <div class="section-heading chart-heading">
+            <span class="section-icon"><svg><use href="#i-candles"/></svg></span>
+            <h2 id="chart-title" tabindex="-1">Обзор графика</h2>
+            <span id="source-tag" class="source-tag"><span></span> Демо</span>
+            <button type="button" id="report-jump" class="report-jump" aria-label="К разбору" title="К разбору"><span>К разбору</span><svg><use href="#i-arrow"/></svg></button>
+          </div>
+          <div class="chart-frame">
+            <div class="chart-toolbar">
+              <div class="chart-instrument">
+                <span class="instrument-icon"><svg><use href="#i-chart"/></svg></span>
+                <div><p id="instrument-name">EUR / USD</p><p id="instrument-meta">Демо-график · 1 мин</p></div>
               </div>
-              <div id="plot-holder" class="plot-holder">
-                <canvas id="chart" role="img" aria-label="Свечной график"></canvas>
-                <div id="photo-holder" class="photo-holder" hidden>
-                  <img id="chart-photo" alt="Загруженный снимок графика">
-                  <div class="photo-zone resistance" id="photo-resistance-band" hidden></div>
-                  <div class="photo-zone support" id="photo-support-band" hidden></div>
-                  <div class="photo-level resistance" id="photo-resistance"><span>Сопротивление</span></div>
-                  <div class="photo-level support" id="photo-support"><span>Поддержка</span></div>
-                  <div class="photo-event" id="photo-event" aria-hidden="true" hidden></div>
-                  <div class="photo-event" id="photo-event-secondary" aria-hidden="true" hidden></div>
-                  <div class="photo-last" id="photo-last" aria-hidden="true"></div>
-                </div>
-              </div>
-              <div class="chart-legend">
-                <span><i class="legend-up"></i> Рост</span>
-                <span><i class="legend-down"></i> Снижение</span>
-                <span class="legend-levels"><i></i> Зоны поддержки и сопротивления</span>
-                <span><i class="legend-last"></i> Последняя распознанная свеча</span>
-                <span id="legend-event" hidden><i></i> Реакция у зоны</span>
-                <button type="button" id="report-jump" class="report-jump">К разбору <svg><use href="#i-arrow"/></svg></button>
+              <div class="chart-actions">
+                <button type="button" id="price-scale-action" class="levels-button scale-button" aria-label="Калибровать цену" hidden><svg><use href="#i-ruler"/></svg><span>Шкала цены</span></button>
+                <button type="button" id="levels-action" class="levels-button" aria-pressed="true"><span class="switch" aria-hidden="true"></span>Уровни</button>
               </div>
             </div>
-          </section>
+            <div class="analysis-window">
+              <div class="window-label"><strong>Окно анализа</strong><span id="window-status" aria-live="polite">Загружаем свечи…</span></div>
+              <div id="window-options" class="window-options" role="group" aria-label="Количество последних свечей" hidden>
+                <button type="button" data-window="20" aria-pressed="false">20</button>
+                <button type="button" data-window="40" aria-pressed="true">40</button>
+                <button type="button" data-window="80" aria-pressed="false">80</button>
+              </div>
+            </div>
+            <div id="plot-holder" class="plot-holder">
+              <canvas id="chart" role="img" aria-label="Свечной график"></canvas>
+              <div id="photo-holder" class="photo-holder" hidden>
+                <img id="chart-photo" alt="Загруженный снимок графика">
+                <div class="photo-outside-window" id="photo-outside-window" aria-hidden="true" hidden></div>
+                <div class="photo-zone resistance" id="photo-resistance-band" hidden></div>
+                <div class="photo-zone support" id="photo-support-band" hidden></div>
+                <div class="photo-level resistance" id="photo-resistance"><span>Сопротивление</span></div>
+                <div class="photo-level support" id="photo-support"><span>Поддержка</span></div>
+                <div class="photo-event" id="photo-event" aria-hidden="true" hidden></div>
+                <div class="photo-event" id="photo-event-secondary" aria-hidden="true" hidden></div>
+                <div class="photo-last" id="photo-last" aria-hidden="true"></div>
+                <div id="photo-pattern" class="photo-pattern" aria-hidden="true" hidden></div>
+              </div>
+            </div>
+            <div class="chart-legend">
+              <span><i class="legend-up"></i> Рост</span>
+              <span><i class="legend-down"></i> Снижение</span>
+              <span class="legend-levels"><i></i> Зоны поддержки и сопротивления</span>
+              <span><i class="legend-last"></i> Последняя распознанная свеча</span>
+              <span id="legend-event" hidden><i></i> Реакция у зоны</span>
+              <span id="legend-window" hidden><i></i> Вне окна анализа</span>
+              <button type="button" class="pattern-clear" id="pattern-clear" aria-label="Скрыть выделение свечи" hidden><i></i> Свеча из разбора <svg><use href="#i-cross"/></svg></button>
+            </div>
+          </div>
+        </section>
 
-          <section class="card report-card" aria-labelledby="report-title">
-            <div class="section-heading report-heading">
-              <span class="section-icon"><svg><use href="#i-pulse"/></svg></span><h2 id="report-title" tabindex="-1">Результат анализа</h2>
-              <button type="button" id="export-action" class="small-action export-action" aria-label="Скачать отчёт" disabled><svg><use href="#i-download"/></svg><span>Скачать</span></button>
-            </div>
-            <p id="observation" class="observation" aria-live="polite"><span>Загружается демо-график…</span></p>
-            <div class="metrics" aria-live="polite">
-              <div class="metric"><span class="metric-label"><svg><use id="trend-icon" href="#i-arrow-up"/></svg> Тренд</span><strong id="trend-value">—</strong></div>
-              <div class="metric"><span class="metric-label"><svg><use href="#i-pulse"/></svg> Амплитуда</span><strong id="volatility-value">—</strong></div>
-              <div class="metric"><span class="metric-label"><svg><use href="#i-candles"/></svg> Распознано</span><strong id="count-value">—</strong></div>
-            </div>
-            <dl id="structure-metrics" class="structure-metrics" aria-label="Структура и краткосрочное движение" hidden>
-              <div>
-                <dt><svg><use href="#i-chart"/></svg> Структура цены</dt>
-                <dd><strong id="structure-value"></strong><span id="structure-note"></span></dd>
-              </div>
-              <div>
-                <dt><svg><use href="#i-pulse"/></svg> Краткосрочное движение</dt>
-                <dd><strong id="impulse-value"></strong><span id="impulse-note"></span></dd>
-              </div>
-              <div id="efficiency-card" hidden>
-                <dt><svg><use href="#i-arrow-up"/></svg> Направленный ход</dt>
-                <dd><strong id="efficiency-value"></strong><span id="efficiency-note"></span></dd>
-              </div>
-            </dl>
-            <div class="report-details">
-              <p id="price-scale-status" class="price-scale-status" aria-live="polite" hidden></p>
-              <span class="report-context" id="report-context">Видимый участок</span>
-              <dl class="report-levels" aria-label="Уровни графика">
-                <div><dt><i class="level-dot resistance"></i>Сопротивление</dt><dd><strong id="resistance-value">—</strong><span id="resistance-band" hidden></span></dd></div>
-                <div><dt><i class="level-dot support"></i>Поддержка</dt><dd><strong id="support-value">—</strong><span id="support-band" hidden></span></dd></div>
+        <section class="card report-card" aria-labelledby="report-title">
+          <div class="section-heading report-heading">
+            <span class="section-icon"><svg><use href="#i-pulse"/></svg></span><h2 id="report-title" tabindex="-1">Результат анализа</h2>
+            <button type="button" id="export-action" class="small-action export-action" aria-label="Скачать отчёт" disabled><svg><use href="#i-download"/></svg><span>Скачать</span></button>
+          </div>
+          <p id="observation" class="observation" aria-live="polite"><span>Загружается демо-график…</span></p>
+          <div class="metrics" aria-live="polite">
+            <div class="metric"><span class="metric-label"><svg><use id="trend-icon" href="#i-arrow-up"/></svg> Тренд</span><strong id="trend-value">—</strong></div>
+            <div class="metric"><span class="metric-label"><svg><use href="#i-pulse"/></svg> Амплитуда</span><strong id="volatility-value">—</strong></div>
+            <div class="metric"><span class="metric-label"><svg><use href="#i-candles"/></svg> Распознано</span><strong id="count-value">—</strong></div>
+          </div>
+          <nav class="report-nav" aria-label="Разделы разбора">
+            <button type="button" class="small-action" data-report-target="movement-title">Движение цены <svg><use href="#i-arrow"/></svg></button>
+            <button type="button" class="small-action" data-report-target="zones-title">Зоны и свечи <svg><use href="#i-arrow"/></svg></button>
+          </nav>
+          <div class="report-columns">
+            <section class="report-column" aria-labelledby="movement-title">
+              <h3 class="report-column-title" id="movement-title" tabindex="-1"><svg><use href="#i-chart"/></svg> Движение цены</h3>
+              <dl id="structure-metrics" class="structure-metrics" aria-label="Структура и краткосрочное движение" hidden>
+                <div>
+                  <dt><svg><use href="#i-chart"/></svg> Структура цены</dt>
+                  <dd><strong id="structure-value"></strong><span id="structure-note"></span></dd>
+                </div>
+                <div>
+                  <dt><svg><use href="#i-pulse"/></svg> Краткосрочное движение</dt>
+                  <dd><strong id="impulse-value"></strong><span id="impulse-note"></span></dd>
+                </div>
+                <div id="efficiency-card" hidden>
+                  <dt><svg><use href="#i-arrow-up"/></svg> Направленный ход</dt>
+                  <dd><strong id="efficiency-value"></strong><span id="efficiency-note"></span></dd>
+                </div>
               </dl>
-              <p id="last-price" class="last-price" hidden></p>
-            </div>
-            <div id="zone-readout" class="zone-readout" hidden>
-              <span class="section-icon"><svg><use href="#i-target"/></svg></span>
-              <div>
-                <h3>Реакция у зоны</h3>
-                <strong id="zone-event-value"></strong>
-                <p id="zone-event-note"></p>
+              <section id="range-activity" class="range-activity" aria-labelledby="activity-title" hidden>
+                <div class="activity-heading">
+                  <div>
+                    <h4 id="activity-title"><svg><use href="#i-pulse"/></svg> Динамика размаха</h4>
+                    <strong id="activity-value"></strong>
+                  </div>
+                  <span id="activity-change" class="activity-change" hidden></span>
+                </div>
+                <div id="activity-comparison" class="activity-comparison" hidden>
+                  <div class="activity-row"><span>Раньше</span><div class="activity-track"><i id="activity-earlier-bar"></i></div><strong id="activity-earlier"></strong></div>
+                  <div class="activity-row"><span>Недавно</span><div class="activity-track"><i id="activity-recent-bar"></i></div><strong id="activity-recent"></strong></div>
+                </div>
+                <p id="activity-note"></p>
+              </section>
+            </section>
+            <section class="report-column" aria-labelledby="zones-title">
+              <h3 class="report-column-title" id="zones-title" tabindex="-1"><svg><use href="#i-target"/></svg> Зоны и свечи</h3>
+              <div class="report-details">
+                <p id="price-scale-status" class="price-scale-status" aria-live="polite" hidden></p>
+                <span class="report-context" id="report-context">Видимый участок</span>
+                <dl class="report-levels" aria-label="Уровни графика">
+                  <div><dt><i class="level-dot resistance"></i>Сопротивление</dt><dd><strong id="resistance-value">—</strong><span id="resistance-band" hidden></span></dd></div>
+                  <div><dt><i class="level-dot support"></i>Поддержка</dt><dd><strong id="support-value">—</strong><span id="support-band" hidden></span></dd></div>
+                </dl>
+                <p id="last-price" class="last-price" hidden></p>
               </div>
-            </div>
-            <dl id="report-evidence" class="report-evidence" hidden>
-              <div><dt>Почему такой тренд</dt><dd id="trend-explanation"></dd></div>
-              <div><dt>Что значит амплитуда</dt><dd id="swing-explanation"></dd></div>
-              <div><dt>Откуда взялись уровни</dt><dd id="levels-explanation"></dd></div>
-              <div><dt>Где последняя распознанная свеча</dt><dd id="position-explanation"></dd></div>
-            </dl>
-            <p id="short-sample" class="short-sample" hidden><svg><use href="#i-info"/></svg> Распознано мало свечей. Снимок с более длинным участком поможет увидеть общий ход цены.</p>
-            <p id="spacing-warning" class="short-sample" hidden><svg><use href="#i-info"/></svg><span></span></p>
-            <details class="chart-guide">
-              <summary>Как читать этот разбор</summary>
-              <div>
-                <p><strong>Свеча.</strong> Тело показывает, где цена начала и закончила период. Тонкие линии показывают, как высоко и низко она успела сходить.</p>
-                <p><strong>Тренд и размах.</strong> Тренд показывает общее направление цены. Размах участка — расстояние между самой низкой и самой высокой точками его свечей.</p>
-                <p><strong>Структура.</strong> Сравниваем последние заметные вершины и впадины. Когда и те и другие поднимаются, это признак восходящей структуры. Краткосрочное движение смотрит только на ближайшие свечи и может отличаться от общего тренда.</p>
-                <p><strong>Поддержка и сопротивление.</strong> Поддержку ищут внизу, где падение раньше замедлялось. Сопротивление ищут вверху, где раньше замедлялся рост. Считайте их примерными областями.</p>
-                <p><strong>Реакция у зоны.</strong> Цена может выйти за границу и вернуться до закрытия. На графике это видно по тени. Два соседних закрытия показывают, осталась ли цена за зоной. Последняя свеча может ещё формироваться, поэтому для этой оценки берутся две свечи перед ней.</p>
-                <p><strong>Направленный ход.</strong> Сравниваем итоговое изменение с суммой всех движений между закрытиями. Например, если цена прошла 10 пунктов вверх и 5 вниз, доля направленного хода равна 5 из 15, то есть около 33%.</p>
-                <p><strong>Проценты на снимке.</strong> «30% сверху» означает, что линия проходит примерно на трети высоты картинки. Кнопка «Шкала цены» позволяет задать две видимые отметки и перевести уровни между ними в цены инструмента.</p>
-                <p>Разбор показывает движения на снимке. Последняя свеча может ещё формироваться, а направление следующей по снимку предсказать нельзя.</p>
+              <div id="zone-readout" class="zone-readout" hidden>
+                <span class="section-icon"><svg><use href="#i-target"/></svg></span>
+                <div>
+                  <h4>Реакция у зоны</h4>
+                  <strong id="zone-event-value"></strong>
+                  <p id="zone-event-note"></p>
+                </div>
               </div>
-            </details>
-          </section>
-        </div>
+              <section id="pattern-card" class="pattern-card" aria-labelledby="pattern-title" hidden>
+                <div id="pattern-preview" class="pattern-preview" aria-hidden="true">
+                  <div id="pattern-previous" class="pattern-glyph" hidden><i></i><b></b></div>
+                  <div id="pattern-closed" class="pattern-glyph"><i></i><b></b></div>
+                </div>
+                <div class="pattern-copy">
+                  <h4 id="pattern-title">Форма закрытой свечи</h4>
+                  <strong id="pattern-value"></strong>
+                  <p id="pattern-note"></p>
+                  <p id="pattern-location" class="pattern-location" hidden></p>
+                  <p id="pattern-ratios" class="pattern-ratios"></p>
+                  <button type="button" id="pattern-action" class="small-action" aria-pressed="false"><svg><use href="#i-target"/></svg><span>Показать на графике</span></button>
+                </div>
+              </section>
+            </section>
+          </div>
+          <dl id="report-evidence" class="report-evidence" hidden>
+            <div><dt>Почему такой тренд</dt><dd id="trend-explanation"></dd></div>
+            <div><dt>Что значит амплитуда</dt><dd id="swing-explanation"></dd></div>
+            <div><dt>Откуда взялись уровни</dt><dd id="levels-explanation"></dd></div>
+            <div><dt>Где последняя распознанная свеча</dt><dd id="position-explanation"></dd></div>
+          </dl>
+          <p id="short-sample" class="short-sample" hidden><svg><use href="#i-info"/></svg> Распознано мало свечей. Снимок с более длинным участком поможет увидеть общий ход цены.</p>
+          <p id="spacing-warning" class="short-sample" hidden><svg><use href="#i-info"/></svg><span></span></p>
+          <details class="chart-guide">
+            <summary>Как читать этот разбор</summary>
+            <div>
+              <p><strong>Свеча.</strong> Тело показывает, где цена начала и закончила период. Тонкие линии показывают, как высоко и низко она успела сходить.</p>
+              <p><strong>Тренд и размах.</strong> Тренд показывает общее направление цены. Размах участка — расстояние между самой низкой и самой высокой точками его свечей.</p>
+              <p><strong>Структура.</strong> Сравниваем последние заметные вершины и впадины. Когда и те и другие поднимаются, это признак восходящей структуры. Краткосрочное движение смотрит только на ближайшие свечи и может отличаться от общего тренда.</p>
+              <p><strong>Поддержка и сопротивление.</strong> Поддержку ищут внизу, где падение раньше замедлялось. Сопротивление ищут вверху, где раньше замедлялся рост. Считайте их примерными областями.</p>
+              <p><strong>Реакция у зоны.</strong> Цена может выйти за границу и вернуться до закрытия. На графике это видно по тени. Два соседних закрытия показывают, осталась ли цена за зоной. Последняя свеча может ещё формироваться, поэтому для этой оценки берутся две свечи перед ней.</p>
+              <p><strong>Направленный ход.</strong> Сравниваем итоговое изменение с суммой всех движений между закрытиями. Например, если цена прошла 10 пунктов вверх и 5 вниз, доля направленного хода равна 5 из 15, то есть около 33%.</p>
+              <p><strong>Динамика размаха.</strong> Сравниваем две группы закрытых свечей. Замер включает тело, тени и расстояние от предыдущего закрытия. Широкие промежутки с возможными пропусками исключаются.</p>
+              <p><strong>Форма свечи.</strong> Доджи — свеча с очень маленьким телом. Поглощение образуют две соседние свечи разных цветов, когда тело второй перекрывает тело первой. Форма описывает то, что уже видно на снимке.</p>
+              <p><strong>Проценты на снимке.</strong> «30% сверху» означает, что линия проходит примерно на трети высоты картинки. Кнопка «Шкала цены» позволяет задать две видимые отметки и перевести уровни между ними в цены инструмента.</p>
+              <p>Разбор показывает движения на снимке. Последняя свеча может ещё формироваться, а направление следующей по снимку предсказать нельзя.</p>
+            </div>
+          </details>
+        </section>
       </div>
     </div>
 
@@ -790,7 +906,7 @@ dialog::backdrop { background: #050e15bb; }
     </div>
   </dialog>
 
-  <script id="standalone-settings" type="application/json">{"botUsername": "", "demo": {"candles": [{"x": 0.01639344262295082, "open": 0.875, "close": 0.8571428571428571, "high": 0.8392857142857143, "low": 0.8928571428571429, "width": 0.0095}, {"x": 0.03278688524590164, "open": 0.8571428571428571, "close": 0.8303571428571429, "high": 0.8035714285714286, "low": 0.8839285714285714, "width": 0.0095}, {"x": 0.04918032786885246, "open": 0.8214285714285714, "close": 0.8482142857142857, "high": 0.7857142857142857, "low": 0.8839285714285714, "width": 0.0095}, {"x": 0.06557377049180328, "open": 0.8571428571428571, "close": 0.8839285714285714, "high": 0.8125, "low": 0.9017857142857143, "width": 0.0095}, {"x": 0.08196721311475409, "open": 0.8839285714285714, "close": 0.8660714285714286, "high": 0.8482142857142857, "low": 0.9107142857142857, "width": 0.0095}, {"x": 0.09836065573770492, "open": 0.8571428571428571, "close": 0.8214285714285714, "high": 0.7946428571428571, "low": 0.8928571428571429, "width": 0.0095}, {"x": 0.11475409836065574, "open": 0.8303571428571429, "close": 0.7857142857142857, "high": 0.75, "low": 0.8482142857142857, "width": 0.0095}, {"x": 0.13114754098360656, "open": 0.7857142857142857, "close": 0.8125, "high": 0.7410714285714286, "low": 0.8392857142857143, "width": 0.0095}, {"x": 0.14754098360655737, "open": 0.8035714285714286, "close": 0.7678571428571429, "high": 0.75, "low": 0.8392857142857143, "width": 0.0095}, {"x": 0.16393442622950818, "open": 0.7767857142857143, "close": 0.7410714285714286, "high": 0.7142857142857143, "low": 0.7946428571428571, "width": 0.0095}, {"x": 0.18032786885245902, "open": 0.7410714285714286, "close": 0.7857142857142857, "high": 0.7053571428571429, "low": 0.8125, "width": 0.0095}, {"x": 0.19672131147540983, "open": 0.7767857142857143, "close": 0.8214285714285714, "high": 0.7321428571428571, "low": 0.8571428571428571, "width": 0.0095}, {"x": 0.21311475409836064, "open": 0.8303571428571429, "close": 0.8035714285714286, "high": 0.7857142857142857, "low": 0.8482142857142857, "width": 0.0095}, {"x": 0.22950819672131148, "open": 0.8035714285714286, "close": 0.7589285714285714, "high": 0.7321428571428571, "low": 0.8303571428571429, "width": 0.0095}, {"x": 0.2459016393442623, "open": 0.75, "close": 0.7767857142857143, "high": 0.7142857142857143, "low": 0.8125, "width": 0.0095}, {"x": 0.26229508196721313, "open": 0.7857142857142857, "close": 0.7142857142857143, "high": 0.6696428571428571, "low": 0.8035714285714286, "width": 0.0095}, {"x": 0.2786885245901639, "open": 0.7142857142857143, "close": 0.6875, "high": 0.6696428571428571, "low": 0.7410714285714286, "width": 0.0095}, {"x": 0.29508196721311475, "open": 0.6785714285714286, "close": 0.6517857142857143, "high": 0.625, "low": 0.7142857142857143, "width": 0.0095}, {"x": 0.3114754098360656, "open": 0.6607142857142857, "close": 0.6785714285714286, "high": 0.625, "low": 0.6964285714285714, "width": 0.0095}, {"x": 0.32786885245901637, "open": 0.6785714285714286, "close": 0.6428571428571429, "high": 0.5982142857142857, "low": 0.7053571428571429, "width": 0.0095}, {"x": 0.3442622950819672, "open": 0.6339285714285714, "close": 0.7053571428571429, "high": 0.6160714285714286, "low": 0.7410714285714286, "width": 0.0095}, {"x": 0.36065573770491804, "open": 0.7142857142857143, "close": 0.7321428571428571, "high": 0.6875, "low": 0.75, "width": 0.0095}, {"x": 0.3770491803278688, "open": 0.7321428571428571, "close": 0.6964285714285714, "high": 0.6607142857142857, "low": 0.7589285714285714, "width": 0.0095}, {"x": 0.39344262295081966, "open": 0.6875, "close": 0.7232142857142857, "high": 0.6428571428571429, "low": 0.7589285714285714, "width": 0.0095}, {"x": 0.4098360655737705, "open": 0.7321428571428571, "close": 0.6428571428571429, "high": 0.625, "low": 0.75, "width": 0.0095}, {"x": 0.4262295081967213, "open": 0.6428571428571429, "close": 0.5982142857142857, "high": 0.5714285714285714, "low": 0.6696428571428571, "width": 0.0095}, {"x": 0.4426229508196721, "open": 0.5892857142857143, "close": 0.6160714285714286, "high": 0.5535714285714286, "low": 0.6517857142857143, "width": 0.0095}, {"x": 0.45901639344262296, "open": 0.625, "close": 0.5714285714285714, "high": 0.5267857142857143, "low": 0.6428571428571429, "width": 0.0095}, {"x": 0.47540983606557374, "open": 0.5714285714285714, "close": 0.5178571428571429, "high": 0.5, "low": 0.5982142857142857, "width": 0.0095}, {"x": 0.4918032786885246, "open": 0.5089285714285714, "close": 0.5625, "high": 0.48214285714285715, "low": 0.5982142857142857, "width": 0.0095}, {"x": 0.5081967213114754, "open": 0.5714285714285714, "close": 0.5446428571428571, "high": 0.5089285714285714, "low": 0.5892857142857143, "width": 0.0095}, {"x": 0.5245901639344263, "open": 0.5446428571428571, "close": 0.5892857142857143, "high": 0.5, "low": 0.6160714285714286, "width": 0.0095}, {"x": 0.5409836065573771, "open": 0.5803571428571429, "close": 0.6071428571428571, "high": 0.5625, "low": 0.6428571428571429, "width": 0.0095}, {"x": 0.5573770491803278, "open": 0.6160714285714286, "close": 0.5446428571428571, "high": 0.5178571428571429, "low": 0.6339285714285714, "width": 0.0095}, {"x": 0.5737704918032787, "open": 0.5446428571428571, "close": 0.5, "high": 0.4642857142857143, "low": 0.5714285714285714, "width": 0.0095}, {"x": 0.5901639344262295, "open": 0.49107142857142855, "close": 0.4642857142857143, "high": 0.41964285714285715, "low": 0.5267857142857143, "width": 0.0095}, {"x": 0.6065573770491803, "open": 0.4732142857142857, "close": 0.5089285714285714, "high": 0.45535714285714285, "low": 0.5267857142857143, "width": 0.0095}, {"x": 0.6229508196721312, "open": 0.5089285714285714, "close": 0.48214285714285715, "high": 0.45535714285714285, "low": 0.5357142857142857, "width": 0.0095}, {"x": 0.639344262295082, "open": 0.4732142857142857, "close": 0.42857142857142855, "high": 0.39285714285714285, "low": 0.5089285714285714, "width": 0.0095}, {"x": 0.6557377049180327, "open": 0.4375, "close": 0.44642857142857145, "high": 0.39285714285714285, "low": 0.4642857142857143, "width": 0.0095}, {"x": 0.6721311475409836, "open": 0.44642857142857145, "close": 0.39285714285714285, "high": 0.375, "low": 0.4732142857142857, "width": 0.0095}, {"x": 0.6885245901639344, "open": 0.38392857142857145, "close": 0.32142857142857145, "high": 0.29464285714285715, "low": 0.41964285714285715, "width": 0.0095}, {"x": 0.7049180327868853, "open": 0.33035714285714285, "close": 0.35714285714285715, "high": 0.29464285714285715, "low": 0.375, "width": 0.0095}, {"x": 0.7213114754098361, "open": 0.35714285714285715, "close": 0.4017857142857143, "high": 0.3125, "low": 0.42857142857142855, "width": 0.0095}, {"x": 0.7377049180327869, "open": 0.39285714285714285, "close": 0.36607142857142855, "high": 0.3482142857142857, "low": 0.42857142857142855, "width": 0.0095}, {"x": 0.7540983606557377, "open": 0.375, "close": 0.3125, "high": 0.2857142857142857, "low": 0.39285714285714285, "width": 0.0095}, {"x": 0.7704918032786885, "open": 0.3125, "close": 0.26785714285714285, "high": 0.23214285714285715, "low": 0.3392857142857143, "width": 0.0095}, {"x": 0.7868852459016393, "open": 0.25892857142857145, "close": 0.29464285714285715, "high": 0.21428571428571427, "low": 0.33035714285714285, "width": 0.0095}, {"x": 0.8032786885245902, "open": 0.30357142857142855, "close": 0.24107142857142858, "high": 0.22321428571428573, "low": 0.32142857142857145, "width": 0.0095}, {"x": 0.819672131147541, "open": 0.24107142857142858, "close": 0.21428571428571427, "high": 0.1875, "low": 0.26785714285714285, "width": 0.0095}, {"x": 0.8360655737704918, "open": 0.20535714285714285, "close": 0.26785714285714285, "high": 0.16964285714285715, "low": 0.30357142857142855, "width": 0.0095}, {"x": 0.8524590163934426, "open": 0.2767857142857143, "close": 0.19642857142857142, "high": 0.15178571428571427, "low": 0.29464285714285715, "width": 0.0095}, {"x": 0.8688524590163934, "open": 0.19642857142857142, "close": 0.16071428571428573, "high": 0.14285714285714285, "low": 0.22321428571428573, "width": 0.0095}, {"x": 0.8852459016393442, "open": 0.15178571428571427, "close": 0.20535714285714285, "high": 0.125, "low": 0.24107142857142858, "width": 0.0095}, {"x": 0.9016393442622951, "open": 0.21428571428571427, "close": 0.15178571428571427, "high": 0.11607142857142858, "low": 0.23214285714285715, "width": 0.0095}, {"x": 0.9180327868852459, "open": 0.15178571428571427, "close": 0.11607142857142858, "high": 0.07142857142857142, "low": 0.17857142857142858, "width": 0.0095}, {"x": 0.9344262295081968, "open": 0.10714285714285714, "close": 0.16071428571428573, "high": 0.08928571428571429, "low": 0.19642857142857142, "width": 0.0095}, {"x": 0.9508196721311475, "open": 0.16964285714285715, "close": 0.13392857142857142, "high": 0.10714285714285714, "low": 0.1875, "width": 0.0095}], "trend": "up", "count": 58, "sampleCount": 40, "volatility": "medium", "observation": "На выбранном участке цена в целом росла.", "resistance": 0.19821, "support": 0.70179, "details": {"comparisonCount": 8, "shift": 77, "typicalRange": 16, "resistanceTurns": 0, "supportTurns": 0, "position": "above", "structure": "rising", "impulse": "up", "impulseCount": 8, "impulseShift": 7, "zones": {"resistance": [0.17893, 0.2175], "support": [0.6825, 0.72107]}, "zoneEvent": {"kind": "held", "side": "resistance"}, "efficiency": 32, "spacingGaps": 0, "recentGap": false}}}</script>
+  <script id="standalone-settings" type="application/json">{"botUsername": "", "demo": {"candles": [{"x": 0.01639344262295082, "open": 0.875, "close": 0.8571428571428571, "high": 0.8392857142857143, "low": 0.8928571428571429, "width": 0.0095}, {"x": 0.03278688524590164, "open": 0.8571428571428571, "close": 0.8303571428571429, "high": 0.8035714285714286, "low": 0.8839285714285714, "width": 0.0095}, {"x": 0.04918032786885246, "open": 0.8214285714285714, "close": 0.8482142857142857, "high": 0.7857142857142857, "low": 0.8839285714285714, "width": 0.0095}, {"x": 0.06557377049180328, "open": 0.8571428571428571, "close": 0.8839285714285714, "high": 0.8125, "low": 0.9017857142857143, "width": 0.0095}, {"x": 0.08196721311475409, "open": 0.8839285714285714, "close": 0.8660714285714286, "high": 0.8482142857142857, "low": 0.9107142857142857, "width": 0.0095}, {"x": 0.09836065573770492, "open": 0.8571428571428571, "close": 0.8214285714285714, "high": 0.7946428571428571, "low": 0.8928571428571429, "width": 0.0095}, {"x": 0.11475409836065574, "open": 0.8303571428571429, "close": 0.7857142857142857, "high": 0.75, "low": 0.8482142857142857, "width": 0.0095}, {"x": 0.13114754098360656, "open": 0.7857142857142857, "close": 0.8125, "high": 0.7410714285714286, "low": 0.8392857142857143, "width": 0.0095}, {"x": 0.14754098360655737, "open": 0.8035714285714286, "close": 0.7678571428571429, "high": 0.75, "low": 0.8392857142857143, "width": 0.0095}, {"x": 0.16393442622950818, "open": 0.7767857142857143, "close": 0.7410714285714286, "high": 0.7142857142857143, "low": 0.7946428571428571, "width": 0.0095}, {"x": 0.18032786885245902, "open": 0.7410714285714286, "close": 0.7857142857142857, "high": 0.7053571428571429, "low": 0.8125, "width": 0.0095}, {"x": 0.19672131147540983, "open": 0.7767857142857143, "close": 0.8214285714285714, "high": 0.7321428571428571, "low": 0.8571428571428571, "width": 0.0095}, {"x": 0.21311475409836064, "open": 0.8303571428571429, "close": 0.8035714285714286, "high": 0.7857142857142857, "low": 0.8482142857142857, "width": 0.0095}, {"x": 0.22950819672131148, "open": 0.8035714285714286, "close": 0.7589285714285714, "high": 0.7321428571428571, "low": 0.8303571428571429, "width": 0.0095}, {"x": 0.2459016393442623, "open": 0.75, "close": 0.7767857142857143, "high": 0.7142857142857143, "low": 0.8125, "width": 0.0095}, {"x": 0.26229508196721313, "open": 0.7857142857142857, "close": 0.7142857142857143, "high": 0.6696428571428571, "low": 0.8035714285714286, "width": 0.0095}, {"x": 0.2786885245901639, "open": 0.7142857142857143, "close": 0.6875, "high": 0.6696428571428571, "low": 0.7410714285714286, "width": 0.0095}, {"x": 0.29508196721311475, "open": 0.6785714285714286, "close": 0.6517857142857143, "high": 0.625, "low": 0.7142857142857143, "width": 0.0095}, {"x": 0.3114754098360656, "open": 0.6607142857142857, "close": 0.6785714285714286, "high": 0.625, "low": 0.6964285714285714, "width": 0.0095}, {"x": 0.32786885245901637, "open": 0.6785714285714286, "close": 0.6428571428571429, "high": 0.5982142857142857, "low": 0.7053571428571429, "width": 0.0095}, {"x": 0.3442622950819672, "open": 0.6339285714285714, "close": 0.7053571428571429, "high": 0.6160714285714286, "low": 0.7410714285714286, "width": 0.0095}, {"x": 0.36065573770491804, "open": 0.7142857142857143, "close": 0.7321428571428571, "high": 0.6875, "low": 0.75, "width": 0.0095}, {"x": 0.3770491803278688, "open": 0.7321428571428571, "close": 0.6964285714285714, "high": 0.6607142857142857, "low": 0.7589285714285714, "width": 0.0095}, {"x": 0.39344262295081966, "open": 0.6875, "close": 0.7232142857142857, "high": 0.6428571428571429, "low": 0.7589285714285714, "width": 0.0095}, {"x": 0.4098360655737705, "open": 0.7321428571428571, "close": 0.6428571428571429, "high": 0.625, "low": 0.75, "width": 0.0095}, {"x": 0.4262295081967213, "open": 0.6428571428571429, "close": 0.5982142857142857, "high": 0.5714285714285714, "low": 0.6696428571428571, "width": 0.0095}, {"x": 0.4426229508196721, "open": 0.5892857142857143, "close": 0.6160714285714286, "high": 0.5535714285714286, "low": 0.6517857142857143, "width": 0.0095}, {"x": 0.45901639344262296, "open": 0.625, "close": 0.5714285714285714, "high": 0.5267857142857143, "low": 0.6428571428571429, "width": 0.0095}, {"x": 0.47540983606557374, "open": 0.5714285714285714, "close": 0.5178571428571429, "high": 0.5, "low": 0.5982142857142857, "width": 0.0095}, {"x": 0.4918032786885246, "open": 0.5089285714285714, "close": 0.5625, "high": 0.48214285714285715, "low": 0.5982142857142857, "width": 0.0095}, {"x": 0.5081967213114754, "open": 0.5714285714285714, "close": 0.5446428571428571, "high": 0.5089285714285714, "low": 0.5892857142857143, "width": 0.0095}, {"x": 0.5245901639344263, "open": 0.5446428571428571, "close": 0.5892857142857143, "high": 0.5, "low": 0.6160714285714286, "width": 0.0095}, {"x": 0.5409836065573771, "open": 0.5803571428571429, "close": 0.6071428571428571, "high": 0.5625, "low": 0.6428571428571429, "width": 0.0095}, {"x": 0.5573770491803278, "open": 0.6160714285714286, "close": 0.5446428571428571, "high": 0.5178571428571429, "low": 0.6339285714285714, "width": 0.0095}, {"x": 0.5737704918032787, "open": 0.5446428571428571, "close": 0.5, "high": 0.4642857142857143, "low": 0.5714285714285714, "width": 0.0095}, {"x": 0.5901639344262295, "open": 0.49107142857142855, "close": 0.4642857142857143, "high": 0.41964285714285715, "low": 0.5267857142857143, "width": 0.0095}, {"x": 0.6065573770491803, "open": 0.4732142857142857, "close": 0.5089285714285714, "high": 0.45535714285714285, "low": 0.5267857142857143, "width": 0.0095}, {"x": 0.6229508196721312, "open": 0.5089285714285714, "close": 0.48214285714285715, "high": 0.45535714285714285, "low": 0.5357142857142857, "width": 0.0095}, {"x": 0.639344262295082, "open": 0.4732142857142857, "close": 0.42857142857142855, "high": 0.39285714285714285, "low": 0.5089285714285714, "width": 0.0095}, {"x": 0.6557377049180327, "open": 0.4375, "close": 0.44642857142857145, "high": 0.39285714285714285, "low": 0.4642857142857143, "width": 0.0095}, {"x": 0.6721311475409836, "open": 0.44642857142857145, "close": 0.39285714285714285, "high": 0.375, "low": 0.4732142857142857, "width": 0.0095}, {"x": 0.6885245901639344, "open": 0.38392857142857145, "close": 0.32142857142857145, "high": 0.29464285714285715, "low": 0.41964285714285715, "width": 0.0095}, {"x": 0.7049180327868853, "open": 0.33035714285714285, "close": 0.35714285714285715, "high": 0.29464285714285715, "low": 0.375, "width": 0.0095}, {"x": 0.7213114754098361, "open": 0.35714285714285715, "close": 0.4017857142857143, "high": 0.3125, "low": 0.42857142857142855, "width": 0.0095}, {"x": 0.7377049180327869, "open": 0.39285714285714285, "close": 0.36607142857142855, "high": 0.3482142857142857, "low": 0.42857142857142855, "width": 0.0095}, {"x": 0.7540983606557377, "open": 0.375, "close": 0.3125, "high": 0.2857142857142857, "low": 0.39285714285714285, "width": 0.0095}, {"x": 0.7704918032786885, "open": 0.3125, "close": 0.26785714285714285, "high": 0.23214285714285715, "low": 0.3392857142857143, "width": 0.0095}, {"x": 0.7868852459016393, "open": 0.25892857142857145, "close": 0.29464285714285715, "high": 0.21428571428571427, "low": 0.33035714285714285, "width": 0.0095}, {"x": 0.8032786885245902, "open": 0.30357142857142855, "close": 0.24107142857142858, "high": 0.22321428571428573, "low": 0.32142857142857145, "width": 0.0095}, {"x": 0.819672131147541, "open": 0.24107142857142858, "close": 0.21428571428571427, "high": 0.1875, "low": 0.26785714285714285, "width": 0.0095}, {"x": 0.8360655737704918, "open": 0.20535714285714285, "close": 0.26785714285714285, "high": 0.16964285714285715, "low": 0.30357142857142855, "width": 0.0095}, {"x": 0.8524590163934426, "open": 0.2767857142857143, "close": 0.19642857142857142, "high": 0.15178571428571427, "low": 0.29464285714285715, "width": 0.0095}, {"x": 0.8688524590163934, "open": 0.19642857142857142, "close": 0.16071428571428573, "high": 0.14285714285714285, "low": 0.22321428571428573, "width": 0.0095}, {"x": 0.8852459016393442, "open": 0.15178571428571427, "close": 0.20535714285714285, "high": 0.125, "low": 0.24107142857142858, "width": 0.0095}, {"x": 0.9016393442622951, "open": 0.21428571428571427, "close": 0.15178571428571427, "high": 0.11607142857142858, "low": 0.23214285714285715, "width": 0.0095}, {"x": 0.9180327868852459, "open": 0.15178571428571427, "close": 0.11607142857142858, "high": 0.07142857142857142, "low": 0.17857142857142858, "width": 0.0095}, {"x": 0.9344262295081968, "open": 0.10714285714285714, "close": 0.16071428571428573, "high": 0.08928571428571429, "low": 0.19642857142857142, "width": 0.0095}, {"x": 0.9508196721311475, "open": 0.16964285714285715, "close": 0.13392857142857142, "high": 0.10714285714285714, "low": 0.1875, "width": 0.0095}], "trend": "up", "count": 58, "sampleCount": 40, "volatility": "medium", "observation": "На выбранном участке цена в целом росла.", "resistance": 0.19821, "support": 0.70179, "details": {"comparisonCount": 8, "shift": 77, "typicalRange": 16, "resistanceTurns": 0, "supportTurns": 0, "position": "above", "structure": "rising", "impulse": "up", "impulseCount": 8, "impulseShift": 7, "zones": {"resistance": [0.17893, 0.2175], "support": [0.6825, 0.72107]}, "zoneEvent": {"kind": "held", "side": "resistance"}, "efficiency": 32, "spacingGaps": 0, "recentGap": false, "rangeActivity": {"state": "steady", "change": 9, "earlier": 14.94, "recent": 16.23, "groupSize": 10, "excluded": 0}, "candlePattern": {"kind": "bearishEngulfing", "zone": "resistance", "body": 50, "upperWick": 17, "lowerWick": 33}}}}</script>
   <script id="standalone-analyzer" type="text/plain">
 const noCandles = "Не удалось выделить ряд свечей. Обрежьте снимок до основного графика с красными и зелёными свечами и попробуйте ещё раз.";
 
@@ -974,14 +1090,77 @@ function zoneEvent(candles, resistance, support, margin, recentGap) {
   return { kind: "none", side: "" };
 }
 
-function summarize(candles) {
-  const recent = candles.slice(-40);
+function rangeActivity(highs, lows, closes, wideSpacing, span) {
+  const ranges = lows.slice(1, -1).map((low, index) => {
+    if (wideSpacing[index]) return null;
+    const high = highs[index + 1];
+    return Math.max(low - high, Math.abs(high - closes[index]), Math.abs(low - closes[index]));
+  });
+  const groupSize = Math.min(10, Math.floor(ranges.length / 2));
+  const first = ranges.slice(-2 * groupSize, -groupSize).filter((range) => range !== null);
+  const last = ranges.slice(-groupSize).filter((range) => range !== null);
+  if (Math.min(first.length, last.length) < Math.max(4, Math.ceil(groupSize * .75))) return null;
+  const earlier = percentile(first, .5);
+  const recent = percentile(last, .5);
+  const ratio = recent / earlier;
+  return {
+    state: ratio >= 1.3 ? "expanding" : ratio <= .75 ? "contracting" : "steady",
+    change: Math.round((ratio - 1) * 100),
+    earlier: Number((earlier * 100 / span).toFixed(2)),
+    recent: Number((recent * 100 / span).toFixed(2)),
+    groupSize,
+    excluded: 2 * groupSize - first.length - last.length,
+  };
+}
+
+function candlePattern(candles, wideSpacing, resistance, support) {
+  const [previous, closed] = candles.slice(-3, -1);
+  const history = candles.slice(0, -3);
+  const typicalRange = percentile(history.map((candle) => candle.low - candle.high), .5);
+  const typicalBody = percentile(history.map((candle) => Math.abs(candle.close - candle.open)), .5);
+  const span = closed.low - closed.high;
+  const top = Math.min(closed.open, closed.close);
+  const bottom = Math.max(closed.open, closed.close);
+  const previousTop = Math.min(previous.open, previous.close);
+  const previousBottom = Math.max(previous.open, previous.close);
+  const body = bottom - top;
+  const previousBody = previousBottom - previousTop;
+  const upper = Math.max(0, top - closed.high);
+  const lower = Math.max(0, closed.low - bottom);
+  const margin = typicalRange * .04;
+  const paired = !wideSpacing.at(-2) &&
+    (closed.close - closed.open) * (previous.close - previous.open) < 0 &&
+    previousBody >= typicalBody * .35 &&
+    body >= Math.max(typicalBody, previousBody * 1.2) &&
+    top <= previousTop + margin && bottom >= previousBottom - margin;
+  let kind = "none";
+  if (span >= typicalRange * .65) {
+    if (paired) kind = closed.close < closed.open ? "bullishEngulfing" : "bearishEngulfing";
+    else if (upper >= Math.max(body * 2.1, span * .55) && lower <= span * .18) kind = "upperWick";
+    else if (lower >= Math.max(body * 2.1, span * .55) && upper <= span * .18) kind = "lowerWick";
+    else if (body <= span * .12) kind = "doji";
+  }
+  const touchesResistance = closed.high <= resistance[1] && closed.low >= resistance[0];
+  const touchesSupport = closed.high <= support[1] && closed.low >= support[0];
+  const zone = touchesResistance && touchesSupport ? "both" : touchesResistance ? "resistance" : touchesSupport ? "support" : "";
+  return {
+    kind,
+    zone,
+    body: Math.round(body * 100 / span),
+    upperWick: Math.round(upper * 100 / span),
+    lowerWick: Math.round(lower * 100 / span),
+  };
+}
+
+function summarize(candles, sampleLimit = 40) {
+  const recent = candles.slice(-sampleLimit);
   const highs = recent.map((candle) => candle.high);
   const lows = recent.map((candle) => candle.low);
   const closes = recent.map((candle) => candle.close);
   const gaps = recent.slice(1).map((candle, index) => candle.x - recent[index].x);
   const wideThreshold = percentile(gaps, 0.5) * 1.55;
-  const recentGap = gaps.slice(-2).some((gap) => gap > wideThreshold);
+  const wideSpacing = gaps.map((gap) => gap > wideThreshold);
+  const recentGap = wideSpacing.slice(-2).some(Boolean);
   const horizontalSpan = recent.at(-1).x - recent[0].x;
   const span = Math.max(...lows) - Math.min(...highs);
   const window = Math.max(2, Math.floor(recent.length / 5));
@@ -1062,13 +1241,23 @@ function summarize(candles) {
       zones: { resistance: resistanceBand, support: supportBand },
       zoneEvent: event,
       efficiency,
-      spacingGaps: gaps.filter((gap) => gap > wideThreshold).length,
+      spacingGaps: wideSpacing.filter(Boolean).length,
       recentGap,
+      rangeActivity: rangeActivity(highs, lows, closes, wideSpacing, span),
+      candlePattern: candlePattern(recent, wideSpacing, resistanceBand, supportBand),
     },
   };
 }
 
-self.onmessage = ({ data: { pixels, width, height } }) => {
+self.onmessage = ({ data: { pixels, width, height, candles: recognized, sampleLimit } }) => {
+  if (recognized) {
+    try {
+      self.postMessage({ report: summarize(recognized, sampleLimit) });
+    } catch (error) {
+      self.postMessage({ error: error.message });
+    }
+    return;
+  }
   const red = new Uint8Array(width * height);
   const green = new Uint8Array(width * height);
   for (let i = 0; i < red.length; i++) {
@@ -1096,6 +1285,8 @@ const el = (id) => document.getElementById(id);
 const state = {
   file: null, request: null, demo: null, current: null,
   levels: true, photoUrl: null, botUsername: "", pointer: null, worker: null,
+  windowRequest: null,
+  patternFocus: false,
 };
 const settings = el("standalone-settings");
 const embedded = settings ? JSON.parse(settings.textContent) : null;
@@ -1122,6 +1313,7 @@ const structures = {
 const impulseNames = { up: "Движение вверх", down: "Движение вниз", flat: "Слабое движение" };
 const storageKey = "candle-lab-history-v1";
 const buttons = [...document.querySelectorAll("[data-view]")];
+const windowButtons = [...document.querySelectorAll("[data-window]")];
 const canvas = el("chart");
 const ctx = canvas.getContext("2d");
 const chartPhoto = el("chart-photo");
@@ -1150,9 +1342,18 @@ function setBusy(busy) {
   el("analyze-action").disabled = busy;
   el("crop-action").disabled = busy;
   el("analyze-action").querySelector("span").textContent = busy ? "Анализируем…" : "Проанализировать";
+  for (const button of windowButtons) button.disabled = busy;
+}
+
+function cancelWindowRequest() {
+  if (!state.windowRequest) return;
+  state.windowRequest.abort();
+  state.windowRequest = null;
+  if (state.current) renderWindowControl(state.current.report);
 }
 
 function selectFile(file) {
+  cancelWindowRequest();
   state.request?.abort();
   state.request = null;
   setBusy(false);
@@ -1254,6 +1455,19 @@ function readHistory() {
 function saveToHistory(entry) {
   try {
     localStorage.setItem(storageKey, JSON.stringify([entry, ...readHistory()].slice(0, 12)));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function updateSavedReport(entry, changes) {
+  const history = readHistory();
+  const index = history.findIndex((item) => item.date === entry.date && item.title === entry.title);
+  if (index === -1) return false;
+  history[index] = { ...history[index], ...changes };
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(history));
     return true;
   } catch {
     return false;
@@ -1462,14 +1676,123 @@ function renderPriceLabels() {
   }
 }
 
+function renderWindowControl(report) {
+  const uniqueCounts = new Set();
+  for (const button of windowButtons) {
+    const count = Math.min(Number(button.dataset.window), report.count);
+    button.hidden = uniqueCounts.has(count);
+    uniqueCounts.add(count);
+    button.textContent = count;
+    button.setAttribute("aria-pressed", String(report.sampleCount === count));
+  }
+  el("window-options").hidden = uniqueCounts.size < 2;
+  el("window-status").textContent = "В расчёте " + report.sampleCount + " из " + report.count;
+}
+
+function activityText(activity) {
+  if (!activity) return null;
+  const descriptions = { expanding: "Размах увеличился", contracting: "Размах уменьшился", steady: "Размах близок к прежнему" };
+  const change = new Intl.NumberFormat("ru-RU", { signDisplay: "exceptZero" }).format(activity.change) + "%";
+  const note = "Две группы по " + activity.groupSize + " закрытых свечей. Полосы показывают долю размаха всего окна." +
+    (activity.excluded ? " Исключены интервалы с возможными пропусками." : "");
+  return { title: descriptions[activity.state], change, note };
+}
+
+function renderActivity(details) {
+  const panel = el("range-activity");
+  panel.hidden = !details || !("rangeActivity" in details);
+  if (panel.hidden) return;
+  const activity = details.rangeActivity;
+  const description = activityText(activity);
+  const change = el("activity-change");
+  change.hidden = !description;
+  el("activity-comparison").hidden = !description;
+  if (!description) {
+    el("activity-value").textContent = "Недостаточно свечей для сравнения";
+    el("activity-note").textContent = "Для оценки нужны две группы хотя бы по четыре закрытых свечи с читаемыми промежутками.";
+    return;
+  }
+  el("activity-value").textContent = description.title;
+  change.textContent = description.change;
+  change.dataset.activity = activity.state;
+  el("activity-note").textContent = description.note;
+  const max = Math.max(activity.earlier, activity.recent, .01);
+  for (const key of ["earlier", "recent"]) {
+    el("activity-" + key).textContent = activity[key].toLocaleString("ru-RU", { maximumFractionDigits: 2 }) + "%";
+    el("activity-" + key + "-bar").style.width = activity[key] / max * 100 + "%";
+  }
+}
+
+function describePattern(pattern) {
+  if (!pattern) return null;
+  const descriptions = {
+    bullishEngulfing: ["Бычье поглощение", "Тело растущей свечи перекрыло тело предыдущей падающей."],
+    bearishEngulfing: ["Медвежье поглощение", "Тело падающей свечи перекрыло тело предыдущей растущей."],
+    doji: ["Доджи", "Цены открытия и закрытия близки, поэтому тело занимает малую часть свечи."],
+    upperWick: ["Длинная верхняя тень", "Цена поднималась заметно выше тела свечи, а к закрытию вернулась вниз."],
+    lowerWick: ["Длинная нижняя тень", "Цена опускалась заметно ниже тела свечи, а к закрытию поднялась."],
+    none: ["Тело и тени", "Пропорции последней завершённой свечи перед правой отметкой."],
+  };
+  const locations = {
+    resistance: "Свеча пересекает зону сопротивления.",
+    support: "Свеча пересекает зону поддержки.",
+    both: "Свеча пересекает обе зоны.",
+  };
+  const [label, note] = descriptions[pattern.kind];
+  const ratios = "Тело " + pattern.body + "% · верхняя тень " + pattern.upperWick + "% · нижняя " + pattern.lowerWick + "%";
+  return { label, note, ratios, location: locations[pattern.zone] ?? "" };
+}
+
+function patternCandles(report) {
+  const pattern = report?.details?.candlePattern;
+  if (!pattern) return [];
+  const count = pattern.kind === "bullishEngulfing" || pattern.kind === "bearishEngulfing" ? 2 : 1;
+  return report.candles.slice(-count - 1, -1);
+}
+
+function renderPattern(report) {
+  const view = describePattern(report.details?.candlePattern);
+  el("pattern-card").hidden = !view;
+  if (!view) return;
+  for (const key of ["label", "note", "ratios", "location"]) {
+    const id = key === "label" ? "pattern-value" : "pattern-" + key;
+    el(id).textContent = view[key];
+  }
+  el("pattern-location").hidden = !view.location;
+  const shapes = patternCandles(report);
+  const top = Math.min(...shapes.map((candle) => candle.high));
+  const bottom = Math.max(...shapes.map((candle) => candle.low));
+  const toPercent = (value) => (value - top) * 100 / (bottom - top);
+  const previous = el("pattern-previous");
+  previous.hidden = shapes.length < 2;
+  const glyphs = shapes.length === 2 ? [previous, el("pattern-closed")] : [el("pattern-closed")];
+  for (const [index, candle] of shapes.entries()) {
+    const glyph = glyphs[index];
+    glyph.dataset.direction = candle.close <= candle.open ? "up" : "down";
+    const wick = glyph.querySelector("i");
+    wick.style.top = toPercent(candle.high) + "%";
+    wick.style.height = toPercent(candle.low) - toPercent(candle.high) + "%";
+    const body = glyph.querySelector("b");
+    body.style.top = toPercent(Math.min(candle.open, candle.close)) + "%";
+    body.style.height = Math.abs(toPercent(candle.close) - toPercent(candle.open)) + "%";
+  }
+}
+
 function showReport(entry, source, photo = null) {
+  cancelWindowRequest();
   if (priceScaleDialog.open) priceScaleDialog.close();
-  if (state.photoUrl) URL.revokeObjectURL(state.photoUrl);
-  state.photoUrl = photo ? URL.createObjectURL(photo) : null;
-  state.current = { ...entry, source };
+  if (photo !== state.current?.photo) {
+    if (state.photoUrl) URL.revokeObjectURL(state.photoUrl);
+    state.photoUrl = photo ? URL.createObjectURL(photo) : null;
+  }
+  state.current = { ...entry, source, photo };
   state.pointer = null;
+  state.patternFocus = false;
   const isDemo = source === "demo";
   const { report, title } = entry;
+  renderWindowControl(report);
+  renderActivity(report.details);
+  renderPattern(report);
   el("source-tag").lastChild.textContent = isDemo ? " Демо" : source === "history" ? " Из истории" : " Ваш снимок";
   el("instrument-name").textContent = title;
   el("instrument-meta").textContent = isDemo ? "Демо-график · 1 мин" : source === "history"
@@ -1579,19 +1902,7 @@ function updateCalibration(calibration) {
   const current = state.current;
   if (!current || current.source === "demo") return;
   current.calibration = calibration;
-  const history = readHistory();
-  const saved = history.find((item) => item.date === current.date && item.title === current.title);
-  current.calibrationSaved = false;
-  if (saved) {
-    if (calibration) saved.calibration = calibration;
-    else delete saved.calibration;
-    try {
-      localStorage.setItem(storageKey, JSON.stringify(history));
-      current.calibrationSaved = true;
-    } catch {
-      current.calibrationSaved = false;
-    }
-  }
+  current.calibrationSaved = updateSavedReport(current, { calibration });
   renderPriceLabels();
   updateLevels();
   priceScaleDialog.close();
@@ -1623,6 +1934,8 @@ function downloadReport() {
   const evidence = explainReport(report);
   const structure = describeStructure(report);
   const quality = describeQuality(report.details);
+  const activity = activityText(report.details?.rangeActivity);
+  const pattern = describePattern(report.details?.candlePattern);
   const time = new Date(date ?? Date.now());
   const lines = [
     "DarkProjectAi · Технический разбор",
@@ -1657,6 +1970,12 @@ function downloadReport() {
       "Реакция у зоны — " + quality.title + ". " + quality.note,
     );
     if (quality.spacing) lines.push(quality.spacing);
+    lines.push("");
+  }
+  if (activity) lines.push("Динамика размаха — " + activity.title + " (" + activity.change + "). " + activity.note, "");
+  if (pattern) {
+    lines.push("Форма закрытой свечи — " + pattern.label + ". " + pattern.note, pattern.ratios);
+    if (pattern.location) lines.push(pattern.location);
     lines.push("");
   }
   if (evidence) lines.push(evidence.trend, evidence.swing, evidence.levels, evidence.position);
@@ -1759,13 +2078,15 @@ async function encodeCrop(raster) {
   return image;
 }
 
-function analyzeInBrowser(raster, signal) {
-  const { width, height } = raster.canvas;
-  const { data: pixels } = raster.getImageData(0, 0, width, height);
+function requestAnalysis(payload, signal, transfer = []) {
   if (!state.worker) {
-    const url = URL.createObjectURL(new Blob([el("standalone-analyzer").textContent], { type: "text/javascript" }));
-    try { state.worker = new Worker(url); }
-    finally { URL.revokeObjectURL(url); }
+    if (embedded) {
+      const url = URL.createObjectURL(new Blob([el("standalone-analyzer").textContent], { type: "text/javascript" }));
+      try { state.worker = new Worker(url); }
+      finally { URL.revokeObjectURL(url); }
+    } else {
+      state.worker = new Worker("./static/analyze-worker.js");
+    }
   }
   const worker = state.worker;
   return new Promise((resolve, reject) => {
@@ -1794,8 +2115,36 @@ function analyzeInBrowser(raster, signal) {
       reject(new Error("Не удалось запустить анализ в браузере. Попробуйте ещё раз."));
     };
     signal.addEventListener("abort", abort, { once: true });
-    worker.postMessage({ pixels, width, height }, [pixels.buffer]);
+    worker.postMessage(payload, transfer);
   });
+}
+
+function analyzeInBrowser(raster, signal) {
+  const { width, height } = raster.canvas;
+  const { data: pixels } = raster.getImageData(0, 0, width, height);
+  return requestAnalysis({ pixels, width, height }, signal, [pixels.buffer]);
+}
+
+async function recalculateWindow(sampleLimit) {
+  const entry = state.current;
+  if (!entry || state.request) return;
+  cancelWindowRequest();
+  if (Math.min(sampleLimit, entry.report.count) === entry.report.sampleCount) return;
+  const controller = new AbortController();
+  state.windowRequest = controller;
+  el("window-status").textContent = "Пересчитываем…";
+  try {
+    const report = await requestAnalysis({ candles: entry.report.candles, sampleLimit }, controller.signal);
+    if (state.windowRequest !== controller || state.current !== entry) return;
+    state.windowRequest = null;
+    const saved = entry.source === "demo" || updateSavedReport(entry, { report });
+    showReport({ ...entry, report }, entry.source, entry.photo);
+    if (!saved) el("window-status").textContent += " · Только на этой странице";
+  } catch {
+    if (state.windowRequest !== controller) return;
+    state.windowRequest = null;
+    el("window-status").textContent = "Пересчёт прерван. Попробуйте ещё раз.";
+  }
 }
 
 async function analyzeOnServer(image, mime, signal) {
@@ -1816,6 +2165,7 @@ async function runAnalysis() {
     return;
   }
   if (state.request) return;
+  cancelWindowRequest();
   const selected = state.file;
   const { crop } = selected;
   const controller = new AbortController();
@@ -1853,9 +2203,43 @@ async function runAnalysis() {
   }
 }
 
+function windowBoundary(report) {
+  if (!report) return 0;
+  const leftOut = report.count - report.sampleCount;
+  return leftOut > 0 ? (report.candles[leftOut - 1].x + report.candles[leftOut].x) / 2 : 0;
+}
+
+function patternBounds(report) {
+  const candles = state.patternFocus ? patternCandles(report) : [];
+  if (!candles.length) return null;
+  return {
+    left: Math.max(0, Math.min(...candles.map((candle) => candle.x - candle.width / 2))),
+    right: Math.min(1, Math.max(...candles.map((candle) => candle.x + candle.width / 2))),
+    top: Math.min(...candles.map((candle) => candle.high)),
+    bottom: Math.max(...candles.map((candle) => candle.low)),
+  };
+}
+
 function updateLevels() {
   el("levels-action").setAttribute("aria-pressed", String(state.levels));
   document.querySelector(".legend-levels").hidden = !state.levels;
+  const boundary = windowBoundary(state.current?.report);
+  const excluded = el("photo-outside-window");
+  excluded.hidden = !boundary;
+  excluded.style.width = boundary * 100 + "%";
+  el("legend-window").hidden = !boundary;
+  const shape = patternBounds(state.current?.report);
+  const patternOutline = el("photo-pattern");
+  patternOutline.hidden = !shape;
+  el("pattern-clear").hidden = !shape;
+  el("pattern-action").setAttribute("aria-pressed", String(Boolean(shape)));
+  el("pattern-action").querySelector("span").textContent = shape ? "Скрыть выделение" : "Показать на графике";
+  if (shape) {
+    patternOutline.style.left = shape.left * 100 + "%";
+    patternOutline.style.top = shape.top * 100 + "%";
+    patternOutline.style.width = (shape.right - shape.left) * 100 + "%";
+    patternOutline.style.height = (shape.bottom - shape.top) * 100 + "%";
+  }
   const events = state.levels ? zoneEventPoints(state.current?.report) : [];
   el("legend-event").hidden = !events.length;
   for (const [index, id] of ["photo-event", "photo-event-secondary"].entries()) {
@@ -1870,11 +2254,13 @@ function updateLevels() {
   for (const level of ["support", "resistance"]) {
     const mark = el("photo-" + level);
     mark.hidden = !state.levels;
+    mark.style.left = boundary * 100 + "%";
     if (state.current) mark.style.top = state.current.report[level] * 100 + "%";
     const zone = state.current?.report.details?.zones?.[level];
     const band = el("photo-" + level + "-band");
     band.hidden = !state.levels || !zone;
     if (zone) {
+      band.style.left = boundary * 100 + "%";
       band.style.top = zone[0] * 100 + "%";
       band.style.height = (zone[1] - zone[0]) * 100 + "%";
     }
@@ -1946,11 +2332,18 @@ function drawChart() {
   if (!state.current) return;
   const { report } = state.current;
   const candles = report.candles;
+  const boundary = windowBoundary(report);
+  const from = toX(boundary);
+  if (boundary) {
+    ctx.fillStyle = "#08101868";
+    ctx.fillRect(plot.left, plot.top, from - plot.left, height);
+    line(from, plot.top, from, plot.bottom, "#72949c", [3, 4]);
+  }
   if (state.levels && report.details?.zones) {
     for (const [level, color] of [["resistance", "#f5bd7840"], ["support", "#38dec136"]]) {
       const [top, bottom] = report.details.zones[level];
       ctx.fillStyle = color;
-      ctx.fillRect(plot.left, toY(top), width, Math.max(1, toY(bottom) - toY(top)));
+      ctx.fillRect(from, toY(top), plot.right - from, Math.max(1, toY(bottom) - toY(top)));
     }
   }
   const bodyWidth = isDemo ? Math.max(2, width * .0095) : null;
@@ -1958,10 +2351,12 @@ function drawChart() {
     const x = toX(candle.x);
     const color = candle.close <= candle.open ? "#6de7ad" : "#f59187";
     const bar = bodyWidth ?? Math.max(1, width * candle.width);
+    ctx.globalAlpha = candle.x < boundary ? .46 : 1;
     line(x, toY(candle.high), x, toY(candle.low), color);
     ctx.fillStyle = color;
     ctx.fillRect(x - bar / 2, toY(Math.min(candle.open, candle.close)), bar, Math.max(1, Math.abs(candle.close - candle.open) * height));
   }
+  ctx.globalAlpha = 1;
   if (state.levels) {
     drawLevel(report.resistance, "Сопротивление", "#f4bf83", "#3d3327");
     drawLevel(report.support, "Поддержка", "#8aeaca", "#203d3b");
@@ -1983,6 +2378,16 @@ function drawChart() {
   ctx.setLineDash([]);
   ctx.strokeStyle = "#2c6e60";
   ctx.stroke();
+  const pattern = patternBounds(report);
+  if (pattern) {
+    ctx.save();
+    ctx.strokeStyle = "#a9d8ff";
+    ctx.lineWidth = 1.5;
+    ctx.setLineDash([3, 3]);
+    ctx.strokeRect(toX(pattern.left) - 4, toY(pattern.top) - 4,
+      toX(pattern.right) - toX(pattern.left) + 8, toY(pattern.bottom) - toY(pattern.top) + 8);
+    ctx.restore();
+  }
   if (state.pointer && (isDemo || calibration) && state.pointer.x < plot.right) {
     const candle = candles.reduce((closest, next) =>
       Math.abs(toX(next.x) - state.pointer.x) < Math.abs(toX(closest.x) - state.pointer.x) ? next : closest
@@ -1997,8 +2402,9 @@ function drawChart() {
 
   function drawLevel(relativeY, label, color, background) {
     const y = toY(relativeY);
-    line(plot.left, y, plot.right, y, color, [4, 4]);
-    chartLabel(label, plot.left + 5, Math.max(plot.top + 9, y - 9), color, background);
+    line(from, y, plot.right, y, color, [4, 4]);
+    const width = ctx.measureText(label).width + 16;
+    chartLabel(label, Math.min(from + 5, plot.right - width), Math.max(plot.top + 9, y - 9), color, background);
     const quote = valueAt(relativeY);
     if (quote !== null) chartLabel(quote, plot.right + 3, y, color, background, axisWidth - 5);
   }
@@ -2052,6 +2458,7 @@ const dropzone = el("dropzone");
 const input = el("file-input");
 dropzone.onclick = () => input.click();
 el("price-scale-action").onclick = openPriceScale;
+for (const button of windowButtons) button.onclick = () => recalculateWindow(Number(button.dataset.window));
 el("price-scale-close").onclick = () => priceScaleDialog.close();
 el("price-scale-form").onsubmit = applyPriceScale;
 el("price-scale-form").oninput = () => { el("scale-error").hidden = true; };
@@ -2139,10 +2546,24 @@ window.addEventListener("paste", (event) => {
 });
 el("analyze-action").onclick = runAnalysis;
 el("export-action").onclick = downloadReport;
-el("report-jump").onclick = () => {
-  const title = el("report-title");
+function jumpTo(id) {
+  const title = el(id);
   title.focus({ preventScroll: true });
   title.scrollIntoView({ block: "start" });
+}
+el("report-jump").onclick = () => jumpTo("report-title");
+for (const button of document.querySelectorAll("[data-report-target]")) {
+  button.onclick = () => jumpTo(button.dataset.reportTarget);
+}
+el("pattern-action").onclick = () => {
+  state.patternFocus = !state.patternFocus;
+  updateLevels();
+  if (state.patternFocus) jumpTo("chart-title");
+};
+el("pattern-clear").onclick = () => {
+  el("chart-title").focus({ preventScroll: true });
+  state.patternFocus = false;
+  updateLevels();
 };
 el("demo-action").onclick = () => showDemo(true);
 el("levels-action").onclick = () => {
@@ -2151,7 +2572,7 @@ el("levels-action").onclick = () => {
 };
 el("help-action").onclick = () => openDialog("Как это работает", [
   "Загрузите или вставьте снимок с красными и зелёными свечами. Если на нём есть лишние панели, нажмите «Обрезать» и выделите график. Подойдут PNG, JPG и WEBP до 8 МБ.",
-  "Разбор сравнивает, где заканчивались свечи в начале и конце участка. Берутся до 40 последних распознанных свечей. Линии на снимке показывают примерные зоны, а светлая точка отмечает последнюю распознанную свечу.",
+  "Выберите окно из последних распознанных свечей. Линии показывают примерные зоны, а светлая точка отмечает последнюю распознанную свечу. Кнопка в разборе формы выделяет завершённую свечу.",
   "Снимок нужен только для анализа. Результат без изображения сохраняется в истории на вашем устройстве.",
 ], "i-help");
 el("telegram-action").onclick = openTelegram;
