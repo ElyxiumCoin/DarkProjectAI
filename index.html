@@ -334,6 +334,16 @@ h1 span { color: var(--accent); }
 .window-options button:hover { border-color: #46636b; color: var(--ink); }
 .window-options button[aria-pressed="true"] { border-color: #477768; background: #284d46; color: #d5ffe9; }
 .window-options button:disabled { opacity: .55; cursor: wait; }
+.plot-tools { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 7px; margin-bottom: 8px; }
+.plot-actions { display: flex; flex-wrap: wrap; justify-content: end; gap: 6px; margin-left: auto; }
+.photo-markup-toggle[aria-pressed="true"] { border-color: #4b7a6d; background: #23423a; color: #dcffed; }
+.chart-views { display: inline-flex; gap: 3px; padding: 3px; border: 1px solid #2d4650; border-radius: 8px; background: #0e1c25; }
+.chart-views button { display: flex; align-items: center; gap: 5px; min-height: 26px; padding: 2px 8px; border: 1px solid transparent; border-radius: 5px; background: none; color: var(--muted); font-size: 11px; font-weight: 800; }
+.chart-views button:hover { border-color: #547780; color: var(--ink); }
+.chart-views button[aria-pressed="true"] { border-color: #3b6962; background: #25463f; color: #d8fff0; }
+.chart-views button svg { width: 13px; height: 13px; }
+.inspect-toggle { margin-left: auto; min-height: 30px; }
+.inspect-toggle[aria-expanded="true"] { border-color: #587e94; background: #25455a; color: #deeffc; }
 .chart-instrument { display: flex; align-items: center; min-width: 0; gap: 9px; }
 .chart-instrument > div { min-width: 0; }
 .instrument-icon { display: grid; place-items: center; width: 35px; height: 35px; flex-shrink: 0; border-radius: 8px; border: 1px solid #2b5954; background: #1a3738; color: var(--green); }
@@ -358,6 +368,8 @@ h1 span { color: var(--accent); }
 .legend-last { background: #e5fff1; box-shadow: 0 0 0 1px #2c6e60; }
 #legend-event i { width: 8px; height: 8px; border: 1px solid #ffd186; }
 #legend-window i { width: 10px; height: 7px; border-radius: 1px; border: 1px solid #6e8a94; background: #2a3d49; }
+#legend-photo-window i { width: 13px; height: 5px; border-top: 2px solid #b2ead9; border-inline: 1px solid #b2ead9; border-radius: 2px 2px 0 0; }
+#legend-gap i { width: 10px; height: 7px; border-radius: 1px; border: 1px dashed #d2a76b; background: #edb77630; }
 .pattern-clear { display: inline-flex; align-items: center; gap: 5px; padding: 3px 5px; border: 1px solid #48708b; border-radius: 4px; background: #203744; color: #c1e9ff; font-size: 10px; font-weight: 800; }
 .pattern-clear:hover { background: #315269; }
 .pattern-clear svg { width: 11px; height: 11px; }
@@ -368,16 +380,49 @@ h1 span { color: var(--accent); }
 .report-jump svg { width: 13px; height: 13px; transform: rotate(90deg); }
 .photo-holder { position: relative; max-width: 100%; margin: 5px 0 12px; overflow: hidden; border-radius: 5px; }
 .photo-holder img { display: block; width: auto; height: auto; max-width: 100%; max-height: 480px; }
-.photo-outside-window { position: absolute; top: 0; bottom: 0; left: 0; border-right: 1px dashed #a3c5cd; background: #10202c75; pointer-events: none; }
+.photo-overlays { position: absolute; inset: 0; pointer-events: none; }
+.photo-outside-window { position: absolute; top: 0; bottom: 0; border-right: 1px dashed #a3c5cd85; background: #10202c20; }
+.photo-window { position: absolute; top: 3px; height: 6px; border-top: 1px solid #b0ebd1d9; border-inline: 1px solid #b0ebd1d9; border-radius: 2px 2px 0 0; }
 .photo-zone { position: absolute; left: 0; right: 0; pointer-events: none; }
-.photo-zone.resistance { background: #f5bd7840; }
-.photo-zone.support { background: #38dec136; }
-.photo-level { position: absolute; left: 0; right: 0; border-top: 2px dashed currentColor; color: #ffca8b; pointer-events: none; }
+.photo-zone.resistance { background: #f5bd782c; }
+.photo-zone.support { background: #38dec126; }
+.photo-level { position: absolute; left: 0; right: 0; border-top: 1px dashed currentColor; color: #ffca8b; opacity: .84; pointer-events: none; }
 .photo-level.support { color: #9af0ce; }
-.photo-level span { position: absolute; right: 0; max-width: 90%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; transform: translateY(-100%); background: #112631; border-radius: 4px 4px 0 0; padding: 2px 4px; font-size: 10px; font-weight: 800; }
-.photo-last { position: absolute; width: 9px; height: 9px; transform: translate(-50%, -50%); border: 1px solid #2c6e60; border-radius: 50%; background: #e5fff1; box-shadow: 0 0 0 1px #12252eb3; pointer-events: none; }
-.photo-event { position: absolute; width: 11px; height: 11px; transform: translate(-50%, -50%); border: 2px solid #ffd186; border-radius: 50%; box-shadow: 0 0 0 1px #12252eb3; pointer-events: none; }
-.photo-pattern { position: absolute; outline: 1.5px dashed #a9d8ff; outline-offset: 4px; background: #a9d8ff13; pointer-events: none; }
+.photo-last { position: absolute; width: 7px; height: 7px; transform: translate(-50%, -50%); border: 1px solid #2c6e60; border-radius: 50%; background: #e5fff1; box-shadow: 0 0 0 1px #12252eb3; pointer-events: none; }
+.photo-event { position: absolute; width: 9px; height: 9px; transform: translate(-50%, -50%); border: 1.5px solid #ffd186; border-radius: 50%; box-shadow: 0 0 0 1px #12252eb3; pointer-events: none; }
+.photo-pattern { position: absolute; outline: 1px dashed #a9d8ff; outline-offset: 2px; background: #a9d8ff0d; pointer-events: none; }
+.photo-inspected { position: absolute; top: 0; bottom: 0; border-left: 1px dashed #a6e9ff; box-shadow: 0 0 0 1px #0a253a46; pointer-events: none; }
+.photo-inspected i { position: absolute; display: block; width: 11px; height: 11px; border: 1px solid #d9f4ff; border-radius: 50%; box-shadow: 0 0 0 1px #112b3f; transform: translate(-50%, -50%); }
+.photo-readout { margin: 0 0 8px; }
+.photo-level-key { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin: 0 0 6px; }
+.photo-level-key > div { min-width: 0; display: flex; align-items: baseline; flex-wrap: wrap; gap: 3px 8px; padding: 6px 7px; border: 1px solid #3e4b47; border-radius: 6px; background: #162833; }
+.photo-level-key dt { display: flex; align-items: center; gap: 5px; color: var(--muted); font-size: 10px; font-weight: 750; }
+.photo-level-key dd { margin: 0; color: var(--ink); font-size: 11px; font-weight: 800; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+#photo-coverage { color: var(--muted); font-size: 10px; line-height: 1.5; }
+.plot-holder.inspecting { cursor: crosshair; }
+.candle-inspector { margin: 0 0 12px; padding: 11px; border: 1px solid #3e5d70; border-radius: 9px; background: linear-gradient(145deg, #1c3444, #142733 70%); }
+.inspector-header { display: flex; align-items: start; justify-content: space-between; gap: 8px; }
+.inspector-header h3 { margin: 0; color: #e3f5fd; font-size: 13px; font-weight: 800; }
+.inspector-header p { margin-top: 2px; color: #a8c6d4; font-size: 11px; font-variant-numeric: tabular-nums; }
+.inspector-steps { display: flex; gap: 5px; }
+.inspector-steps button { margin: 0; }
+.inspector-steps button:disabled { opacity: .45; cursor: default; }
+.inspector-steps button:first-child svg { transform: rotate(180deg); }
+.inspector-steps svg { width: 15px; height: 15px; }
+.inspect-slider { display: block; width: 100%; height: 18px; margin: 5px 0 6px; appearance: none; background: none; accent-color: #9de3ff; cursor: ew-resize; }
+.inspect-slider::-webkit-slider-runnable-track { height: 4px; border-radius: 6px; background: linear-gradient(to right, #85d9fd 0 var(--inspect-progress, 0%), #345061 var(--inspect-progress, 0%) 100%); }
+.inspect-slider::-webkit-slider-thumb { width: 14px; height: 14px; margin-top: -5px; appearance: none; border: 1px solid #c2efff; border-radius: 50%; background: #9de3ff; }
+.inspect-slider::-moz-range-track { height: 4px; border-radius: 6px; background: #345061; }
+.inspect-slider::-moz-range-progress { height: 4px; border-radius: 6px; background: #85d9fd; }
+.inspect-slider::-moz-range-thumb { width: 12px; height: 12px; border: 1px solid #c2efff; border-radius: 50%; background: #9de3ff; }
+.inspector-quotes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 0; }
+.inspector-quotes > div { min-width: 0; padding: 6px 8px; border: 1px solid #3a5260; border-radius: 6px; background: #172c39; }
+.inspector-quotes dt { color: var(--muted); font-size: 10px; font-weight: 750; }
+.inspector-quotes dd { margin: 2px 0 0; color: var(--ink); font-size: 12px; font-weight: 800; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.inspect-shape { margin-top: 7px; color: #c5e0ed; font-size: 11px; line-height: 1.45; font-weight: 700; }
+.inspect-shape[data-direction="up"] { color: var(--green); }
+.inspect-shape[data-direction="down"] { color: var(--red); }
+.inspect-note { margin-top: 3px; color: var(--muted); font-size: 10px; line-height: 1.45; }
 .report-context { grid-column: 2; align-self: start; justify-self: end; color: var(--subtle); font-size: 11px; font-weight: 750; text-align: right; }
 .price-scale-status { grid-column: 1; color: var(--accent); font-size: 11px; font-weight: 750; line-height: 1.5; }
 #report-title, #chart-title, .report-column-title { scroll-margin-top: 12px; }
@@ -556,6 +601,7 @@ dialog::backdrop { background: #050e15bb; }
   .analysis-window { flex-wrap: nowrap; }
   .window-label { min-width: 0; display: grid; gap: 2px; }
   .window-options { flex: 0 0 auto; }
+  .inspector-quotes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .scale-points { grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .price-scale-status { grid-column: 1 / -1; }
 }
@@ -688,30 +734,74 @@ dialog::backdrop { background: #050e15bb; }
                 <button type="button" data-window="80" aria-pressed="false">80</button>
               </div>
             </div>
+            <div id="plot-tools" class="plot-tools" hidden>
+              <div id="chart-views" class="chart-views" role="group" aria-label="Вид графика" hidden>
+                <button type="button" data-chart-view="photo" aria-pressed="true"><svg><use href="#i-image"/></svg>Снимок</button>
+                <button type="button" data-chart-view="candles" aria-pressed="false"><svg><use href="#i-candles"/></svg>Свечи</button>
+              </div>
+              <div class="plot-actions">
+                <button type="button" id="photo-markup-toggle" class="small-action photo-markup-toggle" aria-pressed="true" aria-controls="photo-overlays" hidden><svg><use href="#i-ruler"/></svg>Разметка</button>
+                <button type="button" id="inspect-toggle" class="small-action inspect-toggle" aria-expanded="false" aria-controls="candle-inspector"><svg><use href="#i-target"/></svg>Данные свечи</button>
+              </div>
+            </div>
             <div id="plot-holder" class="plot-holder">
               <canvas id="chart" role="img" aria-label="Свечной график"></canvas>
               <div id="photo-holder" class="photo-holder" hidden>
                 <img id="chart-photo" alt="Загруженный снимок графика">
-                <div class="photo-outside-window" id="photo-outside-window" aria-hidden="true" hidden></div>
-                <div class="photo-zone resistance" id="photo-resistance-band" hidden></div>
-                <div class="photo-zone support" id="photo-support-band" hidden></div>
-                <div class="photo-level resistance" id="photo-resistance"><span>Сопротивление</span></div>
-                <div class="photo-level support" id="photo-support"><span>Поддержка</span></div>
-                <div class="photo-event" id="photo-event" aria-hidden="true" hidden></div>
-                <div class="photo-event" id="photo-event-secondary" aria-hidden="true" hidden></div>
-                <div class="photo-last" id="photo-last" aria-hidden="true"></div>
-                <div id="photo-pattern" class="photo-pattern" aria-hidden="true" hidden></div>
+                <div id="photo-overlays" class="photo-overlays" aria-hidden="true">
+                  <div class="photo-outside-window" id="photo-outside-window" hidden></div>
+                  <div class="photo-window" id="photo-window"></div>
+                  <div class="photo-zone resistance" id="photo-resistance-band" hidden></div>
+                  <div class="photo-zone support" id="photo-support-band" hidden></div>
+                  <div class="photo-level resistance" id="photo-resistance"></div>
+                  <div class="photo-level support" id="photo-support"></div>
+                  <div class="photo-event" id="photo-event" hidden></div>
+                  <div class="photo-event" id="photo-event-secondary" hidden></div>
+                  <div class="photo-last" id="photo-last"></div>
+                  <div id="photo-pattern" class="photo-pattern" hidden></div>
+                  <div id="photo-inspected" class="photo-inspected" hidden><i></i></div>
+                </div>
               </div>
             </div>
-            <div class="chart-legend">
-              <span><i class="legend-up"></i> Рост</span>
-              <span><i class="legend-down"></i> Снижение</span>
+            <div id="photo-readout" class="photo-readout" hidden>
+              <dl id="photo-level-key" class="photo-level-key" aria-label="Зоны на снимке">
+                <div><dt><i class="level-dot resistance"></i>Сопротивление</dt><dd id="photo-resistance-summary"></dd></div>
+                <div><dt><i class="level-dot support"></i>Поддержка</dt><dd id="photo-support-summary"></dd></div>
+              </dl>
+              <p id="photo-coverage"></p>
+            </div>
+            <div id="chart-legend" class="chart-legend">
+              <span class="legend-reconstruction"><i class="legend-up"></i> Рост</span>
+              <span class="legend-reconstruction"><i class="legend-down"></i> Снижение</span>
               <span class="legend-levels"><i></i> Зоны поддержки и сопротивления</span>
-              <span><i class="legend-last"></i> Последняя распознанная свеча</span>
+              <span><i class="legend-last"></i> Последняя распознанная</span>
               <span id="legend-event" hidden><i></i> Реакция у зоны</span>
+              <span id="legend-photo-window" hidden><i></i> Окно расчёта</span>
               <span id="legend-window" hidden><i></i> Вне окна анализа</span>
+              <span id="legend-gap" hidden><i></i> Возможный пропуск</span>
               <button type="button" class="pattern-clear" id="pattern-clear" aria-label="Скрыть выделение свечи" hidden><i></i> Свеча из разбора <svg><use href="#i-cross"/></svg></button>
             </div>
+            <section id="candle-inspector" class="candle-inspector" aria-labelledby="inspect-title" hidden>
+              <div class="inspector-header">
+                <div>
+                  <h3 id="inspect-title">Данные свечи</h3>
+                  <p id="inspect-index" aria-live="polite"></p>
+                </div>
+                <div class="inspector-steps">
+                  <button type="button" id="inspect-prev" class="icon-button" aria-label="Предыдущая свеча"><svg><use href="#i-arrow"/></svg></button>
+                  <button type="button" id="inspect-next" class="icon-button" aria-label="Следующая свеча"><svg><use href="#i-arrow"/></svg></button>
+                </div>
+              </div>
+              <input id="inspect-slider" class="inspect-slider" type="range" min="1" max="1" value="1" aria-label="Номер свечи">
+              <dl class="inspector-quotes">
+                <div><dt>Открытие</dt><dd id="inspect-open"></dd></div>
+                <div><dt>Максимум</dt><dd id="inspect-high"></dd></div>
+                <div><dt>Минимум</dt><dd id="inspect-low"></dd></div>
+                <div><dt>Закрытие</dt><dd id="inspect-close"></dd></div>
+              </dl>
+              <p id="inspect-shape" class="inspect-shape"></p>
+              <p id="inspect-note" class="inspect-note"></p>
+            </section>
           </div>
         </section>
 
@@ -971,6 +1061,14 @@ function percentile(values, fraction) {
   return sorted[lower] + (sorted[Math.ceil(position)] - sorted[lower]) * (position - lower);
 }
 
+function candleStep(left, right, pitch) {
+  const distance = (right.x - left.x) / pitch;
+  const step = Math.round(distance);
+  const tolerance = step <= 3 ? .30 : .22;
+  return step >= 1 && step <= 8 && Math.abs(distance - step) <= tolerance && Math.abs(right.open - left.close) <= .20
+    ? step : 0;
+}
+
 function findSeries(candidates) {
   if (candidates.length < 8) throw new Error(noCandles);
   const frequencies = new Map();
@@ -1001,25 +1099,43 @@ function findSeries(candidates) {
   if (gaps.length < 6) throw new Error(noCandles);
 
   const pitch = percentile(gaps, 0.5);
-  let run = [candles[0]];
-  let longest = run;
-  for (const candle of candles.slice(1)) {
-    const last = run.at(-1);
-    const gap = (candle.x - last.x) / pitch;
-    if (gap < 0.5) {
-      const previous = run.at(-2);
-      if (previous && Math.abs(candle.open - previous.close) < Math.abs(last.open - previous.close)) {
-        run[run.length - 1] = candle;
+  // A wider gap requires supported runs on both sides of the same candle grid.
+  const rightRun = Array(candles.length).fill(1);
+  for (let index = candles.length - 2; index >= 0; index--) {
+    for (let following = index + 1; following < candles.length; following++) {
+      if (candles[following].x - candles[index].x > pitch * 3.3) break;
+      if (candleStep(candles[index], candles[following], pitch)) {
+        rightRun[index] = Math.max(rightRun[index], rightRun[following] + 1);
+        if (rightRun[index] >= 4) break;
       }
-    } else if (gap > 3.3 || Math.abs(gap - Math.round(gap)) > 0.30 || Math.abs(candle.open - last.close) > 0.20) {
-      run = [candle];
-    } else {
-      run.push(candle);
-      if (run.length > longest.length) longest = run;
     }
   }
-  if (longest.length < 8) throw new Error(noCandles);
-  return longest;
+
+  const scores = Array(candles.length).fill(1);
+  const counts = Array(candles.length).fill(1);
+  const previous = Array(candles.length).fill(-1);
+  let best = 0;
+  for (let index = 0; index < candles.length; index++) {
+    const candle = candles[index];
+    for (let prior = index - 1; prior >= 0; prior--) {
+      const left = candles[prior];
+      if (candle.x - left.x > pitch * 8.22) break;
+      const step = candleStep(left, candle, pitch);
+      if (!step || (step > 3 && Math.min(counts[prior], rightRun[index]) < 4)) continue;
+      const score = scores[prior] + 1 - .10 * (step - 1) - Math.abs(candle.open - left.close);
+      if (score > scores[index]) {
+        scores[index] = score;
+        counts[index] = counts[prior] + 1;
+        previous[index] = prior;
+      }
+    }
+    if (scores[index] > scores[best]) best = index;
+  }
+
+  const series = [];
+  for (let index = best; index >= 0; index = previous[index]) series.push(candles[index]);
+  if (series.length < 8) throw new Error(noCandles);
+  return series.reverse();
 }
 
 function swingTurns(values, tolerance, upper) {
@@ -1287,6 +1403,7 @@ const state = {
   levels: true, photoUrl: null, botUsername: "", pointer: null, worker: null,
   windowRequest: null,
   patternFocus: false,
+  chartView: "photo", photoMarkup: true, inspectedIndex: null, plotFrame: null, chartGaps: [],
 };
 const settings = el("standalone-settings");
 const embedded = settings ? JSON.parse(settings.textContent) : null;
@@ -1317,6 +1434,9 @@ const windowButtons = [...document.querySelectorAll("[data-window]")];
 const canvas = el("chart");
 const ctx = canvas.getContext("2d");
 const chartPhoto = el("chart-photo");
+const chartPhotoHolder = el("photo-holder");
+const chartViewButtons = [...document.querySelectorAll("[data-chart-view]")];
+const quoteFields = [["open", "Открытие"], ["high", "Максимум"], ["low", "Минимум"], ["close", "Закрытие"]];
 const filePreview = el("file-preview");
 const cropDialog = el("crop-dialog");
 const cropStage = el("crop-stage");
@@ -1656,14 +1776,14 @@ function renderPriceLabels() {
       (outside ? " Вне отмеченного интервала показаны проценты." : "") +
       (calibrationSaved === false ? " Шкала применена только на этой странице." : "");
   }
-  for (const [level, name] of [["support", "Поддержка"], ["resistance", "Сопротивление"]]) {
+  for (const level of ["support", "resistance"]) {
     el(level + "-value").textContent = levelValue(report[level], isDemo, calibration);
     const zone = report.details?.zones?.[level];
     const label = el(level + "-band");
     label.hidden = !zone;
     if (zone) label.textContent = "Зона " + zoneValue(zone, isDemo, calibration);
-    const price = priceLabel(report[level], false, calibration);
-    el("photo-" + level).querySelector("span").textContent = name + (price === null ? "" : " · " + price);
+    el("photo-" + level + "-summary").textContent = zone ? zoneValue(zone, isDemo, calibration)
+      : levelValue(report[level], isDemo, calibration);
   }
   const lastPrice = el("last-price");
   lastPrice.hidden = !calibration;
@@ -1778,6 +1898,112 @@ function renderPattern(report) {
   }
 }
 
+function recognizedGaps(report) {
+  const first = report.candles.length - report.sampleCount;
+  const candles = report.candles.slice(first);
+  const spacing = candles.slice(1).map((candle, index) => candle.x - candles[index].x);
+  const sorted = [...spacing].sort((a, b) => a - b);
+  const pitch = (sorted[Math.floor((sorted.length - 1) / 2)] + sorted[Math.floor(sorted.length / 2)]) / 2;
+  if (!(pitch > 0)) return [];
+  return spacing.flatMap((gap, index) => {
+    const steps = gap / pitch;
+    if (steps <= 1.55) return [];
+    const slots = Math.round(steps);
+    return [{
+      left: candles[index].x + pitch * .45,
+      right: candles[index + 1].x - pitch * .45,
+      following: first + index + 1,
+      missing: Math.abs(slots - steps) <= .25 ? slots - 1 : null,
+    }];
+  });
+}
+
+function missingSlotsNote() {
+  if (!state.chartGaps.length || state.chartGaps.some(({ missing }) => missing === null)) return "";
+  const estimate = state.chartGaps.reduce((sum, gap) => sum + gap.missing, 0);
+  return " Оценка пропусков внутри окна по шагу ряда — " + estimate + ".";
+}
+
+function inspectCandle() {
+  const entry = state.current;
+  const index = state.inspectedIndex;
+  if (!entry || index === null) return null;
+  const { report, source, calibration } = entry;
+  const candle = report.candles[index];
+  if (!candle) return null;
+  const isDemo = source === "demo";
+  const quotes = quoteFields.map(([key, label]) => {
+    const price = priceLabel(candle[key], isDemo, calibration);
+    return { key, label, value: price ?? Math.round(candle[key] * 100) + "% сверху", isPrice: price !== null };
+  });
+  const movement = candle.close < candle.open ? "up" : candle.close > candle.open ? "down" : "flat";
+  const directions = { up: "Закрытие выше открытия", down: "Закрытие ниже открытия", flat: "Открытие и закрытие совпадают" };
+  const body = Math.round(Math.abs(candle.close - candle.open) * 100 / (candle.low - candle.high));
+  const shape = directions[movement] + " · Тело ≈ " + body + "% размаха свечи";
+  const notes = [isDemo ? "Значения учебного графика." : calibration && quotes.every(({ isPrice }) => isPrice)
+    ? "Примерные цены по вашей шкале."
+    : calibration ? "Примерные цены внутри шкалы. За её пределами — высота от верхнего края снимка."
+      : "Значения показывают высоту от верхнего края снимка."];
+  if (index === report.candles.length - 1) notes.push("Последняя свеча может ещё формироваться.");
+  if (index < report.candles.length - report.sampleCount) notes.push("Свеча вне окна анализа.");
+  if (state.chartGaps.some(({ following }) => following === index)) notes.push("Перед свечой виден широкий промежуток.");
+  return { candle, quotes, movement, shape, note: notes.join(" "), title: "Свеча " + (index + 1) + " из " + report.candles.length };
+}
+
+function renderInspector() {
+  const inspection = inspectCandle();
+  el("candle-inspector").hidden = !inspection;
+  el("inspect-toggle").setAttribute("aria-expanded", String(Boolean(inspection)));
+  const marker = el("photo-inspected");
+  marker.hidden = !inspection;
+  el("plot-holder").classList.toggle("inspecting", Boolean(inspection));
+  if (!inspection) return;
+  const index = state.inspectedIndex;
+  const length = state.current.report.candles.length;
+  const slider = el("inspect-slider");
+  slider.max = length;
+  slider.value = index + 1;
+  slider.style.setProperty("--inspect-progress", index * 100 / Math.max(1, length - 1) + "%");
+  slider.setAttribute("aria-valuetext", inspection.title);
+  el("inspect-prev").disabled = index === 0;
+  el("inspect-next").disabled = index === length - 1;
+  el("inspect-index").textContent = inspection.title;
+  el("inspect-note").textContent = inspection.note;
+  el("inspect-shape").textContent = inspection.shape;
+  el("inspect-shape").dataset.direction = inspection.movement;
+  for (const { key, value } of inspection.quotes) el("inspect-" + key).textContent = value;
+  marker.style.left = inspection.candle.x * 100 + "%";
+  marker.querySelector("i").style.top = inspection.candle.close * 100 + "%";
+}
+
+function selectInspectedCandle(index) {
+  const candles = state.current?.report?.candles;
+  if (!candles?.length) return;
+  state.inspectedIndex = index === null ? null : Math.max(0, Math.min(index, candles.length - 1));
+  state.pointer = null;
+  renderInspector();
+  drawChart();
+}
+
+function renderChartView() {
+  const current = state.current;
+  const hasPhoto = Boolean(current.photo);
+  const showsPhoto = hasPhoto && state.chartView === "photo";
+  chartPhotoHolder.hidden = !showsPhoto;
+  canvas.hidden = showsPhoto;
+  el("plot-tools").hidden = false;
+  el("chart-views").hidden = !hasPhoto;
+  el("photo-markup-toggle").hidden = !showsPhoto;
+  el("photo-readout").hidden = !showsPhoto;
+  for (const button of chartViewButtons) {
+    button.setAttribute("aria-pressed", String(button.dataset.chartView === state.chartView));
+  }
+  el("instrument-meta").textContent = current.source === "demo" ? "Демо-график · 1 мин"
+    : !showsPhoto ? "Восстановленные свечи" : current.cropped ? "Выбранная область" : "Загруженный снимок";
+  renderInspector();
+  updateLevels();
+}
+
 function showReport(entry, source, photo = null) {
   cancelWindowRequest();
   if (priceScaleDialog.open) priceScaleDialog.close();
@@ -1786,17 +2012,21 @@ function showReport(entry, source, photo = null) {
     state.photoUrl = photo ? URL.createObjectURL(photo) : null;
   }
   state.current = { ...entry, source, photo };
+  if (entry.source !== source) {
+    state.chartView = photo ? "photo" : "candles";
+    state.photoMarkup = true;
+    state.inspectedIndex = null;
+  }
   state.pointer = null;
   state.patternFocus = false;
   const isDemo = source === "demo";
   const { report, title } = entry;
+  state.chartGaps = recognizedGaps(report);
   renderWindowControl(report);
   renderActivity(report.details);
   renderPattern(report);
   el("source-tag").lastChild.textContent = isDemo ? " Демо" : source === "history" ? " Из истории" : " Ваш снимок";
   el("instrument-name").textContent = title;
-  el("instrument-meta").textContent = isDemo ? "Демо-график · 1 мин" : source === "history"
-    ? "Восстановленные свечи" : entry.cropped ? "Выбранная область" : "Свечной график";
   el("trend-value").textContent = trendNames[report.trend];
   el("trend-value").dataset.trend = report.trend;
   el("trend-icon").setAttribute("href", "#" + trendIcons[report.trend]);
@@ -1820,7 +2050,7 @@ function showReport(entry, source, photo = null) {
     el("zone-event-value").textContent = quality.title;
     el("zone-event-note").textContent = quality.note;
     el("zone-readout").dataset.event = report.details.zoneEvent.kind;
-    spacing.querySelector("span").textContent = quality.spacing;
+    spacing.querySelector("span").textContent = quality.spacing + missingSlotsNote();
   }
   renderPriceLabels();
   el("export-action").disabled = false;
@@ -1831,8 +2061,6 @@ function showReport(entry, source, photo = null) {
     for (const [field, explanation] of Object.entries(evidence)) el(field + "-explanation").textContent = explanation;
   }
   el("short-sample").hidden = report.sampleCount >= 15;
-  el("photo-holder").hidden = !photo;
-  canvas.hidden = !!photo;
   if (photo) {
     const last = report.candles.at(-1);
     el("photo-last").style.left = last.x * 100 + "%";
@@ -1842,7 +2070,7 @@ function showReport(entry, source, photo = null) {
   el("report-context").textContent = report.sampleCount === report.count
     ? "Все распознанные свечи"
     : "Последние " + report.sampleCount + " " + candleNames[candleWord.select(report.sampleCount)];
-  updateLevels();
+  renderChartView();
 }
 
 function levelValue(value, isDemo, calibration = null) {
@@ -1904,6 +2132,7 @@ function updateCalibration(calibration) {
   current.calibration = calibration;
   current.calibrationSaved = updateSavedReport(current, { calibration });
   renderPriceLabels();
+  renderInspector();
   updateLevels();
   priceScaleDialog.close();
 }
@@ -1936,6 +2165,7 @@ function downloadReport() {
   const quality = describeQuality(report.details);
   const activity = activityText(report.details?.rangeActivity);
   const pattern = describePattern(report.details?.candlePattern);
+  const inspection = inspectCandle();
   const time = new Date(date ?? Date.now());
   const lines = [
     "DarkProjectAi · Технический разбор",
@@ -1987,6 +2217,10 @@ function downloadReport() {
       "Б — " + formatPrice(calibration.bottom.price, calibration) + " на высоте " + (calibration.bottom.y * 100).toFixed(2) + "% сверху",
       "Последняя распознанная свеча — " + levelValue(report.candles.at(-1).close, false, calibration),
     );
+  }
+  if (inspection) {
+    lines.push("", inspection.title, ...inspection.quotes.map(({ label, value }) => label + " — " + value),
+      inspection.shape, inspection.note);
   }
   lines.push("", "Разбор описывает видимый участок снимка.");
   const blob = new Blob(["\ufeff", lines.join("\r\n")], { type: "text/plain;charset=utf-8" });
@@ -2220,14 +2454,47 @@ function patternBounds(report) {
   };
 }
 
-function updateLevels() {
-  el("levels-action").setAttribute("aria-pressed", String(state.levels));
-  document.querySelector(".legend-levels").hidden = !state.levels;
-  const boundary = windowBoundary(state.current?.report);
+function updatePhotoOverlays(report, boundary) {
+  const first = report.candles[0];
+  const last = report.candles.at(-1);
+  const left = Math.max(0, first.x - first.width / 2);
+  const right = Math.min(1, last.x + last.width / 2);
+  const start = boundary || left;
+  const showsPhoto = !chartPhotoHolder.hidden;
+  const markup = el("photo-markup-toggle");
+  markup.setAttribute("aria-pressed", String(state.photoMarkup));
+  el("photo-overlays").hidden = !state.photoMarkup;
+  el("photo-level-key").hidden = !state.levels || !state.photoMarkup;
+  el("chart-legend").hidden = showsPhoto && !state.photoMarkup;
+  el("legend-photo-window").hidden = !showsPhoto || !state.photoMarkup;
+  for (const item of document.querySelectorAll(".legend-reconstruction")) item.hidden = showsPhoto;
   const excluded = el("photo-outside-window");
   excluded.hidden = !boundary;
-  excluded.style.width = boundary * 100 + "%";
+  excluded.style.left = left * 100 + "%";
+  excluded.style.width = (start - left) * 100 + "%";
+  const active = el("photo-window");
+  active.style.left = start * 100 + "%";
+  active.style.width = (right - start) * 100 + "%";
+  const range = Math.round(left * 100) + "–" + Math.round(right * 100) + "%";
+  el("photo-coverage").textContent = "Распознанный ряд по ширине снимка — " + range + "." + missingSlotsNote();
+  for (const level of ["support", "resistance"]) {
+    const line = el("photo-" + level);
+    const band = el("photo-" + level + "-band");
+    for (const element of [line, band]) {
+      element.style.left = start * 100 + "%";
+      element.style.right = (1 - right) * 100 + "%";
+    }
+  }
+}
+
+function updateLevels() {
+  el("levels-action").setAttribute("aria-pressed", String(state.levels));
+  const showsPhoto = !chartPhotoHolder.hidden;
+  document.querySelector(".legend-levels").hidden = !state.levels || showsPhoto;
+  const boundary = windowBoundary(state.current?.report);
+  if (state.current) updatePhotoOverlays(state.current.report, boundary);
   el("legend-window").hidden = !boundary;
+  el("legend-gap").hidden = canvas.hidden || !state.chartGaps.length;
   const shape = patternBounds(state.current?.report);
   const patternOutline = el("photo-pattern");
   patternOutline.hidden = !shape;
@@ -2254,13 +2521,11 @@ function updateLevels() {
   for (const level of ["support", "resistance"]) {
     const mark = el("photo-" + level);
     mark.hidden = !state.levels;
-    mark.style.left = boundary * 100 + "%";
     if (state.current) mark.style.top = state.current.report[level] * 100 + "%";
     const zone = state.current?.report.details?.zones?.[level];
     const band = el("photo-" + level + "-band");
     band.hidden = !state.levels || !zone;
     if (zone) {
-      band.style.left = boundary * 100 + "%";
       band.style.top = zone[0] * 100 + "%";
       band.style.height = (zone[1] - zone[0]) * 100 + "%";
     }
@@ -2273,7 +2538,10 @@ function demoPrice(y) {
 }
 
 function drawChart() {
-  if (canvas.hidden || !canvas.clientWidth) return;
+  if (canvas.hidden || !canvas.clientWidth) {
+    state.plotFrame = null;
+    return;
+  }
   const w = canvas.clientWidth;
   const h = canvas.clientHeight;
   const scale = window.devicePixelRatio || 1;
@@ -2288,6 +2556,7 @@ function drawChart() {
     ? Math.min(w * .29, Math.max(59, ...scalePoints.map((key) => ctx.measureText(formatPrice(calibration[key].price, calibration)).width + 17)))
     : isDemo ? 59 : 9;
   const plot = { left: 2, top: 5, right: w - axisWidth, bottom: h - 23 };
+  state.plotFrame = plot;
   const width = plot.right - plot.left;
   const height = plot.bottom - plot.top;
   const toX = (x) => plot.left + width * x;
@@ -2339,6 +2608,14 @@ function drawChart() {
     ctx.fillRect(plot.left, plot.top, from - plot.left, height);
     line(from, plot.top, from, plot.bottom, "#72949c", [3, 4]);
   }
+  for (const gap of state.chartGaps) {
+    const left = toX(gap.left);
+    const right = toX(gap.right);
+    ctx.fillStyle = "#edb77624";
+    ctx.fillRect(left, plot.top, right - left, height);
+    line(left, plot.top, left, plot.bottom, "#d2a76b", [2, 4]);
+    line(right, plot.top, right, plot.bottom, "#d2a76b", [2, 4]);
+  }
   if (state.levels && report.details?.zones) {
     for (const [level, color] of [["resistance", "#f5bd7840"], ["support", "#38dec136"]]) {
       const [top, bottom] = report.details.zones[level];
@@ -2388,7 +2665,17 @@ function drawChart() {
       toX(pattern.right) - toX(pattern.left) + 8, toY(pattern.bottom) - toY(pattern.top) + 8);
     ctx.restore();
   }
-  if (state.pointer && (isDemo || calibration) && state.pointer.x < plot.right) {
+  const inspected = state.inspectedIndex === null ? null : candles[state.inspectedIndex];
+  if (inspected) {
+    const x = toX(inspected.x);
+    line(x, plot.top, x, plot.bottom, "#9de3ff", [3, 3]);
+    ctx.beginPath();
+    ctx.arc(x, toY(inspected.close), 5.5, 0, Math.PI * 2);
+    ctx.setLineDash([]);
+    ctx.strokeStyle = "#c3eaff";
+    ctx.stroke();
+  }
+  if (!inspected && state.pointer && (isDemo || calibration) && state.pointer.x < plot.right) {
     const candle = candles.reduce((closest, next) =>
       Math.abs(toX(next.x) - state.pointer.x) < Math.abs(toX(closest.x) - state.pointer.x) ? next : closest
     );
@@ -2552,6 +2839,50 @@ function jumpTo(id) {
   title.scrollIntoView({ block: "start" });
 }
 el("report-jump").onclick = () => jumpTo("report-title");
+for (const button of chartViewButtons) {
+  button.onclick = () => {
+    state.chartView = button.dataset.chartView;
+    state.pointer = null;
+    renderChartView();
+  };
+}
+el("photo-markup-toggle").onclick = () => {
+  state.photoMarkup = !state.photoMarkup;
+  updateLevels();
+};
+el("inspect-toggle").onclick = () => {
+  const length = state.current?.report.candles.length;
+  if (!length) return;
+  const opening = state.inspectedIndex === null;
+  selectInspectedCandle(opening ? Math.max(0, length - 2) : null);
+  if (opening && window.matchMedia("(max-width: 710px)").matches) {
+    el("candle-inspector").scrollIntoView({ block: "nearest" });
+  }
+};
+el("inspect-prev").onclick = () => selectInspectedCandle(state.inspectedIndex - 1);
+el("inspect-next").onclick = () => selectInspectedCandle(state.inspectedIndex + 1);
+el("inspect-slider").oninput = (event) => selectInspectedCandle(event.target.valueAsNumber - 1);
+
+function inspectAt(x) {
+  const candles = state.current?.report.candles;
+  if (!candles?.length || x < 0 || x > 1) return;
+  const index = candles.reduce((closest, candle, index) =>
+    Math.abs(candle.x - x) < Math.abs(candles[closest].x - x) ? index : closest, 0);
+  selectInspectedCandle(index);
+}
+
+canvas.onclick = (event) => {
+  const plot = state.plotFrame;
+  if (!plot) return;
+  const bounds = canvas.getBoundingClientRect();
+  const y = event.clientY - bounds.top;
+  if (y < plot.top || y > plot.bottom) return;
+  inspectAt((event.clientX - bounds.left - plot.left) / (plot.right - plot.left));
+};
+chartPhotoHolder.onclick = (event) => {
+  const bounds = chartPhotoHolder.getBoundingClientRect();
+  if (bounds.width) inspectAt((event.clientX - bounds.left) / bounds.width);
+};
 for (const button of document.querySelectorAll("[data-report-target]")) {
   button.onclick = () => jumpTo(button.dataset.reportTarget);
 }
@@ -2573,6 +2904,7 @@ el("levels-action").onclick = () => {
 el("help-action").onclick = () => openDialog("Как это работает", [
   "Загрузите или вставьте снимок с красными и зелёными свечами. Если на нём есть лишние панели, нажмите «Обрезать» и выделите график. Подойдут PNG, JPG и WEBP до 8 МБ.",
   "Выберите окно из последних распознанных свечей. Линии показывают примерные зоны, а светлая точка отмечает последнюю распознанную свечу. Кнопка в разборе формы выделяет завершённую свечу.",
+  "Переключайтесь между снимком и восстановленными свечами. Нажмите на график или «Данные свечи», чтобы проверить открытие, максимум, минимум и закрытие.",
   "Снимок нужен только для анализа. Результат без изображения сохраняется в истории на вашем устройстве.",
 ], "i-help");
 el("telegram-action").onclick = openTelegram;
@@ -2580,7 +2912,7 @@ el("close-dialog").onclick = () => el("info-dialog").close();
 el("brand-home").onclick = () => changeView("analysis");
 buttons.forEach((button) => { button.onclick = () => changeView(button.dataset.view); });
 canvas.onpointermove = (event) => {
-  if (event.pointerType !== "mouse") return;
+  if (event.pointerType !== "mouse" || state.inspectedIndex !== null) return;
   state.pointer = { x: event.offsetX };
   drawChart();
 };
