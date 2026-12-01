@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#110f1b">
+  <meta name="theme-color" content="#101820">
   <meta name="description" content="Технический разбор свечных графиков бинарных опционов по скриншоту.">
   <title>DarkProjectAi — анализ графика</title>
-  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSIgZ3JhZGllbnRVbml0cz0ib2JqZWN0Qm91bmRpbmdCb3giPjxzdG9wIHN0b3AtY29sb3I9IiNhYThiZmYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM3ODU3ZTYiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHJ4PSIxMiIgZmlsbD0idXJsKCNiKSIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzE4MTEyNiIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0xMyAxMnYzbTAgNnY1bTctMTd2M20wIDZ2Nm03LTEydjdtMCA2djUiLz48cmVjdCB4PSIxMSIgeT0iMTUiIHdpZHRoPSI0IiBoZWlnaHQ9IjYiIHJ4PSIxIi8+PHJlY3QgeD0iMTgiIHk9IjEyIiB3aWR0aD0iNCIgaGVpZ2h0PSI2IiByeD0iMSIvPjxyZWN0IHg9IjI1IiB5PSIxOSIgd2lkdGg9IjQiIGhlaWdodD0iNiIgcng9IjEiLz48L2c+PC9zdmc+Cg==" type="image/svg+xml">
+  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSIgZ3JhZGllbnRVbml0cz0ib2JqZWN0Qm91bmRpbmdCb3giPjxzdG9wIHN0b3AtY29sb3I9IiNiNmY2Y2UiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM1NWNlYWMiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHJ4PSIxMSIgZmlsbD0idXJsKCNiKSIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzEwMzYyYiIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0xMyAxMnYzbTAgNnY1bTctMTd2M20wIDZ2Nm03LTEydjdtMCA2djUiLz48cmVjdCB4PSIxMSIgeT0iMTUiIHdpZHRoPSI0IiBoZWlnaHQ9IjYiIHJ4PSIxIi8+PHJlY3QgeD0iMTgiIHk9IjEyIiB3aWR0aD0iNCIgaGVpZ2h0PSI2IiByeD0iMSIvPjxyZWN0IHg9IjI1IiB5PSIxOSIgd2lkdGg9IjQiIGhlaWdodD0iNiIgcng9IjEiLz48L2c+PC9zdmc+Cg==" type="image/svg+xml">
   <style>
 /*
 Copyright 2018 The Manrope Project Authors (https://github.com/googlefonts/manrope)
@@ -123,16 +123,16 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
 :root {
   color-scheme: dark;
-  --background: #0e0d16;
-  --surface: #171522;
-  --elevated: #1e1b2e;
-  --border: #2d2940;
-  --ink: #f8f6ff;
-  --muted: #aaa3bd;
-  --subtle: #938ba9;
-  --violet: #bda3ff;
-  --green: #63e5b1;
-  --red: #f68b9d;
+  --background: #0b141c;
+  --surface: #13212c;
+  --elevated: #192c38;
+  --border: #2a414e;
+  --ink: #f0faf7;
+  --muted: #a9bbc1;
+  --subtle: #92a8b1;
+  --accent: #89e7bd;
+  --green: #6de7ad;
+  --red: #f59187;
   font-family: Manrope, system-ui, sans-serif;
 }
 
@@ -142,11 +142,11 @@ body {
   margin: 0;
   min-width: 280px;
   min-height: 100vh;
-  background: radial-gradient(ellipse 830px 450px at 45% 0, #1e1834 0, transparent 82%), var(--background);
+  background: radial-gradient(ellipse 830px 450px at 45% 0, #183641 0, transparent 82%), var(--background);
   color: var(--ink);
 }
 button { color: inherit; font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-:focus-visible { outline: 2px solid var(--violet); outline-offset: 4px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 p, h1, h2 { margin: 0; }
 svg {
   width: 20px;
@@ -160,8 +160,8 @@ svg {
   vertical-align: middle;
 }
 .sprite { position: absolute; width: 0; height: 0; pointer-events: none; }
-.shell { width: min(1200px, calc(100% - 80px)); margin-inline: auto; }
-.topbar { background: #11101be8; border-bottom: 1px solid #292538; }
+.shell { width: min(1240px, calc(100% - 80px)); margin-inline: auto; }
+.topbar { background: #101d27ed; border-bottom: 1px solid #293a46; }
 .topbar-inner { min-height: 74px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; column-gap: 18px; }
 .brand {
   justify-self: start;
@@ -180,22 +180,22 @@ svg {
   place-items: center;
   width: 38px;
   height: 38px;
-  color: #211535;
-  background: linear-gradient(145deg, #b69bff, #875de8);
-  border: 1px solid #c3abff80;
+  color: #122f28;
+  background: linear-gradient(145deg, #b6f6ce, #55ceac);
+  border: 1px solid #aff4d78a;
   border-radius: 11px;
-  box-shadow: 0 4px 22px #9d75ff35;
+  box-shadow: 0 4px 22px #5ff1be31;
   flex-shrink: 0;
 }
 .brand-icon svg { width: 22px; height: 22px; stroke-width: 1.9; }
-.brand-lab { color: var(--violet); }
+.brand-lab { color: var(--accent); }
 .navigation {
   display: flex;
   gap: 3px;
   padding: 4px;
   border-radius: 11px;
-  background: #0e0d17;
-  border: 1px solid #2a263b;
+  background: #0d1922;
+  border: 1px solid #273e4a;
 }
 .nav-item, .telegram-button, .help-button {
   min-height: 36px;
@@ -214,32 +214,33 @@ svg {
   transition: color 150ms, background 150ms, border-color 150ms;
 }
 .nav-item svg, .telegram-button svg, .help-button svg { width: 16px; height: 16px; }
-.nav-item.active, .nav-item:hover { color: #e9e1ff; background: #29213e; border-color: #362b51; }
-.nav-item.active svg { color: var(--violet); }
-.telegram-button, .help-button { border-color: #39314f; background: #1d192b; color: #e9deff; }
+.nav-item.active, .nav-item:hover { color: #e5fbf1; background: #1c3a40; border-color: #2b4f53; }
+.nav-item.active svg { color: var(--accent); }
+.telegram-button, .help-button { border-color: #35515e; background: #182a35; color: #e4f6f0; }
 .telegram-button { justify-self: end; }
-.telegram-button:hover, .help-button:hover { border-color: #7d61b4; background: #29213c; }
-.telegram-button > svg:first-child, .help-button svg { color: var(--violet); }
+.telegram-button:hover, .help-button:hover { border-color: #619d93; background: #223f45; }
+.telegram-button > svg:first-child, .help-button svg { color: var(--accent); }
 .telegram-button .telegram-arrow { width: 13px; height: 13px; color: var(--subtle); }
 .intro {
   display: flex;
   justify-content: space-between;
   align-items: end;
   gap: 20px;
-  padding: 37px 0 27px;
+  padding: 38px 0 30px;
 }
-.eyebrow { display: flex; align-items: center; gap: 8px; color: #c2aaff; font-size: 11px; font-weight: 800; letter-spacing: 1.65px; }
+.eyebrow { display: flex; align-items: center; gap: 8px; color: #97dfc5; font-size: 11px; font-weight: 800; letter-spacing: 1.65px; }
 .eyebrow svg { width: 15px; height: 15px; }
-h1 { margin: 8px 0; font-size: clamp(37px, 4.3vw, 58px); line-height: 1.1; font-weight: 800; letter-spacing: -.058em; }
-h1 span { color: var(--violet); }
-.intro-text { color: var(--muted); font-size: 15px; font-weight: 600; line-height: 1.6; }
+h1 { margin: 8px 0; font-size: clamp(36px, 4.5vw, 62px); line-height: 1.1; font-weight: 800; letter-spacing: -.062em; }
+h1 span { color: var(--accent); }
+.intro-text { max-width: 720px; color: var(--muted); font-size: 15px; font-weight: 600; line-height: 1.6; }
 .help-button { min-height: 38px; align-self: end; padding-inline: 12px; }
 .dashboard { display: grid; grid-template-columns: minmax(0, 1fr) minmax(288px, 330px); grid-template-areas: "results sidebar"; gap: 20px; align-items: start; }
 .sidebar, .results { display: grid; gap: 16px; min-width: 0; }
 .sidebar { grid-area: sidebar; }
 .results { grid-area: results; }
-.card { min-width: 0; border: 1px solid var(--border); border-radius: 17px; background: var(--surface); box-shadow: 0 12px 36px #07060d38; }
-.upload-card, .chart-card, .report-card { padding: 17px; }
+.card { min-width: 0; border: 1px solid var(--border); border-radius: 15px; background: var(--surface); box-shadow: 0 14px 40px #040b1038; }
+.upload-card, .chart-card, .report-card { padding: 18px; }
+.upload-card { background: linear-gradient(155deg, #19313c, var(--surface) 55%); }
 .section-heading { display: flex; align-items: center; gap: 10px; }
 .section-heading h2, .dialog-heading h2 { font-size: 17px; font-weight: 800; letter-spacing: -.025em; }
 .section-icon {
@@ -248,10 +249,10 @@ h1 span { color: var(--violet); }
   width: 34px;
   height: 34px;
   flex: 0 0 auto;
-  border: 1px solid #40325a;
+  border: 1px solid #315953;
   border-radius: 9px;
-  background: #2a2140;
-  color: var(--violet);
+  background: #203e43;
+  color: var(--accent);
 }
 .section-icon svg { width: 17px; height: 17px; }
 .dropzone {
@@ -264,14 +265,14 @@ h1 span { color: var(--violet); }
   gap: 6px;
   margin-top: 15px;
   padding: 14px 10px;
-  border: 1.5px dashed #54436f;
+  border: 1.5px dashed #426b70;
   border-radius: 12px;
-  background: radial-gradient(ellipse at 50% 30%, #2c2144, #191725 78%);
+  background: radial-gradient(ellipse at 50% 30%, #244449, #13232e 78%);
   transition: border-color 150ms, background 150ms;
 }
-.dropzone:hover, .dropzone.dragging { border-color: var(--violet); background: #29213d; }
-.dropzone.selected { border-color: #6b5694; }
-.upload-icon { width: 45px; height: 45px; display: grid; place-items: center; margin-bottom: 5px; border: 1px solid #5b477e; border-radius: 13px; background: #34264d; color: #d7beff; }
+.dropzone:hover, .dropzone.dragging { border-color: var(--accent); background: #203c44; }
+.dropzone.selected { border-color: #4e8c83; }
+.upload-icon { width: 45px; height: 45px; display: grid; place-items: center; margin-bottom: 5px; border: 1px solid #4c7c77; border-radius: 13px; background: #254950; color: #b2f6d3; }
 .upload-icon svg { width: 22px; height: 22px; }
 .dropzone:has(#file-preview:not([hidden])) .upload-icon { display: none; }
 #file-preview { max-width: 100%; width: auto; height: 83px; object-fit: contain; margin-bottom: 2px; border-radius: 6px; }
@@ -280,12 +281,12 @@ h1 span { color: var(--violet); }
 .file-formats { margin: 11px 0 15px; text-align: center; color: var(--muted); font-size: 11px; font-weight: 750; letter-spacing: .3px; }
 .file-formats span { margin: 0 4px; }
 .file-tools { display: flex; flex-wrap: wrap; gap: 7px; margin: -4px 0 12px; }
-.small-action { min-height: 33px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 5px 9px; border: 1px solid #3a304e; border-radius: 8px; background: #1d192c; color: #e6d9fa; font-size: 11px; font-weight: 750; white-space: nowrap; }
-.small-action:hover:not(:disabled) { border-color: #7960a9; background: #2b2241; }
+.small-action { min-height: 33px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 5px 9px; border: 1px solid #344d59; border-radius: 8px; background: #192d38; color: #e4f7ef; font-size: 11px; font-weight: 750; white-space: nowrap; }
+.small-action:hover:not(:disabled) { border-color: #648f83; background: #233f47; }
 .small-action:disabled { opacity: .5; cursor: default; }
-.small-action svg { width: 15px; height: 15px; color: var(--violet); }
+.small-action svg { width: 15px; height: 15px; color: var(--accent); }
 .upload-status { margin: 0 0 12px; color: var(--green); font-size: 12px; line-height: 1.45; font-weight: 750; overflow-wrap: anywhere; }
-.upload-status.error { color: #ffa8b7; }
+.upload-status.error { color: #ffab9d; }
 .analyze-button {
   width: 100%;
   min-height: 45px;
@@ -295,119 +296,165 @@ h1 span { color: var(--violet); }
   gap: 8px;
   padding: 9px 32px;
   position: relative;
-  border: 1px solid #c1a0ff;
+  border: 1px solid #a6edd2;
   border-radius: 10px;
-  background: linear-gradient(105deg, #c3a7ff, #a17bf8);
-  color: #1c102f;
+  background: linear-gradient(105deg, #b6f5cb, #68dfb8);
+  color: #0c2b24;
   font-size: 13px;
   font-weight: 800;
-  box-shadow: 0 7px 20px #9f77f639;
+  box-shadow: 0 7px 20px #51e1b530;
   transition: filter 150ms;
 }
 .analyze-button:hover { filter: brightness(1.12); }
 .analyze-button:disabled { opacity: .7; cursor: wait; }
 .analyze-button svg { width: 16px; height: 16px; }
 .analyze-button .analyze-arrow { position: absolute; right: 12px; }
-.demo-button { min-height: 27px; margin: 10px auto -2px; padding: 0 5px; display: flex; align-items: center; gap: 5px; border: 0; background: transparent; color: #c5abff; font-size: 12px; font-weight: 800; }
+.demo-button { min-height: 27px; margin: 10px auto -2px; padding: 0 5px; display: flex; align-items: center; gap: 5px; border: 0; background: transparent; color: #a3e5c7; font-size: 12px; font-weight: 800; }
 .demo-button:hover { text-decoration: underline; text-underline-offset: 3px; }
 .demo-button svg { width: 14px; height: 14px; }
-.guide { display: flex; gap: 10px; align-items: start; padding: 14px; border: 1px solid #362b4d; border-radius: 13px; background: #1b162b; }
-.guide-icon { margin-top: 1px; width: 18px; height: 18px; color: var(--violet); }
+.guide { display: flex; gap: 10px; align-items: start; padding: 14px; border: 1px solid #2f4a58; border-radius: 13px; background: #15252f; }
+.guide-icon { margin-top: 1px; width: 18px; height: 18px; color: var(--accent); }
 .guide h2 { margin-bottom: 4px; font-size: 13px; font-weight: 800; }
 .guide p { color: var(--muted); font-size: 12px; font-weight: 600; line-height: 1.55; }
 .local-note { color: var(--subtle); font-size: 11px; font-weight: 750; display: flex; gap: 7px; align-items: center; justify-self: center; }
-.local-note svg { width: 14px; height: 14px; color: #ad8eeb; }
+.local-note svg { width: 14px; height: 14px; color: #81c9a9; }
 [data-runtime="server"] .local-note { display: none; }
-.source-tag { display: flex; align-items: center; gap: 5px; margin-left: auto; padding: 4px 8px; border-radius: 6px; border: 1px solid #4a3866; background: #2b2240; color: #d3bfff; font-size: 10px; font-weight: 800; white-space: nowrap; }
-.source-tag span { width: 6px; height: 6px; border-radius: 50%; background: #b795ff; }
-.chart-frame { margin-top: 13px; padding: 12px 12px 0; border: 1px solid #292439; border-radius: 12px; overflow: hidden; background: #100f1a; }
+.source-tag { display: flex; align-items: center; gap: 5px; margin-left: auto; padding: 4px 8px; border-radius: 6px; border: 1px solid #365d59; background: #203b43; color: #b9efda; font-size: 10px; font-weight: 800; white-space: nowrap; }
+.source-tag span { width: 6px; height: 6px; border-radius: 50%; background: #84e9bd; }
+.chart-frame { margin-top: 14px; padding: 12px 12px 0; border: 1px solid #2b414d; border-radius: 10px; overflow: hidden; background: radial-gradient(ellipse at 45% 0, #132733, #0c1822 75%); }
 .chart-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 0 1px 11px; }
+.chart-actions { display: flex; gap: 7px; flex: 0 0 auto; }
 .chart-instrument { display: flex; align-items: center; min-width: 0; gap: 9px; }
 .chart-instrument > div { min-width: 0; }
-.instrument-icon { display: grid; place-items: center; width: 35px; height: 35px; flex-shrink: 0; border-radius: 8px; border: 1px solid #225346; background: #172f30; color: var(--green); }
+.instrument-icon { display: grid; place-items: center; width: 35px; height: 35px; flex-shrink: 0; border-radius: 8px; border: 1px solid #2b5954; background: #1a3738; color: var(--green); }
 .instrument-icon svg { width: 17px; height: 17px; }
 #instrument-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; line-height: 1.35; font-weight: 800; }
 #instrument-meta { margin-top: 2px; color: var(--subtle); font-size: 10px; font-weight: 750; }
-.levels-button { display: flex; gap: 6px; align-items: center; padding: 6px 8px; border: 1px solid #3a304e; border-radius: 7px; background: #1b1828; color: #e7dcfa; font-size: 11px; font-weight: 750; }
-.levels-button:hover { background: #2b2240; }
-.switch { display: inline-flex; align-items: center; width: 23px; height: 13px; border-radius: 20px; background: #60586e; padding: 2px; }
-.switch::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: #e7deef; }
-.levels-button[aria-pressed="true"] .switch { background: #b691fc; justify-content: end; }
-.levels-button[aria-pressed="true"] .switch::before { background: #302041; }
+.levels-button { display: flex; gap: 6px; align-items: center; padding: 6px 8px; border: 1px solid #344d59; border-radius: 7px; background: #172934; color: #e5f6f1; font-size: 11px; font-weight: 750; }
+.levels-button:hover { background: #203b43; }
+.scale-button svg { width: 15px; height: 15px; color: var(--accent); }
+.scale-button.calibrated { border-color: #47826d; background: #1f453e; }
+.switch { display: inline-flex; align-items: center; width: 23px; height: 13px; border-radius: 20px; background: #596e78; padding: 2px; }
+.switch::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: #dfefeb; }
+.levels-button[aria-pressed="true"] .switch { background: #84e7bf; justify-content: end; }
+.levels-button[aria-pressed="true"] .switch::before { background: #1c4138; }
 .plot-holder { display: grid; justify-items: center; align-items: center; min-width: 0; min-height: 220px; }
-#chart { display: block; width: 100%; height: clamp(216px, 20vw, 288px); touch-action: pan-y; }
-.chart-legend { min-height: 35px; padding: 8px 2px; display: flex; flex-wrap: wrap; align-items: center; column-gap: 17px; row-gap: 7px; border-top: 1px solid #292537; color: var(--muted); font-size: 10px; font-weight: 750; }
+#chart { display: block; width: 100%; height: clamp(222px, 21vw, 315px); touch-action: pan-y; }
+.chart-legend { min-height: 35px; padding: 8px 2px; display: flex; flex-wrap: wrap; align-items: center; column-gap: 17px; row-gap: 7px; border-top: 1px solid #293e49; color: var(--muted); font-size: 10px; font-weight: 750; }
 .chart-legend > span { display: inline-flex; align-items: center; gap: 5px; }
 .chart-legend i { width: 7px; height: 7px; border-radius: 50%; }
 .legend-up { background: var(--green); }
 .legend-down { background: var(--red); }
-.legend-last { background: #f0e3ff; box-shadow: 0 0 0 1px #7852c7; }
-.chart-legend .legend-levels i { width: 13px; height: 0; border-radius: 0; border-top: 1px dashed #b49bcc; }
-.report-jump { display: inline-flex; align-items: center; gap: 4px; margin-left: auto; padding: 0; border: 0; background: none; color: #d4bcff; font-size: 11px; font-weight: 800; }
+.legend-last { background: #e5fff1; box-shadow: 0 0 0 1px #2c6e60; }
+#legend-event i { width: 8px; height: 8px; border: 1px solid #ffd186; }
+.chart-legend .legend-levels i { width: 13px; height: 7px; border: 1px dashed #87c8b4; border-radius: 2px; background: #66c8ab33; }
+.report-jump { display: inline-flex; align-items: center; gap: 4px; margin-left: auto; padding: 0; border: 0; background: none; color: #a1ebc9; font-size: 11px; font-weight: 800; }
 .report-jump:hover { text-decoration: underline; text-underline-offset: 3px; }
 .report-jump svg { width: 13px; height: 13px; transform: rotate(90deg); }
 .photo-holder { position: relative; max-width: 100%; margin: 5px 0 12px; overflow: hidden; border-radius: 5px; }
 .photo-holder img { display: block; width: auto; height: auto; max-width: 100%; max-height: 480px; }
-.photo-level { position: absolute; left: 0; right: 0; border-top: 2px dashed currentColor; color: #ffcb93; pointer-events: none; }
-.photo-level.support { color: #8ef0c5; }
-.photo-level span { position: absolute; right: 0; transform: translateY(-100%); background: #151221; border-radius: 4px 4px 0 0; padding: 2px 4px; font-size: 10px; font-weight: 800; }
-.photo-last { position: absolute; width: 9px; height: 9px; transform: translate(-50%, -50%); border: 1px solid #7852c7; border-radius: 50%; background: #f0e3ff; box-shadow: 0 0 0 1px #191423b3; pointer-events: none; }
-.report-context { margin-left: auto; color: var(--subtle); font-size: 11px; font-weight: 750; text-align: right; }
+.photo-zone { position: absolute; left: 0; right: 0; pointer-events: none; }
+.photo-zone.resistance { background: #f5bd7840; }
+.photo-zone.support { background: #38dec136; }
+.photo-level { position: absolute; left: 0; right: 0; border-top: 2px dashed currentColor; color: #ffca8b; pointer-events: none; }
+.photo-level.support { color: #9af0ce; }
+.photo-level span { position: absolute; right: 0; max-width: 90%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; transform: translateY(-100%); background: #112631; border-radius: 4px 4px 0 0; padding: 2px 4px; font-size: 10px; font-weight: 800; }
+.photo-last { position: absolute; width: 9px; height: 9px; transform: translate(-50%, -50%); border: 1px solid #2c6e60; border-radius: 50%; background: #e5fff1; box-shadow: 0 0 0 1px #12252eb3; pointer-events: none; }
+.photo-event { position: absolute; width: 11px; height: 11px; transform: translate(-50%, -50%); border: 2px solid #ffd186; border-radius: 50%; box-shadow: 0 0 0 1px #12252eb3; pointer-events: none; }
+.report-context { grid-column: 2; align-self: start; justify-self: end; color: var(--subtle); font-size: 11px; font-weight: 750; text-align: right; }
+.price-scale-status { grid-column: 1; color: var(--accent); font-size: 11px; font-weight: 750; line-height: 1.5; }
 #report-title { scroll-margin-top: 12px; }
 .export-action { margin-left: auto; }
-.report-details { display: flex; align-items: center; gap: 8px 16px; flex-wrap: wrap; margin-top: 12px; }
-.report-levels { display: flex; flex-wrap: wrap; gap: 7px 17px; margin: 0; color: var(--muted); font-size: 11px; font-weight: 750; }
-.report-levels > div, .report-levels dt { display: flex; align-items: center; gap: 5px; }
-.report-levels dd { margin: 0; color: var(--ink); font-variant-numeric: tabular-nums; }
+.report-details { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 10px; margin-top: 13px; }
+.report-levels { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0; font-size: 12px; overflow-wrap: anywhere; }
+.report-levels > div { min-width: 0; padding: 10px 11px; border-radius: 9px; border: 1px solid #5a4735; background: #2c2824; }
+.report-levels > div:nth-child(2) { border-color: #2e554f; background: #1a3435; }
+.report-levels dt { display: flex; align-items: center; gap: 6px; font-weight: 800; }
+.report-levels dd { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 9px; margin: 4px 0 0; color: var(--ink); font-variant-numeric: tabular-nums; }
+.report-levels dd span { color: var(--muted); font-size: 11px; }
 .level-dot { width: 6px; height: 6px; flex-shrink: 0; border-radius: 50%; }
-.level-dot.support { background: #85e9c1; }
-.level-dot.resistance { background: #f5c38e; }
+.level-dot.support { background: #78dfbc; }
+.level-dot.resistance { background: #f1b977; }
 .metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
-.metric { min-width: 0; padding: 10px 11px; border: 1px solid #332b47; border-radius: 10px; background: #1c192a; }
+.metric { min-width: 0; padding: 10px 11px; border: 1px solid #2c4653; border-radius: 10px; background: #172c38; }
 .metric-label { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 11px; font-weight: 750; white-space: nowrap; }
-.metric-label svg { width: 15px; height: 15px; color: var(--violet); }
+.metric-label svg { width: 15px; height: 15px; color: var(--accent); }
 .metric strong { display: block; margin-top: 3px; font-size: clamp(13px, 1.25vw, 16px); font-weight: 800; overflow-wrap: anywhere; }
+.structure-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 12px 0 0; }
+.structure-metrics:has(#efficiency-card:not([hidden])) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.structure-metrics > div { min-width: 0; padding: 11px; border-radius: 9px; border: 1px solid #35515d; background: linear-gradient(140deg, #203a45, #172b36); }
+.structure-metrics dt { display: flex; align-items: center; gap: 6px; color: #b7d2d4; font-size: 11px; font-weight: 800; }
+.structure-metrics dt svg { width: 15px; height: 15px; color: var(--accent); }
+.structure-metrics dd { display: grid; gap: 3px; margin: 5px 0 0; }
+.structure-metrics strong { font-size: 14px; }
+.structure-metrics dd span { color: var(--muted); font-size: 12px; line-height: 1.5; }
+#impulse-value[data-direction="up"] { color: var(--green); }
+#impulse-value[data-direction="down"] { color: var(--red); }
+.zone-readout { display: flex; gap: 10px; align-items: start; margin-top: 12px; padding: 11px; border: 1px solid #35505d; border-radius: 10px; background: #172c37; }
+.zone-readout:not([data-event="none"]) { border-color: #605036; background: linear-gradient(130deg, #302920, #202b2e); }
+.zone-readout:not([data-event="none"]) .section-icon { color: #ffd186; border-color: #614e35; background: #4a392a; }
+.zone-readout h3 { margin: 0 0 3px; color: var(--muted); font-size: 11px; font-weight: 800; }
+.zone-readout strong { font-size: 14px; }
+.zone-readout p { margin-top: 3px; color: var(--muted); font-size: 12px; line-height: 1.55; }
 #trend-value[data-trend="up"] { color: var(--green); }
 #trend-value[data-trend="down"] { color: var(--red); }
-.observation { margin-top: 12px; color: #efe7ff; font-size: 15px; font-weight: 800; line-height: 1.5; }
-.report-evidence { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px 16px; margin: 13px 0 0; padding: 12px; border: 1px solid #342b48; border-radius: 10px; background: #1b1828; }
-.report-evidence dt { color: #e4d8ff; font-size: 12px; font-weight: 800; }
-.report-evidence dd { margin: 3px 0 0; color: var(--muted); font-size: 12px; line-height: 1.55; }
-.short-sample { display: flex; align-items: start; gap: 7px; margin-top: 11px; color: #f5cba2; font-size: 12px; line-height: 1.5; }
+.observation { margin-top: 12px; color: #ecfff4; font-size: 15px; font-weight: 800; line-height: 1.5; }
+.report-evidence { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px 16px; margin: 13px 0 0; padding: 12px; border: 1px solid #2d4652; border-radius: 10px; background: #172934; }
+.report-evidence dt { color: #def1eb; font-size: 12px; font-weight: 800; }
+.report-evidence dd { margin: 3px 0 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
+.last-price { grid-column: 1 / -1; color: var(--accent); font-size: 12px; font-weight: 800; line-height: 1.6; overflow-wrap: anywhere; }
+.short-sample { display: flex; align-items: start; gap: 7px; margin-top: 11px; color: #f2cf9f; font-size: 12px; line-height: 1.5; }
 .short-sample svg { width: 15px; height: 15px; margin-top: 2px; }
 .chart-guide { margin-top: 11px; border-top: 1px solid var(--border); color: var(--muted); font-size: 12px; line-height: 1.6; }
-.chart-guide summary { padding: 8px 0 1px; color: #d9c4ff; cursor: pointer; font-weight: 800; }
+.chart-guide summary { padding: 8px 0 1px; color: #9ee2c8; cursor: pointer; font-weight: 800; }
 .chart-guide p { margin-top: 7px; }
 .chart-guide strong { color: var(--ink); }
-footer { display: flex; justify-content: space-between; align-items: start; gap: 12px; margin-top: 21px; padding: 15px 0 calc(15px + env(safe-area-inset-bottom)); border-top: 1px solid #292438; color: var(--muted); font-size: 11px; font-weight: 650; }
-footer svg { width: 14px; height: 14px; margin-right: 3px; color: var(--violet); }
-.footer-brand { flex-shrink: 0; color: #cbb5f7; font-weight: 800; }
-dialog { width: min(455px, calc(100% - 28px)); padding: 21px; border: 1px solid #44365b; border-radius: 17px; background: var(--surface); color: var(--ink); box-shadow: 0 12px 45px #08061099; }
-dialog::backdrop { background: #07060cb0; }
+footer { display: flex; justify-content: space-between; align-items: start; gap: 12px; margin-top: 21px; padding: 15px 0 calc(15px + env(safe-area-inset-bottom)); border-top: 1px solid #2e424e; color: var(--muted); font-size: 11px; font-weight: 650; }
+footer svg { width: 14px; height: 14px; margin-right: 3px; color: var(--accent); }
+.footer-brand { flex-shrink: 0; color: #a5d8c4; font-weight: 800; }
+dialog { width: min(455px, calc(100% - 28px)); padding: 21px; border: 1px solid #385460; border-radius: 17px; background: var(--surface); color: var(--ink); box-shadow: 0 12px 45px #050a0e99; }
+dialog::backdrop { background: #050e15bb; }
 .dialog-heading { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
-.icon-button { margin-left: auto; width: 32px; height: 32px; flex-shrink: 0; display: grid; place-items: center; border: 1px solid #382d4d; border-radius: 8px; background: #211a2f; }
-.icon-button:hover { background: #312640; }
+.icon-button { margin-left: auto; width: 32px; height: 32px; flex-shrink: 0; display: grid; place-items: center; border: 1px solid #324e5a; border-radius: 8px; background: #1a303b; }
+.icon-button:hover { background: #25434d; }
 #dialog-content { color: var(--muted); font-size: 14px; font-weight: 600; line-height: 1.6; }
 #dialog-content p + p { margin-top: 10px; }
 .crop-dialog { width: min(730px, calc(100% - 24px)); }
+.scale-dialog { width: min(770px, calc(100% - 24px)); }
+.scale-intro { margin: 0 0 11px; color: var(--muted); font-size: 13px; font-weight: 650; line-height: 1.5; }
+.scale-stage { position: relative; max-width: 100%; overflow: hidden; cursor: crosshair; }
+#price-scale-photo { display: block; max-width: 100%; max-height: min(32vh, 350px); max-height: min(32dvh, 350px); width: auto; height: auto; user-select: none; }
+.scale-marker { position: absolute; left: 0; right: 0; border-top: 2px dashed #b6f6ce; pointer-events: none; color: #c5ffdc; }
+#scale-marker-bottom { border-color: #ffd186; color: #ffd186; }
+.scale-marker span { position: absolute; right: 7px; transform: translateY(-50%); padding: 3px 7px; border: 1px solid currentColor; border-radius: 5px; background: #142b31; font-size: 11px; font-weight: 800; }
+.scale-points { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 12px 0; }
+.scale-point { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; min-width: 0; margin: 0; padding: 9px; border: 1px solid #35515d; border-radius: 9px; background: #172a34; }
+.scale-point legend { padding: 0 4px; color: var(--ink); font-size: 12px; font-weight: 800; }
+.scale-pick { grid-column: 1 / -1; justify-self: start; }
+.scale-pick[aria-pressed="true"] { border-color: #6ba594; background: #22483f; color: #defff0; }
+.scale-point label, .scale-mode { display: grid; gap: 4px; color: var(--muted); font-size: 11px; font-weight: 750; }
+.scale-point input, .scale-mode select { width: 100%; min-width: 0; padding: 8px 6px; color: var(--ink); border: 1px solid #46616c; border-radius: 6px; background: #132630; font: inherit; }
+.scale-mode { max-width: 240px; margin-bottom: 8px; }
+.scale-dialog .crop-actions { flex-wrap: wrap; }
+.scale-apply { margin-left: auto; }
 #crop-instructions { margin-bottom: 11px; color: var(--muted); font-size: 13px; font-weight: 650; line-height: 1.45; }
-.crop-viewport { display: grid; place-items: center; min-width: 0; min-height: 70px; border: 1px solid var(--border); border-radius: 10px; background: #100f1a; overflow: hidden; }
+.crop-viewport { display: grid; place-items: center; min-width: 0; min-height: 70px; border: 1px solid var(--border); border-radius: 10px; background: #0c1822; overflow: hidden; }
 .crop-stage { position: relative; max-width: 100%; overflow: hidden; touch-action: none; cursor: crosshair; }
 #crop-photo { display: block; max-width: 100%; max-height: min(45vh, 430px); max-height: min(45dvh, 430px); width: auto; height: auto; user-select: none; }
-.crop-selection { position: absolute; inset: 0; pointer-events: none; border: 2px solid #c6aaff; box-shadow: 0 0 0 1400px #0c091ac4, inset 0 0 0 1px #130d20a6; }
+.crop-selection { position: absolute; inset: 0; pointer-events: none; border: 2px solid #a7eed3; box-shadow: 0 0 0 1400px #061018c4, inset 0 0 0 1px #122027a6; }
 .crop-fields { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
 .crop-fields label { display: grid; gap: 4px; min-width: 0; color: var(--muted); font-size: 11px; font-weight: 750; }
 .crop-fields label span { display: flex; align-items: center; gap: 4px; }
-.crop-fields input { flex: 1; width: 100%; min-width: 0; padding: 7px 6px; color: var(--ink); border: 1px solid #493e5e; border-radius: 6px; background: #1d192c; font: inherit; }
+.crop-fields input { flex: 1; width: 100%; min-width: 0; padding: 7px 6px; color: var(--ink); border: 1px solid #46616c; border-radius: 6px; background: #192d38; font: inherit; }
 .crop-actions { display: flex; justify-content: space-between; gap: 10px; margin-top: 14px; }
 .crop-actions button { min-height: 38px; padding-inline: 13px; }
-.primary-action, .primary-action:hover:not(:disabled) { color: #211434; border-color: #c4a8ff; background: linear-gradient(105deg, #c3a7ff, #a17bf8); }
+.primary-action, .primary-action:hover:not(:disabled) { color: #0c3027; border-color: #a9f1ce; background: linear-gradient(105deg, #b6f5cb, #68dfb8); }
 .primary-action:hover:not(:disabled) { filter: brightness(1.1); }
 .history-list { min-height: 172px; padding: 12px; }
 .history-empty { display: grid; gap: 10px; justify-items: center; padding: 20px; text-align: center; color: var(--muted); font-size: 14px; }
-.history-empty button { padding: 8px 12px; border-radius: 8px; border: 1px solid #503a73; background: #2b1f42; color: #e4d4ff; font-size: 12px; font-weight: 800; }
+.history-empty button { padding: 8px 12px; border-radius: 8px; border: 1px solid #426965; background: #1d3b40; color: #d4f3e7; font-size: 12px; font-weight: 800; }
 .history-item { width: 100%; min-width: 0; display: flex; align-items: center; gap: 12px; padding: 12px; border: 0; border-radius: 9px; background: transparent; text-align: left; }
-.history-item:hover { background: #252032; }
+.history-item:hover { background: #1e3742; }
 .history-item + .history-item { border-top: 1px solid var(--border); }
 .history-item .history-copy { flex: 1; overflow: hidden; }
 .history-item strong, .history-item small { display: block; }
@@ -440,10 +487,17 @@ dialog::backdrop { background: #07060cb0; }
   .guide { grid-row: 3; }
   .local-note { grid-row: 4; }
   .dropzone { min-height: 128px; }
-  .crop-dialog { padding: 14px; }
+  .crop-dialog, .scale-dialog { padding: 14px; }
   .plot-holder { min-height: 0; }
   .report-evidence { grid-template-columns: minmax(0, 1fr); }
-  .long-legend { display: none; }
+  .structure-metrics:has(#efficiency-card:not([hidden])) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #efficiency-card { grid-column: 1 / -1; }
+}
+
+@media (max-width: 480px) {
+  .scale-button span { display: none; }
+  .scale-points { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .price-scale-status { grid-column: 1 / -1; }
 }
 
 @media (max-width: 350px) {
@@ -453,6 +507,8 @@ dialog::backdrop { background: #07060cb0; }
   .metric-label svg { width: 12px; height: 12px; }
   .export-action span { display: none; }
   .report-context { display: none; }
+  .structure-metrics, .structure-metrics:has(#efficiency-card:not([hidden])) { grid-template-columns: minmax(0, 1fr); }
+  .scale-dialog .crop-actions button { padding-inline: 8px; font-size: 10px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -483,6 +539,7 @@ dialog::backdrop { background: #07060cb0; }
     <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
     <symbol id="i-crop" viewBox="0 0 24 24"><path d="M6 3v15a1 1 0 0 0 1 1h14M3 6h15a1 1 0 0 1 1 1v14"/></symbol>
     <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 17v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></symbol>
+    <symbol id="i-ruler" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M6 7h5m-5 5h3m-3 5h5"/></symbol>
   </svg>
 
   <header class="topbar">
@@ -503,9 +560,9 @@ dialog::backdrop { background: #07060cb0; }
     <div id="analysis-view">
       <section class="intro">
         <div>
-          <p class="eyebrow"><svg><use href="#i-pulse"/></svg> ТЕХНИЧЕСКИЙ АНАЛИЗ</p>
+          <p class="eyebrow"><svg><use href="#i-pulse"/></svg> АНАЛИЗ ПО СКРИНШОТУ</p>
           <h1>Разбор <span>графика</span></h1>
-          <p class="intro-text">Загрузите скриншот графика бинарных опционов, чтобы оценить тренд и увидеть ключевые уровни.</p>
+          <p class="intro-text">Загрузите свечной график бинарных опционов. Посмотрите общий тренд, недавнее движение и примерные зоны поддержки и сопротивления.</p>
         </div>
         <button class="help-button" id="help-action" type="button"><svg><use href="#i-help"/></svg>Как это работает</button>
       </section>
@@ -554,22 +611,30 @@ dialog::backdrop { background: #07060cb0; }
                   <span class="instrument-icon"><svg><use href="#i-chart"/></svg></span>
                   <div><p id="instrument-name">EUR / USD</p><p id="instrument-meta">Демо-график · 1 мин</p></div>
                 </div>
-                <button type="button" id="levels-action" class="levels-button" aria-pressed="true"><span class="switch" aria-hidden="true"></span>Уровни</button>
+                <div class="chart-actions">
+                  <button type="button" id="price-scale-action" class="levels-button scale-button" aria-label="Калибровать цену" hidden><svg><use href="#i-ruler"/></svg><span>Шкала цены</span></button>
+                  <button type="button" id="levels-action" class="levels-button" aria-pressed="true"><span class="switch" aria-hidden="true"></span>Уровни</button>
+                </div>
               </div>
               <div id="plot-holder" class="plot-holder">
                 <canvas id="chart" role="img" aria-label="Свечной график"></canvas>
                 <div id="photo-holder" class="photo-holder" hidden>
                   <img id="chart-photo" alt="Загруженный снимок графика">
+                  <div class="photo-zone resistance" id="photo-resistance-band" hidden></div>
+                  <div class="photo-zone support" id="photo-support-band" hidden></div>
                   <div class="photo-level resistance" id="photo-resistance"><span>Сопротивление</span></div>
                   <div class="photo-level support" id="photo-support"><span>Поддержка</span></div>
+                  <div class="photo-event" id="photo-event" aria-hidden="true" hidden></div>
+                  <div class="photo-event" id="photo-event-secondary" aria-hidden="true" hidden></div>
                   <div class="photo-last" id="photo-last" aria-hidden="true"></div>
                 </div>
               </div>
               <div class="chart-legend">
                 <span><i class="legend-up"></i> Рост</span>
                 <span><i class="legend-down"></i> Снижение</span>
-                <span class="legend-levels"><i></i> Уровни <span class="long-legend">поддержки и сопротивления</span></span>
+                <span class="legend-levels"><i></i> Зоны поддержки и сопротивления</span>
                 <span><i class="legend-last"></i> Последняя распознанная свеча</span>
+                <span id="legend-event" hidden><i></i> Реакция у зоны</span>
                 <button type="button" id="report-jump" class="report-jump">К разбору <svg><use href="#i-arrow"/></svg></button>
               </div>
             </div>
@@ -586,12 +651,36 @@ dialog::backdrop { background: #07060cb0; }
               <div class="metric"><span class="metric-label"><svg><use href="#i-pulse"/></svg> Амплитуда</span><strong id="volatility-value">—</strong></div>
               <div class="metric"><span class="metric-label"><svg><use href="#i-candles"/></svg> Распознано</span><strong id="count-value">—</strong></div>
             </div>
+            <dl id="structure-metrics" class="structure-metrics" aria-label="Структура и краткосрочное движение" hidden>
+              <div>
+                <dt><svg><use href="#i-chart"/></svg> Структура цены</dt>
+                <dd><strong id="structure-value"></strong><span id="structure-note"></span></dd>
+              </div>
+              <div>
+                <dt><svg><use href="#i-pulse"/></svg> Краткосрочное движение</dt>
+                <dd><strong id="impulse-value"></strong><span id="impulse-note"></span></dd>
+              </div>
+              <div id="efficiency-card" hidden>
+                <dt><svg><use href="#i-arrow-up"/></svg> Направленный ход</dt>
+                <dd><strong id="efficiency-value"></strong><span id="efficiency-note"></span></dd>
+              </div>
+            </dl>
             <div class="report-details">
+              <p id="price-scale-status" class="price-scale-status" aria-live="polite" hidden></p>
+              <span class="report-context" id="report-context">Видимый участок</span>
               <dl class="report-levels" aria-label="Уровни графика">
-                <div><dt><i class="level-dot resistance"></i>Сопротивление</dt><dd id="resistance-value">—</dd></div>
-                <div><dt><i class="level-dot support"></i>Поддержка</dt><dd id="support-value">—</dd></div>
+                <div><dt><i class="level-dot resistance"></i>Сопротивление</dt><dd><strong id="resistance-value">—</strong><span id="resistance-band" hidden></span></dd></div>
+                <div><dt><i class="level-dot support"></i>Поддержка</dt><dd><strong id="support-value">—</strong><span id="support-band" hidden></span></dd></div>
               </dl>
-              <span id="report-context" class="report-context">Видимый участок</span>
+              <p id="last-price" class="last-price" hidden></p>
+            </div>
+            <div id="zone-readout" class="zone-readout" hidden>
+              <span class="section-icon"><svg><use href="#i-target"/></svg></span>
+              <div>
+                <h3>Реакция у зоны</h3>
+                <strong id="zone-event-value"></strong>
+                <p id="zone-event-note"></p>
+              </div>
             </div>
             <dl id="report-evidence" class="report-evidence" hidden>
               <div><dt>Почему такой тренд</dt><dd id="trend-explanation"></dd></div>
@@ -600,13 +689,17 @@ dialog::backdrop { background: #07060cb0; }
               <div><dt>Где последняя распознанная свеча</dt><dd id="position-explanation"></dd></div>
             </dl>
             <p id="short-sample" class="short-sample" hidden><svg><use href="#i-info"/></svg> Распознано мало свечей. Снимок с более длинным участком поможет увидеть общий ход цены.</p>
+            <p id="spacing-warning" class="short-sample" hidden><svg><use href="#i-info"/></svg><span></span></p>
             <details class="chart-guide">
               <summary>Как читать этот разбор</summary>
               <div>
                 <p><strong>Свеча.</strong> Тело показывает, где цена начала и закончила период. Тонкие линии показывают, как высоко и низко она успела сходить.</p>
                 <p><strong>Тренд и размах.</strong> Тренд показывает общее направление цены. Размах участка — расстояние между самой низкой и самой высокой точками его свечей.</p>
+                <p><strong>Структура.</strong> Сравниваем последние заметные вершины и впадины. Когда и те и другие поднимаются, это признак восходящей структуры. Краткосрочное движение смотрит только на ближайшие свечи и может отличаться от общего тренда.</p>
                 <p><strong>Поддержка и сопротивление.</strong> Поддержку ищут внизу, где падение раньше замедлялось. Сопротивление ищут вверху, где раньше замедлялся рост. Считайте их примерными областями.</p>
-                <p><strong>Проценты на снимке.</strong> «30% сверху» означает, что линия находится примерно на трети высоты картинки от верхнего края. В демо цены взяты из учебного графика.</p>
+                <p><strong>Реакция у зоны.</strong> Цена может выйти за границу и вернуться до закрытия. На графике это видно по тени. Два соседних закрытия показывают, осталась ли цена за зоной. Последняя свеча может ещё формироваться, поэтому для этой оценки берутся две свечи перед ней.</p>
+                <p><strong>Направленный ход.</strong> Сравниваем итоговое изменение с суммой всех движений между закрытиями. Например, если цена прошла 10 пунктов вверх и 5 вниз, доля направленного хода равна 5 из 15, то есть около 33%.</p>
+                <p><strong>Проценты на снимке.</strong> «30% сверху» означает, что линия проходит примерно на трети высоты картинки. Кнопка «Шкала цены» позволяет задать две видимые отметки и перевести уровни между ними в цены инструмента.</p>
                 <p>Разбор показывает движения на снимке. Последняя свеча может ещё формироваться, а направление следующей по снимку предсказать нельзя.</p>
               </div>
             </details>
@@ -628,6 +721,49 @@ dialog::backdrop { background: #07060cb0; }
   <dialog id="info-dialog" aria-labelledby="dialog-title">
     <div class="dialog-heading"><span class="section-icon" id="dialog-icon"><svg><use href="#i-help"/></svg></span><h2 id="dialog-title"></h2><button type="button" id="close-dialog" class="icon-button" aria-label="Закрыть"><svg><use href="#i-cross"/></svg></button></div>
     <div id="dialog-content"></div>
+  </dialog>
+  <dialog id="price-scale-dialog" class="scale-dialog" aria-labelledby="price-scale-title">
+    <div class="dialog-heading">
+      <span class="section-icon"><svg><use href="#i-ruler"/></svg></span>
+      <h2 id="price-scale-title">Шкала цены</h2>
+      <button type="button" id="price-scale-close" class="icon-button" aria-label="Закрыть шкалу цены"><svg><use href="#i-cross"/></svg></button>
+    </div>
+    <p id="price-scale-hint" class="scale-intro"></p>
+    <div id="price-scale-viewport" class="crop-viewport">
+      <div id="price-scale-stage" class="scale-stage">
+        <img id="price-scale-photo" alt="График для отметок шкалы" draggable="false">
+        <div id="scale-marker-top" class="scale-marker" aria-hidden="true" hidden><span>А</span></div>
+        <div id="scale-marker-bottom" class="scale-marker" aria-hidden="true" hidden><span>Б</span></div>
+      </div>
+    </div>
+    <form id="price-scale-form" novalidate>
+      <div class="scale-points">
+        <fieldset class="scale-point">
+          <legend>А · Верхняя отметка</legend>
+          <button type="button" id="scale-pick-top" class="small-action scale-pick" aria-pressed="true">Указать точку А</button>
+          <label>Высота А, % сверху <input id="scale-top-y" type="number" min="0" max="100" step="0.01" inputmode="decimal"></label>
+          <label>Цена А <input id="scale-top-price" type="text" inputmode="decimal" maxlength="24" placeholder="Например, 1.09000"></label>
+        </fieldset>
+        <fieldset class="scale-point">
+          <legend>Б · Нижняя отметка</legend>
+          <button type="button" id="scale-pick-bottom" class="small-action scale-pick" aria-pressed="false">Указать точку Б</button>
+          <label>Высота Б, % сверху <input id="scale-bottom-y" type="number" min="0" max="100" step="0.01" inputmode="decimal"></label>
+          <label>Цена Б <input id="scale-bottom-price" type="text" inputmode="decimal" maxlength="24" placeholder="Например, 1.08500"></label>
+        </fieldset>
+      </div>
+      <label class="scale-mode">Тип шкалы
+        <select id="scale-mode">
+          <option value="linear">Линейная</option>
+          <option value="log">Логарифмическая</option>
+        </select>
+      </label>
+      <p class="scale-intro">Используйте тип шкалы платформы. Цены рассчитываются между отметками А и Б.</p>
+      <p id="scale-error" class="upload-status error" role="alert" hidden></p>
+      <div class="crop-actions">
+        <button type="button" id="scale-remove" class="small-action" hidden>Убрать калибровку</button>
+        <button type="submit" class="small-action primary-action scale-apply">Применить шкалу</button>
+      </div>
+    </form>
   </dialog>
   <dialog id="crop-dialog" class="crop-dialog" aria-labelledby="crop-title">
     <div class="dialog-heading">
@@ -654,7 +790,7 @@ dialog::backdrop { background: #07060cb0; }
     </div>
   </dialog>
 
-  <script id="standalone-settings" type="application/json">{"botUsername": "", "demo": {"candles": [{"x": 0.01639344262295082, "open": 0.875, "close": 0.8571428571428571, "high": 0.8392857142857143, "low": 0.8928571428571429, "width": 0.0095}, {"x": 0.03278688524590164, "open": 0.8571428571428571, "close": 0.8303571428571429, "high": 0.8035714285714286, "low": 0.8839285714285714, "width": 0.0095}, {"x": 0.04918032786885246, "open": 0.8214285714285714, "close": 0.8482142857142857, "high": 0.7857142857142857, "low": 0.8839285714285714, "width": 0.0095}, {"x": 0.06557377049180328, "open": 0.8571428571428571, "close": 0.8839285714285714, "high": 0.8125, "low": 0.9017857142857143, "width": 0.0095}, {"x": 0.08196721311475409, "open": 0.8839285714285714, "close": 0.8660714285714286, "high": 0.8482142857142857, "low": 0.9107142857142857, "width": 0.0095}, {"x": 0.09836065573770492, "open": 0.8571428571428571, "close": 0.8214285714285714, "high": 0.7946428571428571, "low": 0.8928571428571429, "width": 0.0095}, {"x": 0.11475409836065574, "open": 0.8303571428571429, "close": 0.7857142857142857, "high": 0.75, "low": 0.8482142857142857, "width": 0.0095}, {"x": 0.13114754098360656, "open": 0.7857142857142857, "close": 0.8125, "high": 0.7410714285714286, "low": 0.8392857142857143, "width": 0.0095}, {"x": 0.14754098360655737, "open": 0.8035714285714286, "close": 0.7678571428571429, "high": 0.75, "low": 0.8392857142857143, "width": 0.0095}, {"x": 0.16393442622950818, "open": 0.7767857142857143, "close": 0.7410714285714286, "high": 0.7142857142857143, "low": 0.7946428571428571, "width": 0.0095}, {"x": 0.18032786885245902, "open": 0.7410714285714286, "close": 0.7857142857142857, "high": 0.7053571428571429, "low": 0.8125, "width": 0.0095}, {"x": 0.19672131147540983, "open": 0.7767857142857143, "close": 0.8214285714285714, "high": 0.7321428571428571, "low": 0.8571428571428571, "width": 0.0095}, {"x": 0.21311475409836064, "open": 0.8303571428571429, "close": 0.8035714285714286, "high": 0.7857142857142857, "low": 0.8482142857142857, "width": 0.0095}, {"x": 0.22950819672131148, "open": 0.8035714285714286, "close": 0.7589285714285714, "high": 0.7321428571428571, "low": 0.8303571428571429, "width": 0.0095}, {"x": 0.2459016393442623, "open": 0.75, "close": 0.7767857142857143, "high": 0.7142857142857143, "low": 0.8125, "width": 0.0095}, {"x": 0.26229508196721313, "open": 0.7857142857142857, "close": 0.7142857142857143, "high": 0.6696428571428571, "low": 0.8035714285714286, "width": 0.0095}, {"x": 0.2786885245901639, "open": 0.7142857142857143, "close": 0.6875, "high": 0.6696428571428571, "low": 0.7410714285714286, "width": 0.0095}, {"x": 0.29508196721311475, "open": 0.6785714285714286, "close": 0.6517857142857143, "high": 0.625, "low": 0.7142857142857143, "width": 0.0095}, {"x": 0.3114754098360656, "open": 0.6607142857142857, "close": 0.6785714285714286, "high": 0.625, "low": 0.6964285714285714, "width": 0.0095}, {"x": 0.32786885245901637, "open": 0.6785714285714286, "close": 0.6428571428571429, "high": 0.5982142857142857, "low": 0.7053571428571429, "width": 0.0095}, {"x": 0.3442622950819672, "open": 0.6339285714285714, "close": 0.7053571428571429, "high": 0.6160714285714286, "low": 0.7410714285714286, "width": 0.0095}, {"x": 0.36065573770491804, "open": 0.7142857142857143, "close": 0.7321428571428571, "high": 0.6875, "low": 0.75, "width": 0.0095}, {"x": 0.3770491803278688, "open": 0.7321428571428571, "close": 0.6964285714285714, "high": 0.6607142857142857, "low": 0.7589285714285714, "width": 0.0095}, {"x": 0.39344262295081966, "open": 0.6875, "close": 0.7232142857142857, "high": 0.6428571428571429, "low": 0.7589285714285714, "width": 0.0095}, {"x": 0.4098360655737705, "open": 0.7321428571428571, "close": 0.6428571428571429, "high": 0.625, "low": 0.75, "width": 0.0095}, {"x": 0.4262295081967213, "open": 0.6428571428571429, "close": 0.5982142857142857, "high": 0.5714285714285714, "low": 0.6696428571428571, "width": 0.0095}, {"x": 0.4426229508196721, "open": 0.5892857142857143, "close": 0.6160714285714286, "high": 0.5535714285714286, "low": 0.6517857142857143, "width": 0.0095}, {"x": 0.45901639344262296, "open": 0.625, "close": 0.5714285714285714, "high": 0.5267857142857143, "low": 0.6428571428571429, "width": 0.0095}, {"x": 0.47540983606557374, "open": 0.5714285714285714, "close": 0.5178571428571429, "high": 0.5, "low": 0.5982142857142857, "width": 0.0095}, {"x": 0.4918032786885246, "open": 0.5089285714285714, "close": 0.5625, "high": 0.48214285714285715, "low": 0.5982142857142857, "width": 0.0095}, {"x": 0.5081967213114754, "open": 0.5714285714285714, "close": 0.5446428571428571, "high": 0.5089285714285714, "low": 0.5892857142857143, "width": 0.0095}, {"x": 0.5245901639344263, "open": 0.5446428571428571, "close": 0.5892857142857143, "high": 0.5, "low": 0.6160714285714286, "width": 0.0095}, {"x": 0.5409836065573771, "open": 0.5803571428571429, "close": 0.6071428571428571, "high": 0.5625, "low": 0.6428571428571429, "width": 0.0095}, {"x": 0.5573770491803278, "open": 0.6160714285714286, "close": 0.5446428571428571, "high": 0.5178571428571429, "low": 0.6339285714285714, "width": 0.0095}, {"x": 0.5737704918032787, "open": 0.5446428571428571, "close": 0.5, "high": 0.4642857142857143, "low": 0.5714285714285714, "width": 0.0095}, {"x": 0.5901639344262295, "open": 0.49107142857142855, "close": 0.4642857142857143, "high": 0.41964285714285715, "low": 0.5267857142857143, "width": 0.0095}, {"x": 0.6065573770491803, "open": 0.4732142857142857, "close": 0.5089285714285714, "high": 0.45535714285714285, "low": 0.5267857142857143, "width": 0.0095}, {"x": 0.6229508196721312, "open": 0.5089285714285714, "close": 0.48214285714285715, "high": 0.45535714285714285, "low": 0.5357142857142857, "width": 0.0095}, {"x": 0.639344262295082, "open": 0.4732142857142857, "close": 0.42857142857142855, "high": 0.39285714285714285, "low": 0.5089285714285714, "width": 0.0095}, {"x": 0.6557377049180327, "open": 0.4375, "close": 0.44642857142857145, "high": 0.39285714285714285, "low": 0.4642857142857143, "width": 0.0095}, {"x": 0.6721311475409836, "open": 0.44642857142857145, "close": 0.39285714285714285, "high": 0.375, "low": 0.4732142857142857, "width": 0.0095}, {"x": 0.6885245901639344, "open": 0.38392857142857145, "close": 0.32142857142857145, "high": 0.29464285714285715, "low": 0.41964285714285715, "width": 0.0095}, {"x": 0.7049180327868853, "open": 0.33035714285714285, "close": 0.35714285714285715, "high": 0.29464285714285715, "low": 0.375, "width": 0.0095}, {"x": 0.7213114754098361, "open": 0.35714285714285715, "close": 0.4017857142857143, "high": 0.3125, "low": 0.42857142857142855, "width": 0.0095}, {"x": 0.7377049180327869, "open": 0.39285714285714285, "close": 0.36607142857142855, "high": 0.3482142857142857, "low": 0.42857142857142855, "width": 0.0095}, {"x": 0.7540983606557377, "open": 0.375, "close": 0.3125, "high": 0.2857142857142857, "low": 0.39285714285714285, "width": 0.0095}, {"x": 0.7704918032786885, "open": 0.3125, "close": 0.26785714285714285, "high": 0.23214285714285715, "low": 0.3392857142857143, "width": 0.0095}, {"x": 0.7868852459016393, "open": 0.25892857142857145, "close": 0.29464285714285715, "high": 0.21428571428571427, "low": 0.33035714285714285, "width": 0.0095}, {"x": 0.8032786885245902, "open": 0.30357142857142855, "close": 0.24107142857142858, "high": 0.22321428571428573, "low": 0.32142857142857145, "width": 0.0095}, {"x": 0.819672131147541, "open": 0.24107142857142858, "close": 0.21428571428571427, "high": 0.1875, "low": 0.26785714285714285, "width": 0.0095}, {"x": 0.8360655737704918, "open": 0.20535714285714285, "close": 0.26785714285714285, "high": 0.16964285714285715, "low": 0.30357142857142855, "width": 0.0095}, {"x": 0.8524590163934426, "open": 0.2767857142857143, "close": 0.19642857142857142, "high": 0.15178571428571427, "low": 0.29464285714285715, "width": 0.0095}, {"x": 0.8688524590163934, "open": 0.19642857142857142, "close": 0.16071428571428573, "high": 0.14285714285714285, "low": 0.22321428571428573, "width": 0.0095}, {"x": 0.8852459016393442, "open": 0.15178571428571427, "close": 0.20535714285714285, "high": 0.125, "low": 0.24107142857142858, "width": 0.0095}, {"x": 0.9016393442622951, "open": 0.21428571428571427, "close": 0.15178571428571427, "high": 0.11607142857142858, "low": 0.23214285714285715, "width": 0.0095}, {"x": 0.9180327868852459, "open": 0.15178571428571427, "close": 0.11607142857142858, "high": 0.07142857142857142, "low": 0.17857142857142858, "width": 0.0095}, {"x": 0.9344262295081968, "open": 0.10714285714285714, "close": 0.16071428571428573, "high": 0.08928571428571429, "low": 0.19642857142857142, "width": 0.0095}, {"x": 0.9508196721311475, "open": 0.16964285714285715, "close": 0.13392857142857142, "high": 0.10714285714285714, "low": 0.1875, "width": 0.0095}], "trend": "up", "count": 58, "sampleCount": 40, "volatility": "medium", "observation": "На выбранном участке цена в целом росла.", "resistance": 0.17946, "support": 0.70045, "details": {"comparisonCount": 8, "shift": 77, "typicalRange": 16, "resistanceTurns": 0, "supportTurns": 0, "position": "nearResistance"}}}</script>
+  <script id="standalone-settings" type="application/json">{"botUsername": "", "demo": {"candles": [{"x": 0.01639344262295082, "open": 0.875, "close": 0.8571428571428571, "high": 0.8392857142857143, "low": 0.8928571428571429, "width": 0.0095}, {"x": 0.03278688524590164, "open": 0.8571428571428571, "close": 0.8303571428571429, "high": 0.8035714285714286, "low": 0.8839285714285714, "width": 0.0095}, {"x": 0.04918032786885246, "open": 0.8214285714285714, "close": 0.8482142857142857, "high": 0.7857142857142857, "low": 0.8839285714285714, "width": 0.0095}, {"x": 0.06557377049180328, "open": 0.8571428571428571, "close": 0.8839285714285714, "high": 0.8125, "low": 0.9017857142857143, "width": 0.0095}, {"x": 0.08196721311475409, "open": 0.8839285714285714, "close": 0.8660714285714286, "high": 0.8482142857142857, "low": 0.9107142857142857, "width": 0.0095}, {"x": 0.09836065573770492, "open": 0.8571428571428571, "close": 0.8214285714285714, "high": 0.7946428571428571, "low": 0.8928571428571429, "width": 0.0095}, {"x": 0.11475409836065574, "open": 0.8303571428571429, "close": 0.7857142857142857, "high": 0.75, "low": 0.8482142857142857, "width": 0.0095}, {"x": 0.13114754098360656, "open": 0.7857142857142857, "close": 0.8125, "high": 0.7410714285714286, "low": 0.8392857142857143, "width": 0.0095}, {"x": 0.14754098360655737, "open": 0.8035714285714286, "close": 0.7678571428571429, "high": 0.75, "low": 0.8392857142857143, "width": 0.0095}, {"x": 0.16393442622950818, "open": 0.7767857142857143, "close": 0.7410714285714286, "high": 0.7142857142857143, "low": 0.7946428571428571, "width": 0.0095}, {"x": 0.18032786885245902, "open": 0.7410714285714286, "close": 0.7857142857142857, "high": 0.7053571428571429, "low": 0.8125, "width": 0.0095}, {"x": 0.19672131147540983, "open": 0.7767857142857143, "close": 0.8214285714285714, "high": 0.7321428571428571, "low": 0.8571428571428571, "width": 0.0095}, {"x": 0.21311475409836064, "open": 0.8303571428571429, "close": 0.8035714285714286, "high": 0.7857142857142857, "low": 0.8482142857142857, "width": 0.0095}, {"x": 0.22950819672131148, "open": 0.8035714285714286, "close": 0.7589285714285714, "high": 0.7321428571428571, "low": 0.8303571428571429, "width": 0.0095}, {"x": 0.2459016393442623, "open": 0.75, "close": 0.7767857142857143, "high": 0.7142857142857143, "low": 0.8125, "width": 0.0095}, {"x": 0.26229508196721313, "open": 0.7857142857142857, "close": 0.7142857142857143, "high": 0.6696428571428571, "low": 0.8035714285714286, "width": 0.0095}, {"x": 0.2786885245901639, "open": 0.7142857142857143, "close": 0.6875, "high": 0.6696428571428571, "low": 0.7410714285714286, "width": 0.0095}, {"x": 0.29508196721311475, "open": 0.6785714285714286, "close": 0.6517857142857143, "high": 0.625, "low": 0.7142857142857143, "width": 0.0095}, {"x": 0.3114754098360656, "open": 0.6607142857142857, "close": 0.6785714285714286, "high": 0.625, "low": 0.6964285714285714, "width": 0.0095}, {"x": 0.32786885245901637, "open": 0.6785714285714286, "close": 0.6428571428571429, "high": 0.5982142857142857, "low": 0.7053571428571429, "width": 0.0095}, {"x": 0.3442622950819672, "open": 0.6339285714285714, "close": 0.7053571428571429, "high": 0.6160714285714286, "low": 0.7410714285714286, "width": 0.0095}, {"x": 0.36065573770491804, "open": 0.7142857142857143, "close": 0.7321428571428571, "high": 0.6875, "low": 0.75, "width": 0.0095}, {"x": 0.3770491803278688, "open": 0.7321428571428571, "close": 0.6964285714285714, "high": 0.6607142857142857, "low": 0.7589285714285714, "width": 0.0095}, {"x": 0.39344262295081966, "open": 0.6875, "close": 0.7232142857142857, "high": 0.6428571428571429, "low": 0.7589285714285714, "width": 0.0095}, {"x": 0.4098360655737705, "open": 0.7321428571428571, "close": 0.6428571428571429, "high": 0.625, "low": 0.75, "width": 0.0095}, {"x": 0.4262295081967213, "open": 0.6428571428571429, "close": 0.5982142857142857, "high": 0.5714285714285714, "low": 0.6696428571428571, "width": 0.0095}, {"x": 0.4426229508196721, "open": 0.5892857142857143, "close": 0.6160714285714286, "high": 0.5535714285714286, "low": 0.6517857142857143, "width": 0.0095}, {"x": 0.45901639344262296, "open": 0.625, "close": 0.5714285714285714, "high": 0.5267857142857143, "low": 0.6428571428571429, "width": 0.0095}, {"x": 0.47540983606557374, "open": 0.5714285714285714, "close": 0.5178571428571429, "high": 0.5, "low": 0.5982142857142857, "width": 0.0095}, {"x": 0.4918032786885246, "open": 0.5089285714285714, "close": 0.5625, "high": 0.48214285714285715, "low": 0.5982142857142857, "width": 0.0095}, {"x": 0.5081967213114754, "open": 0.5714285714285714, "close": 0.5446428571428571, "high": 0.5089285714285714, "low": 0.5892857142857143, "width": 0.0095}, {"x": 0.5245901639344263, "open": 0.5446428571428571, "close": 0.5892857142857143, "high": 0.5, "low": 0.6160714285714286, "width": 0.0095}, {"x": 0.5409836065573771, "open": 0.5803571428571429, "close": 0.6071428571428571, "high": 0.5625, "low": 0.6428571428571429, "width": 0.0095}, {"x": 0.5573770491803278, "open": 0.6160714285714286, "close": 0.5446428571428571, "high": 0.5178571428571429, "low": 0.6339285714285714, "width": 0.0095}, {"x": 0.5737704918032787, "open": 0.5446428571428571, "close": 0.5, "high": 0.4642857142857143, "low": 0.5714285714285714, "width": 0.0095}, {"x": 0.5901639344262295, "open": 0.49107142857142855, "close": 0.4642857142857143, "high": 0.41964285714285715, "low": 0.5267857142857143, "width": 0.0095}, {"x": 0.6065573770491803, "open": 0.4732142857142857, "close": 0.5089285714285714, "high": 0.45535714285714285, "low": 0.5267857142857143, "width": 0.0095}, {"x": 0.6229508196721312, "open": 0.5089285714285714, "close": 0.48214285714285715, "high": 0.45535714285714285, "low": 0.5357142857142857, "width": 0.0095}, {"x": 0.639344262295082, "open": 0.4732142857142857, "close": 0.42857142857142855, "high": 0.39285714285714285, "low": 0.5089285714285714, "width": 0.0095}, {"x": 0.6557377049180327, "open": 0.4375, "close": 0.44642857142857145, "high": 0.39285714285714285, "low": 0.4642857142857143, "width": 0.0095}, {"x": 0.6721311475409836, "open": 0.44642857142857145, "close": 0.39285714285714285, "high": 0.375, "low": 0.4732142857142857, "width": 0.0095}, {"x": 0.6885245901639344, "open": 0.38392857142857145, "close": 0.32142857142857145, "high": 0.29464285714285715, "low": 0.41964285714285715, "width": 0.0095}, {"x": 0.7049180327868853, "open": 0.33035714285714285, "close": 0.35714285714285715, "high": 0.29464285714285715, "low": 0.375, "width": 0.0095}, {"x": 0.7213114754098361, "open": 0.35714285714285715, "close": 0.4017857142857143, "high": 0.3125, "low": 0.42857142857142855, "width": 0.0095}, {"x": 0.7377049180327869, "open": 0.39285714285714285, "close": 0.36607142857142855, "high": 0.3482142857142857, "low": 0.42857142857142855, "width": 0.0095}, {"x": 0.7540983606557377, "open": 0.375, "close": 0.3125, "high": 0.2857142857142857, "low": 0.39285714285714285, "width": 0.0095}, {"x": 0.7704918032786885, "open": 0.3125, "close": 0.26785714285714285, "high": 0.23214285714285715, "low": 0.3392857142857143, "width": 0.0095}, {"x": 0.7868852459016393, "open": 0.25892857142857145, "close": 0.29464285714285715, "high": 0.21428571428571427, "low": 0.33035714285714285, "width": 0.0095}, {"x": 0.8032786885245902, "open": 0.30357142857142855, "close": 0.24107142857142858, "high": 0.22321428571428573, "low": 0.32142857142857145, "width": 0.0095}, {"x": 0.819672131147541, "open": 0.24107142857142858, "close": 0.21428571428571427, "high": 0.1875, "low": 0.26785714285714285, "width": 0.0095}, {"x": 0.8360655737704918, "open": 0.20535714285714285, "close": 0.26785714285714285, "high": 0.16964285714285715, "low": 0.30357142857142855, "width": 0.0095}, {"x": 0.8524590163934426, "open": 0.2767857142857143, "close": 0.19642857142857142, "high": 0.15178571428571427, "low": 0.29464285714285715, "width": 0.0095}, {"x": 0.8688524590163934, "open": 0.19642857142857142, "close": 0.16071428571428573, "high": 0.14285714285714285, "low": 0.22321428571428573, "width": 0.0095}, {"x": 0.8852459016393442, "open": 0.15178571428571427, "close": 0.20535714285714285, "high": 0.125, "low": 0.24107142857142858, "width": 0.0095}, {"x": 0.9016393442622951, "open": 0.21428571428571427, "close": 0.15178571428571427, "high": 0.11607142857142858, "low": 0.23214285714285715, "width": 0.0095}, {"x": 0.9180327868852459, "open": 0.15178571428571427, "close": 0.11607142857142858, "high": 0.07142857142857142, "low": 0.17857142857142858, "width": 0.0095}, {"x": 0.9344262295081968, "open": 0.10714285714285714, "close": 0.16071428571428573, "high": 0.08928571428571429, "low": 0.19642857142857142, "width": 0.0095}, {"x": 0.9508196721311475, "open": 0.16964285714285715, "close": 0.13392857142857142, "high": 0.10714285714285714, "low": 0.1875, "width": 0.0095}], "trend": "up", "count": 58, "sampleCount": 40, "volatility": "medium", "observation": "На выбранном участке цена в целом росла.", "resistance": 0.19821, "support": 0.70179, "details": {"comparisonCount": 8, "shift": 77, "typicalRange": 16, "resistanceTurns": 0, "supportTurns": 0, "position": "above", "structure": "rising", "impulse": "up", "impulseCount": 8, "impulseShift": 7, "zones": {"resistance": [0.17893, 0.2175], "support": [0.6825, 0.72107]}, "zoneEvent": {"kind": "held", "side": "resistance"}, "efficiency": 32, "spacingGaps": 0, "recentGap": false}}}</script>
   <script id="standalone-analyzer" type="text/plain">
 const noCandles = "Не удалось выделить ряд свечей. Обрежьте снимок до основного графика с красными и зелёными свечами и попробуйте ещё раз.";
 
@@ -770,7 +906,7 @@ function findSeries(candidates) {
   return longest;
 }
 
-function chartLevel(values, center, tolerance, upper) {
+function swingTurns(values, tolerance, upper) {
   const direction = upper ? 1 : -1;
   const oriented = values.map((value) => value * direction);
   const turns = [];
@@ -778,19 +914,64 @@ function chartLevel(values, center, tolerance, upper) {
     const point = oriented[index];
     const before = oriented.slice(index - 2, index);
     const after = oriented.slice(index + 1, index + 3);
-    if (point >= center * direction || point >= Math.min(...before) || point > Math.min(...after)) continue;
+    if (point >= Math.min(...before) || point > Math.min(...after)) continue;
     if (Math.min(Math.max(...before), Math.max(...after)) - point >= tolerance / 2) {
       turns.push({ index, value: values[index] });
     }
   }
+  return turns;
+}
+
+function chartLevel(turns, values, center, tolerance, upper) {
+  const candidates = turns.filter(({ value }) => upper ? value < center : value > center);
   let strongest = [];
-  for (const turn of turns) {
-    const nearby = turns.filter((other) => Math.abs(turn.value - other.value) <= tolerance);
+  for (const turn of candidates) {
+    const nearby = candidates.filter((other) => Math.abs(turn.value - other.value) <= tolerance);
     const sameSizeButNewer = nearby.length === strongest.length && nearby.at(-1).index > strongest.at(-1).index;
     if (nearby.length > strongest.length || sameSizeButNewer) strongest = nearby;
   }
-  if (strongest.length >= 2) return [percentile(strongest.map((turn) => turn.value), 0.5), strongest.length];
-  return [percentile(values, upper ? 0.15 : 0.85), 0];
+  if (strongest.length >= 2) {
+    const points = strongest.map((turn) => turn.value);
+    const level = percentile(points, 0.5);
+    return [level, points.length, Math.max(...points.map((point) => Math.abs(point - level)))];
+  }
+  return [percentile(values, upper ? 0.15 : 0.85), 0, 0];
+}
+
+function swingStructure(highTurns, lowTurns, tolerance) {
+  if (Math.min(highTurns.length, lowTurns.length) < 2) return "insufficient";
+  const highMove = highTurns.at(-2).value - highTurns.at(-1).value;
+  const lowMove = lowTurns.at(-2).value - lowTurns.at(-1).value;
+  if (Math.min(highMove, lowMove) > tolerance) return "rising";
+  if (Math.max(highMove, lowMove) < -tolerance) return "falling";
+  if (Math.max(Math.abs(highMove), Math.abs(lowMove)) <= tolerance) return "range";
+  return "mixed";
+}
+
+function levelBand(level, spread, typical, span, gap) {
+  const halfWidth = Math.min(Math.max(spread + typical * .18, span * .02), gap * .24);
+  return [Math.max(0, level - halfWidth), Math.min(1, level + halfWidth)].map((value) => Number(value.toFixed(5)));
+}
+
+function zoneEvent(candles, resistance, support, margin, recentGap) {
+  const [previous, closed] = candles.slice(-3, -1);
+  const upper = resistance[0] - margin;
+  const lower = support[1] + margin;
+  const outside = (value) => value < upper ? "resistance" : value > lower ? "support" : "";
+  const side = outside(closed.close);
+  const previousSide = outside(previous.close);
+  if (side) {
+    return { kind: side === previousSide && !recentGap ? "held" : "close", side };
+  }
+  if (previousSide && !recentGap && closed.close >= resistance[1] && closed.close <= support[0]) {
+    return { kind: "return", side: previousSide };
+  }
+  const upperWick = closed.high < upper && Math.min(closed.open, closed.close) >= resistance[0];
+  const lowerWick = closed.low > lower && Math.max(closed.open, closed.close) <= support[1];
+  if (upperWick || lowerWick) {
+    return { kind: "wick", side: upperWick && lowerWick ? "both" : upperWick ? "resistance" : "support" };
+  }
+  return { kind: "none", side: "" };
 }
 
 function summarize(candles) {
@@ -798,17 +979,23 @@ function summarize(candles) {
   const highs = recent.map((candle) => candle.high);
   const lows = recent.map((candle) => candle.low);
   const closes = recent.map((candle) => candle.close);
+  const gaps = recent.slice(1).map((candle, index) => candle.x - recent[index].x);
+  const wideThreshold = percentile(gaps, 0.5) * 1.55;
+  const recentGap = gaps.slice(-2).some((gap) => gap > wideThreshold);
+  const horizontalSpan = recent.at(-1).x - recent[0].x;
   const span = Math.max(...lows) - Math.min(...highs);
   const window = Math.max(2, Math.floor(recent.length / 5));
-  const delta = (percentile(closes.slice(0, window), 0.5) - percentile(closes.slice(-window), 0.5)) / span;
+  const shift = percentile(closes.slice(0, window), 0.5) - percentile(closes.slice(-window), 0.5);
+  const robustSpan = Math.max(percentile(lows, 0.90) - percentile(highs, 0.10), span * .45);
   // Use separated candle pairs so one isolated spike has less influence.
   const slopes = [];
   for (let left = 0; left < closes.length - window; left++) {
     for (let right = left + window; right < closes.length; right++) {
-      slopes.push((closes[left] - closes[right]) * (closes.length - 1) / (right - left));
+      slopes.push((closes[left] - closes[right]) * horizontalSpan / (recent[right].x - recent[left].x));
     }
   }
-  const slope = percentile(slopes, 0.5) / span;
+  const slope = percentile(slopes, 0.5) / robustSpan;
+  const delta = shift / robustSpan;
   let trend = "flat";
   let observation = "На участке не видно устойчивого роста или снижения.";
   if (delta > 0.16 && slope > 0.18) {
@@ -820,17 +1007,38 @@ function summarize(candles) {
   }
   const typical = percentile(recent.map((candle) => candle.low - candle.high), 0.5);
   const swing = typical / span;
-  const historyCenter = percentile(closes.slice(0, -2), 0.5);
-  const tolerance = Math.max(typical * 0.4, span * 0.035);
-  const [resistance, resistanceTurns] = chartLevel(highs.slice(0, -2), historyCenter, tolerance, true);
-  const [support, supportTurns] = chartLevel(lows.slice(0, -2), historyCenter, tolerance, false);
-  const near = Math.min(Math.max(typical * 0.45, span * 0.06), (support - resistance) * 0.18);
+  // Use earlier candles to keep the three observed candles out of the zone estimates.
+  const historyCenter = percentile(closes.slice(0, -3), 0.5);
+  const priorHighs = highs.slice(0, -3);
+  const priorLows = lows.slice(0, -3);
+  const historySpan = Math.max(...priorLows) - Math.min(...priorHighs);
+  const historyTypical = percentile(priorLows.map((low, index) => low - priorHighs[index]), 0.5);
+  const tolerance = Math.max(historyTypical * 0.4, historySpan * 0.035);
+  const highTurns = swingTurns(priorHighs, tolerance, true);
+  const lowTurns = swingTurns(priorLows, tolerance, false);
+  const [resistance, resistanceTurns, resistanceSpread] = chartLevel(highTurns, priorHighs, historyCenter, tolerance, true);
+  const [support, supportTurns, supportSpread] = chartLevel(lowTurns, priorLows, historyCenter, tolerance, false);
+  const gap = support - resistance;
+  const resistanceBand = levelBand(resistance, resistanceSpread, historyTypical, historySpan, gap);
+  const supportBand = levelBand(support, supportSpread, historyTypical, historySpan, gap);
+  const margin = Math.min(gap * .06, Math.max(historyTypical * .12, historySpan * .006));
+  const event = zoneEvent(recent, resistanceBand, supportBand, margin, recentGap);
   const last = closes.at(-1);
   let position = "within";
-  if (last < resistance - near) position = "above";
-  else if (last > support + near) position = "below";
-  else if (Math.abs(last - resistance) <= near) position = "nearResistance";
-  else if (Math.abs(last - support) <= near) position = "nearSupport";
+  if (last < resistanceBand[0]) position = "above";
+  else if (last > supportBand[1]) position = "below";
+  else if (last <= resistanceBand[1]) position = "nearResistance";
+  else if (last >= supportBand[0]) position = "nearSupport";
+  const impulseCloses = closes.slice(-9, -1);
+  const impulseGroup = Math.floor(impulseCloses.length / 2);
+  const impulseShift = percentile(impulseCloses.slice(0, impulseGroup), 0.5) -
+    percentile(impulseCloses.slice(-impulseGroup), 0.5);
+  const priorTypical = percentile(recent.slice(0, -1).map((candle) => candle.low - candle.high), 0.5);
+  const priorSpan = percentile(lows.slice(0, -1), 0.90) - percentile(highs.slice(0, -1), 0.10);
+  const impulseCutoff = Math.max(priorTypical * .35, priorSpan * .05);
+  const impulse = impulseShift > impulseCutoff ? "up" : impulseShift < -impulseCutoff ? "down" : "flat";
+  const distance = closes.slice(1, -1).reduce((sum, close, index) => sum + Math.abs(close - closes[index]), 0);
+  const efficiency = distance ? Math.round(Math.abs(closes.at(-2) - closes[0]) * 100 / distance) : null;
   return {
     candles,
     trend,
@@ -842,11 +1050,20 @@ function summarize(candles) {
     support: Number(support.toFixed(5)),
     details: {
       comparisonCount: window,
-      shift: Math.round(delta * 100),
+      shift: Math.round(shift * 100 / span),
       typicalRange: Math.round(swing * 100),
       resistanceTurns,
       supportTurns,
       position,
+      structure: swingStructure(highTurns, lowTurns, Math.max(tolerance, robustSpan * .07)),
+      impulse,
+      impulseCount: impulseCloses.length,
+      impulseShift: Math.round(impulseShift * 100 / span),
+      zones: { resistance: resistanceBand, support: supportBand },
+      zoneEvent: event,
+      efficiency,
+      spacingGaps: gaps.filter((gap) => gap > wideThreshold).length,
+      recentGap,
     },
   };
 }
@@ -895,6 +1112,14 @@ const positionNames = {
   nearSupport: "Рядом с поддержкой",
   within: "Между поддержкой и сопротивлением",
 };
+const structures = {
+  rising: ["Восходящая", "Последние заметные вершина и впадина выше предыдущих."],
+  falling: ["Нисходящая", "Последние заметные вершина и впадина ниже предыдущих."],
+  range: ["В диапазоне", "Последние вершины и впадины остались примерно на тех же высотах."],
+  mixed: ["Смешанная", "Вершины и впадины меняются по-разному. Одного направления по ним не видно."],
+  insufficient: ["Мало точек", "Нужно хотя бы по две заметные вершины и впадины для сравнения."],
+};
+const impulseNames = { up: "Движение вверх", down: "Движение вниз", flat: "Слабое движение" };
 const storageKey = "candle-lab-history-v1";
 const buttons = [...document.querySelectorAll("[data-view]")];
 const canvas = el("chart");
@@ -906,6 +1131,11 @@ const cropStage = el("crop-stage");
 const cropEdges = ["left", "top", "right", "bottom"];
 const cropInputs = Object.fromEntries(cropEdges.map((edge) => [edge, el("crop-" + edge)]));
 const fullCrop = { left: 0, top: 0, right: 0, bottom: 0 };
+const priceScaleDialog = el("price-scale-dialog");
+const scaleStage = el("price-scale-stage");
+const scalePoints = ["top", "bottom"];
+const priceFormatters = new Map();
+let selectedScalePoint = "top";
 let cropDraft = fullCrop;
 let cropDrag = null;
 
@@ -1065,7 +1295,9 @@ function renderHistory() {
     button.innerHTML = '<span class="section-icon"><svg><use href="#i-candles"/></svg></span><span class="history-copy"><strong></strong><small></small></span><svg><use href="#i-arrow"/></svg>';
     button.querySelector("strong").textContent = entry.title;
     const date = new Date(entry.date).toLocaleString("ru", { dateStyle: "short", timeStyle: "short" });
-    button.querySelector("small").textContent = [trendNames[entry.report.trend], date].join(" · ");
+    const labels = [trendNames[entry.report.trend], date];
+    if (entry.calibration) labels.push("Шкала цены");
+    button.querySelector("small").textContent = labels.join(" · ");
     button.onclick = () => {
       selectFile(null);
       showReport(entry, "history");
@@ -1098,7 +1330,140 @@ function explainReport({ details, trend }) {
   };
 }
 
+function describeStructure(report) {
+  const details = report.details;
+  const structure = structures[details?.structure];
+  if (!structure) return null;
+  const { impulse, impulseCount, impulseShift } = details;
+  const opposing = report.trend !== "flat" && impulse !== "flat" && impulse !== report.trend;
+  const delta = impulseShift ? (impulseShift > 0 ? "+" : "−") + Math.abs(impulseShift) : "≈0";
+  return {
+    structure,
+    impulse: [
+      impulseNames[impulse],
+      delta + "% от размаха участка. Сравнили " + impulseCount + " свечей перед последней." +
+        (opposing ? " Движение идёт против общего тренда." : ""),
+    ],
+  };
+}
+
+function describeQuality(details) {
+  const event = details?.zoneEvent;
+  if (!event) return null;
+  const { kind, side } = event;
+  const boundary = side === "resistance" ? "сопротивления" : "поддержки";
+  const direction = side === "resistance" ? "выше" : "ниже";
+  const descriptions = {
+    held: ["Два закрытия " + direction + " зоны " + boundary, "Две соседние свечи закрылись за одной и той же границей."],
+    close: ["Закрытие " + direction + " зоны " + boundary, "Цена закрытия оказалась за внешней границей зоны."],
+    return: ["Возврат в диапазон", "После закрытия за зоной " + boundary + " следующая свеча закрылась между зонами."],
+    wick: [
+      side === "both" ? "Прокол обеих зон тенью" : "Прокол зоны " + boundary + " тенью",
+      side === "both" ? "Обе тени вышли за внешние границы. Тело свечи осталось внутри них."
+        : "Цена вернулась за границу к закрытию. За зоной осталась только тень.",
+    ],
+    none: ["Явной реакции у зон не видно", "Проверены две свечи перед последней распознанной."],
+  };
+  const [title, note] = descriptions[kind];
+  const efficiency = details.efficiency === null ? "Закрытия совпали" : details.efficiency + "%";
+  const efficiencyNote = details.efficiency === null
+    ? "По закрытиям перед последней свечой движения не видно."
+    : "Итоговое изменение как доля всех движений между закрытиями. Последняя свеча исключена.";
+  const spacing = details.spacingGaps
+    ? "У свечей есть широкие промежутки (" + details.spacingGaps + "). Возможны пропуски." +
+      (details.recentGap ? " У правого края последовательность закрытий могла прерваться." : "")
+    : "";
+  return { title, note, efficiency, efficiencyNote, spacing };
+}
+
+function zoneEventPoints(report) {
+  const event = report?.details?.zoneEvent;
+  if (!event || event.kind === "none") return [];
+  const candle = report.candles.at(-2);
+  if (event.kind !== "wick") return [{ x: candle.x, y: candle.close }];
+  const tips = event.side === "both" ? [candle.high, candle.low]
+    : [event.side === "resistance" ? candle.high : candle.low];
+  return tips.map((y) => ({ x: candle.x, y }));
+}
+
+function priceAt(y, calibration) {
+  if (!calibration) return null;
+  const { top, bottom, mode } = calibration;
+  const relative = (y - top.y) / (bottom.y - top.y);
+  if (relative < -1e-10 || relative > 1 + 1e-10) return null;
+  if (relative <= 0) return top.price;
+  if (relative >= 1) return bottom.price;
+  if (mode === "log") {
+    return Math.exp((1 - relative) * Math.log(top.price) + relative * Math.log(bottom.price));
+  }
+  return (1 - relative) * top.price + relative * bottom.price;
+}
+
+function formatPrice(value, calibration) {
+  const { decimals } = calibration;
+  if (!priceFormatters.has(decimals)) {
+    priceFormatters.set(decimals, new Intl.NumberFormat("ru-RU", {
+      useGrouping: false, minimumFractionDigits: decimals, maximumFractionDigits: decimals,
+    }));
+  }
+  return priceFormatters.get(decimals).format(value);
+}
+
+function priceLabel(y, isDemo, calibration) {
+  if (isDemo) return demoPrice(y);
+  const value = priceAt(y, calibration);
+  return value === null ? null : formatPrice(value, calibration);
+}
+
+function zoneValue(zone, isDemo, calibration = null) {
+  if (isDemo) return demoPrice(zone[1]) + "–" + demoPrice(zone[0]);
+  const limits = zone.map((value) => priceLabel(value, false, calibration));
+  if (limits.every((value) => value !== null)) {
+    return limits[0] === limits[1] ? "Около " + limits[0] : limits[1] + "–" + limits[0];
+  }
+  const [top, bottom] = zone.map((value) => Math.round(value * 100));
+  return top === bottom ? "Около " + top + "% сверху" : top + "–" + bottom + "% сверху";
+}
+
+function renderPriceLabels() {
+  const { report, source, calibration, calibrationSaved } = state.current;
+  const isDemo = source === "demo";
+  const action = el("price-scale-action");
+  action.hidden = isDemo;
+  action.classList.toggle("calibrated", Boolean(calibration));
+  action.querySelector("span").textContent = calibration ? "Шкала задана" : "Шкала цены";
+  const scaleStatus = el("price-scale-status");
+  scaleStatus.hidden = !calibration;
+  if (calibration) {
+    const outside = [report.support, report.resistance, report.candles.at(-1).close,
+      ...Object.values(report.details?.zones ?? {}).flat()].some((y) => priceAt(y, calibration) === null);
+    scaleStatus.textContent = "Оценка цены по двум отметкам." +
+      (calibration.bottom.y - calibration.top.y < .1 ? " Близкие отметки снижают точность." : "") +
+      (outside ? " Вне отмеченного интервала показаны проценты." : "") +
+      (calibrationSaved === false ? " Шкала применена только на этой странице." : "");
+  }
+  for (const [level, name] of [["support", "Поддержка"], ["resistance", "Сопротивление"]]) {
+    el(level + "-value").textContent = levelValue(report[level], isDemo, calibration);
+    const zone = report.details?.zones?.[level];
+    const label = el(level + "-band");
+    label.hidden = !zone;
+    if (zone) label.textContent = "Зона " + zoneValue(zone, isDemo, calibration);
+    const price = priceLabel(report[level], false, calibration);
+    el("photo-" + level).querySelector("span").textContent = name + (price === null ? "" : " · " + price);
+  }
+  const lastPrice = el("last-price");
+  lastPrice.hidden = !calibration;
+  if (calibration) {
+    const closingHeight = report.candles.at(-1).close;
+    const estimate = priceLabel(closingHeight, false, calibration);
+    lastPrice.textContent = estimate === null
+      ? "Последняя распознанная свеча — " + levelValue(closingHeight, false) + ", за пределами заданной шкалы."
+      : "Последняя распознанная свеча ≈ " + estimate;
+  }
+}
+
 function showReport(entry, source, photo = null) {
+  if (priceScaleDialog.open) priceScaleDialog.close();
   if (state.photoUrl) URL.revokeObjectURL(state.photoUrl);
   state.photoUrl = photo ? URL.createObjectURL(photo) : null;
   state.current = { ...entry, source };
@@ -1114,8 +1479,27 @@ function showReport(entry, source, photo = null) {
   el("trend-icon").setAttribute("href", "#" + trendIcons[report.trend]);
   el("volatility-value").textContent = volatilityNames[report.volatility];
   el("count-value").textContent = report.count + " " + candleNames[candleWord.select(report.count)];
-  el("support-value").textContent = levelValue(report.support, isDemo);
-  el("resistance-value").textContent = levelValue(report.resistance, isDemo);
+  const structure = describeStructure(report);
+  el("structure-metrics").hidden = !structure;
+  if (structure) {
+    [el("structure-value").textContent, el("structure-note").textContent] = structure.structure;
+    [el("impulse-value").textContent, el("impulse-note").textContent] = structure.impulse;
+    el("impulse-value").dataset.direction = report.details.impulse;
+  }
+  const quality = describeQuality(report.details);
+  el("efficiency-card").hidden = !quality;
+  el("zone-readout").hidden = !quality;
+  const spacing = el("spacing-warning");
+  spacing.hidden = !quality?.spacing;
+  if (quality) {
+    el("efficiency-value").textContent = quality.efficiency;
+    el("efficiency-note").textContent = quality.efficiencyNote;
+    el("zone-event-value").textContent = quality.title;
+    el("zone-event-note").textContent = quality.note;
+    el("zone-readout").dataset.event = report.details.zoneEvent.kind;
+    spacing.querySelector("span").textContent = quality.spacing;
+  }
+  renderPriceLabels();
   el("export-action").disabled = false;
   el("observation").querySelector("span").textContent = report.observation;
   const evidence = explainReport(report);
@@ -1138,15 +1522,107 @@ function showReport(entry, source, photo = null) {
   updateLevels();
 }
 
-function levelValue(value, isDemo) {
-  return isDemo ? demoPrice(value) : Math.round(value * 100) + "% сверху";
+function levelValue(value, isDemo, calibration = null) {
+  return priceLabel(value, isDemo, calibration) ?? Math.round(value * 100) + "% сверху";
+}
+
+function pinScalePoint(point) {
+  selectedScalePoint = point;
+  for (const key of scalePoints) {
+    el("scale-pick-" + key).setAttribute("aria-pressed", String(key === point));
+  }
+}
+
+function renderScaleMarkers() {
+  for (const key of scalePoints) {
+    const y = el("scale-" + key + "-y").valueAsNumber;
+    const marker = el("scale-marker-" + key);
+    marker.hidden = !Number.isFinite(y) || y < 0 || y > 100;
+    if (!marker.hidden) marker.style.top = y + "%";
+  }
+}
+
+function openPriceScale() {
+  if (!state.current || state.current.source === "demo") return;
+  const { calibration, cropped } = state.current;
+  const photo = el("price-scale-photo");
+  const hasPhoto = Boolean(state.photoUrl);
+  el("price-scale-viewport").hidden = !hasPhoto;
+  if (hasPhoto) photo.src = state.photoUrl;
+  el("price-scale-hint").textContent = hasPhoto
+    ? "Нажмите на график напротив двух подписей цены и введите их значения." +
+      (cropped ? " Точки относятся к выбранной области снимка." : "")
+    : "Укажите высоту двух ценовых отметок в процентах от верхнего края обработанного изображения.";
+  el("scale-mode").value = calibration?.mode ?? "linear";
+  el("scale-remove").hidden = !calibration;
+  el("scale-error").hidden = true;
+  for (const key of scalePoints) {
+    const anchor = calibration?.[key];
+    el("scale-" + key + "-y").value = anchor ? (anchor.y * 100).toFixed(2) : "";
+    el("scale-" + key + "-price").value = anchor?.text ?? "";
+    el("scale-pick-" + key).hidden = !hasPhoto;
+  }
+  pinScalePoint("top");
+  renderScaleMarkers();
+  priceScaleDialog.showModal();
+}
+
+function readScalePoint(key) {
+  const height = el("scale-" + key + "-y").valueAsNumber;
+  const text = el("scale-" + key + "-price").value.replace(/\s/g, "").replace(",", ".");
+  const price = /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(text) ? Number(text) : NaN;
+  if (!Number.isFinite(height) || height < 0 || height > 100 || !Number.isFinite(price)) return null;
+  return { y: height / 100, price, text };
+}
+
+function updateCalibration(calibration) {
+  const current = state.current;
+  if (!current || current.source === "demo") return;
+  current.calibration = calibration;
+  const history = readHistory();
+  const saved = history.find((item) => item.date === current.date && item.title === current.title);
+  current.calibrationSaved = false;
+  if (saved) {
+    if (calibration) saved.calibration = calibration;
+    else delete saved.calibration;
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(history));
+      current.calibrationSaved = true;
+    } catch {
+      current.calibrationSaved = false;
+    }
+  }
+  renderPriceLabels();
+  updateLevels();
+  priceScaleDialog.close();
+}
+
+function applyPriceScale(event) {
+  event.preventDefault();
+  const top = readScalePoint("top");
+  const bottom = readScalePoint("bottom");
+  const mode = el("scale-mode").value;
+  let message = "";
+  if (!top || !bottom) message = "Укажите высоты от 0 до 100% и цены обеих отметок.";
+  else if (bottom.y <= top.y) message = "Отметка Б должна быть ниже отметки А.";
+  else if (top.price <= bottom.price) message = "Цена верхней отметки должна быть выше цены нижней.";
+  else if (mode === "log" && bottom.price <= 0) message = "Для логарифмической шкалы обе цены должны быть положительными.";
+  if (message) {
+    el("scale-error").textContent = message;
+    el("scale-error").hidden = false;
+    return;
+  }
+  const decimals = Math.min(12, Math.max(...[top, bottom].map(({ text }) => (text.split(".")[1] ?? "").length)));
+  updateCalibration({ top, bottom, mode, decimals });
 }
 
 function downloadReport() {
   if (!state.current) return;
-  const { title, report, date, source, cropped } = state.current;
+  const { title, report, date, source, cropped, calibration } = state.current;
   const isDemo = source === "demo";
   const evidence = explainReport(report);
+  const structure = describeStructure(report);
+  const quality = describeQuality(report.details);
   const time = new Date(date ?? Date.now());
   const lines = [
     "DarkProjectAi · Технический разбор",
@@ -1158,13 +1634,41 @@ function downloadReport() {
     "Распознано свечей — " + report.count,
     "Свечей в выборке — " + report.sampleCount,
     "",
-    isDemo ? "Уровни на демонстрационной шкале" : "Уровни от верхнего края " + (cropped ? "выбранной области" : "снимка"),
-    "Сопротивление — " + levelValue(report.resistance, isDemo),
-    "Поддержка — " + levelValue(report.support, isDemo),
+    isDemo ? "Уровни на демонстрационной шкале" : calibration ? "Оценки цены по двум отметкам" :
+      "Уровни от верхнего края " + (cropped ? "выбранной области" : "снимка"),
+    "Сопротивление — " + levelValue(report.resistance, isDemo, calibration),
+    "Поддержка — " + levelValue(report.support, isDemo, calibration),
     "",
     report.observation,
   ];
+  if (structure) {
+    const [marketName, marketNote] = structure.structure;
+    const [impulseName, impulseNote] = structure.impulse;
+    lines.push(
+      "", "Структура — " + marketName + ". " + marketNote,
+      "Краткосрочное движение — " + impulseName + ". " + impulseNote,
+      "Зона сопротивления — " + zoneValue(report.details.zones.resistance, isDemo, calibration),
+      "Зона поддержки — " + zoneValue(report.details.zones.support, isDemo, calibration), "",
+    );
+  }
+  if (quality) {
+    lines.push(
+      "Направленный ход — " + quality.efficiency + ". " + quality.efficiencyNote,
+      "Реакция у зоны — " + quality.title + ". " + quality.note,
+    );
+    if (quality.spacing) lines.push(quality.spacing);
+    lines.push("");
+  }
   if (evidence) lines.push(evidence.trend, evidence.swing, evidence.levels, evidence.position);
+  if (calibration) {
+    const label = calibration.mode === "log" ? "логарифмическая" : "линейная";
+    lines.push(
+      "", "Шкала — " + label,
+      "А — " + formatPrice(calibration.top.price, calibration) + " на высоте " + (calibration.top.y * 100).toFixed(2) + "% сверху",
+      "Б — " + formatPrice(calibration.bottom.price, calibration) + " на высоте " + (calibration.bottom.y * 100).toFixed(2) + "% сверху",
+      "Последняя распознанная свеча — " + levelValue(report.candles.at(-1).close, false, calibration),
+    );
+  }
   lines.push("", "Разбор описывает видимый участок снимка.");
   const blob = new Blob(["\ufeff", lines.join("\r\n")], { type: "text/plain;charset=utf-8" });
   const url = URL.createObjectURL(blob);
@@ -1352,10 +1856,28 @@ async function runAnalysis() {
 function updateLevels() {
   el("levels-action").setAttribute("aria-pressed", String(state.levels));
   document.querySelector(".legend-levels").hidden = !state.levels;
+  const events = state.levels ? zoneEventPoints(state.current?.report) : [];
+  el("legend-event").hidden = !events.length;
+  for (const [index, id] of ["photo-event", "photo-event-secondary"].entries()) {
+    const marker = el(id);
+    const event = events[index];
+    marker.hidden = !event;
+    if (event) {
+      marker.style.left = event.x * 100 + "%";
+      marker.style.top = event.y * 100 + "%";
+    }
+  }
   for (const level of ["support", "resistance"]) {
     const mark = el("photo-" + level);
     mark.hidden = !state.levels;
     if (state.current) mark.style.top = state.current.report[level] * 100 + "%";
+    const zone = state.current?.report.details?.zones?.[level];
+    const band = el("photo-" + level + "-band");
+    band.hidden = !state.levels || !zone;
+    if (zone) {
+      band.style.top = zone[0] * 100 + "%";
+      band.style.height = (zone[1] - zone[0]) * 100 + "%";
+    }
   }
   drawChart();
 }
@@ -1374,32 +1896,49 @@ function drawChart() {
   ctx.setTransform(scale, 0, 0, scale, 0, 0);
 
   const isDemo = state.current?.source === "demo";
-  const plot = { left: 2, top: 5, right: w - (isDemo ? 59 : 9), bottom: h - 23 };
+  const calibration = state.current?.calibration;
+  ctx.font = '10px ui-monospace, monospace';
+  const axisWidth = calibration
+    ? Math.min(w * .29, Math.max(59, ...scalePoints.map((key) => ctx.measureText(formatPrice(calibration[key].price, calibration)).width + 17)))
+    : isDemo ? 59 : 9;
+  const plot = { left: 2, top: 5, right: w - axisWidth, bottom: h - 23 };
   const width = plot.right - plot.left;
   const height = plot.bottom - plot.top;
   const toX = (x) => plot.left + width * x;
   const toY = (y) => plot.top + height * y;
 
+  const valueAt = (y) => priceLabel(y, isDemo, calibration);
   const nearbyLevel = (rowY) => state.levels && state.current &&
-    ["support", "resistance"].some((key) => Math.abs(rowY - toY(state.current.report[key])) < 13);
-  ctx.font = '10px ui-monospace, monospace';
+    ["support", "resistance"].some((key) => valueAt(state.current.report[key]) !== null &&
+      Math.abs(rowY - toY(state.current.report[key])) < 13);
   ctx.textBaseline = "middle";
   ctx.textAlign = "left";
   for (let row = 0; row <= 6; row++) {
     const y = toY(row / 6);
-    line(plot.left, y, plot.right, y, "#282338");
+    line(plot.left, y, plot.right, y, "#263c48");
     if (isDemo && !nearbyLevel(y)) {
-      ctx.fillStyle = "#a29ab4";
+      ctx.fillStyle = "#9eb6bc";
       ctx.fillText(demoPrice(row / 6), plot.right + 8, y);
+    }
+  }
+  if (calibration) {
+    let previousY = -Infinity;
+    for (let row = 0; row <= 5; row++) {
+      const relative = calibration.top.y + (calibration.bottom.y - calibration.top.y) * row / 5;
+      const y = toY(relative);
+      if (y - previousY < 14 || nearbyLevel(y)) continue;
+      ctx.fillStyle = "#9eb6bc";
+      ctx.fillText(valueAt(relative), plot.right + 8, y, axisWidth - 11);
+      previousY = y;
     }
   }
   const times = w > 450 ? ["09:30", "09:40", "09:50", "10:00", "10:10", "10:20", "10:30"]
     : ["09:30", "09:50", "10:10", "10:30"];
   for (const [i, time] of times.entries()) {
     const x = toX(i / (times.length - 1));
-    line(x, plot.top, x, plot.bottom, "#242035");
+    line(x, plot.top, x, plot.bottom, "#203540");
     if (isDemo) {
-      ctx.fillStyle = "#a29ab4";
+      ctx.fillStyle = "#9eb6bc";
       ctx.textAlign = i === 0 ? "left" : i === times.length - 1 ? "right" : "center";
       ctx.fillText(time, x, h - 10);
     }
@@ -1407,55 +1946,73 @@ function drawChart() {
   if (!state.current) return;
   const { report } = state.current;
   const candles = report.candles;
+  if (state.levels && report.details?.zones) {
+    for (const [level, color] of [["resistance", "#f5bd7840"], ["support", "#38dec136"]]) {
+      const [top, bottom] = report.details.zones[level];
+      ctx.fillStyle = color;
+      ctx.fillRect(plot.left, toY(top), width, Math.max(1, toY(bottom) - toY(top)));
+    }
+  }
   const bodyWidth = isDemo ? Math.max(2, width * .0095) : null;
   for (const candle of candles) {
     const x = toX(candle.x);
-    const color = candle.close <= candle.open ? "#63e5b1" : "#f68b9d";
+    const color = candle.close <= candle.open ? "#6de7ad" : "#f59187";
     const bar = bodyWidth ?? Math.max(1, width * candle.width);
     line(x, toY(candle.high), x, toY(candle.low), color);
     ctx.fillStyle = color;
     ctx.fillRect(x - bar / 2, toY(Math.min(candle.open, candle.close)), bar, Math.max(1, Math.abs(candle.close - candle.open) * height));
   }
   if (state.levels) {
-    drawLevel(report.resistance, "Сопротивление", "#f5c38e", "#44333c");
-    drawLevel(report.support, "Поддержка", "#85e9c1", "#243a3c");
+    drawLevel(report.resistance, "Сопротивление", "#f4bf83", "#3d3327");
+    drawLevel(report.support, "Поддержка", "#8aeaca", "#203d3b");
+    for (const event of zoneEventPoints(report)) {
+      ctx.beginPath();
+      ctx.arc(toX(event.x), toY(event.y), 5, 0, Math.PI * 2);
+      ctx.setLineDash([]);
+      ctx.lineWidth = 1.5;
+      ctx.strokeStyle = "#ffd186";
+      ctx.stroke();
+      ctx.lineWidth = 1;
+    }
   }
   const last = candles.at(-1);
   ctx.beginPath();
   ctx.arc(toX(last.x), toY(last.close), 4, 0, Math.PI * 2);
-  ctx.fillStyle = "#f0e3ff";
+  ctx.fillStyle = "#e5fff1";
   ctx.fill();
   ctx.setLineDash([]);
-  ctx.strokeStyle = "#7852c7";
+  ctx.strokeStyle = "#2c6e60";
   ctx.stroke();
-  if (state.pointer && isDemo && state.pointer.x < plot.right) {
+  if (state.pointer && (isDemo || calibration) && state.pointer.x < plot.right) {
     const candle = candles.reduce((closest, next) =>
       Math.abs(toX(next.x) - state.pointer.x) < Math.abs(toX(closest.x) - state.pointer.x) ? next : closest
     );
     const x = toX(candle.x);
-    line(x, plot.top, x, plot.bottom, "#bd9bfc", [3, 3]);
-    ctx.fillStyle = "#efe5ff";
+    line(x, plot.top, x, plot.bottom, "#77bca7", [3, 3]);
+    ctx.fillStyle = "#ecfff4";
     ctx.fillRect(x - 1.5, toY(candle.close) - 1.5, 3, 3);
-    chartLabel("Закр. " + demoPrice(candle.close), Math.min(w - 104, x + 7), plot.top + 11, "#eadcff", "#38274f");
+    const tooltip = "Закр. " + levelValue(candle.close, isDemo, calibration);
+    chartLabel(tooltip, Math.max(0, Math.min(w - ctx.measureText(tooltip).width - 11, x + 7)), plot.top + 11, "#e5fff1", "#2a494e");
   }
 
   function drawLevel(relativeY, label, color, background) {
     const y = toY(relativeY);
     line(plot.left, y, plot.right, y, color, [4, 4]);
     chartLabel(label, plot.left + 5, Math.max(plot.top + 9, y - 9), color, background);
-    if (isDemo) chartLabel(demoPrice(relativeY), plot.right + 3, y, color, background);
+    const quote = valueAt(relativeY);
+    if (quote !== null) chartLabel(quote, plot.right + 3, y, color, background, axisWidth - 5);
   }
 }
 
-function chartLabel(text, x, y, color, background) {
+function chartLabel(text, x, y, color, background, maxWidth = Infinity) {
   ctx.textAlign = "left";
-  const width = ctx.measureText(text).width + 10;
+  const width = Math.min(ctx.measureText(text).width + 10, maxWidth);
   ctx.fillStyle = background;
   ctx.beginPath();
   ctx.roundRect(x, y - 8, width, 16, 3);
   ctx.fill();
   ctx.fillStyle = color;
-  ctx.fillText(text, x + 5, y);
+  ctx.fillText(text, x + 5, y, width - 10);
 }
 
 function line(x1, y1, x2, y2, color, dash = []) {
@@ -1494,6 +2051,26 @@ function openTelegram() {
 const dropzone = el("dropzone");
 const input = el("file-input");
 dropzone.onclick = () => input.click();
+el("price-scale-action").onclick = openPriceScale;
+el("price-scale-close").onclick = () => priceScaleDialog.close();
+el("price-scale-form").onsubmit = applyPriceScale;
+el("price-scale-form").oninput = () => { el("scale-error").hidden = true; };
+el("scale-remove").onclick = () => updateCalibration(null);
+priceScaleDialog.onclose = () => {
+  if (!priceScaleDialog.open) el("price-scale-photo").removeAttribute("src");
+};
+for (const key of scalePoints) {
+  el("scale-pick-" + key).onclick = () => pinScalePoint(key);
+  el("scale-" + key + "-y").oninput = renderScaleMarkers;
+}
+scaleStage.onclick = (event) => {
+  const bounds = scaleStage.getBoundingClientRect();
+  const height = Math.min(100, Math.max(0, (event.clientY - bounds.top) / bounds.height * 100));
+  el("scale-" + selectedScalePoint + "-y").value = height.toFixed(2);
+  el("scale-error").hidden = true;
+  if (selectedScalePoint === "top" && el("scale-bottom-y").value === "") pinScalePoint("bottom");
+  renderScaleMarkers();
+};
 filePreview.onload = () => { filePreview.hidden = !state.file || !filePreview.naturalWidth; };
 filePreview.onerror = () => { filePreview.hidden = true; };
 el("crop-action").onclick = openCrop;
@@ -1552,7 +2129,7 @@ window.addEventListener("drop", (event) => {
   if (event.dataTransfer.files.length) event.preventDefault();
 });
 window.addEventListener("paste", (event) => {
-  if (el("analysis-view").hidden || el("info-dialog").open) return;
+  if (el("analysis-view").hidden || el("info-dialog").open || priceScaleDialog.open) return;
   const item = Array.from(event.clipboardData?.items ?? []).find((entry) => entry.type.startsWith("image/"));
   const file = item?.getAsFile();
   if (file) {
